@@ -23,7 +23,9 @@ The same features which facilitate mobility also facilitate reproducibility. Onc
 Singularity can give the user the freedom they need to install the applications, versions, and dependencies for their workflows without impacting the system in any way. Users can define their own working environment and literally copy that environment image (single file) to a shared resource, and run their workflow inside that image.
 4. **Support on Existing Traditional HPC**
 Singularity can run on host Linux distributions from RHEL6 (RHEL5 for versions lower than 2.2) and similar vintages, and the contained images have been tested as far back as Linux 2.2 (approximately 14 years old). Singularity natively supports InfiniBand, Lustre, and works seamlessly with all resource managers (e.g. SLURM, Torque, SGE, etc.) because it works like running any other command on the system. It also has built-in support for MPI and for containers that need to leverage GPU resources.
+
 ## Singularity Hub and Docker Hub.
+There are two main repositories for container download [Docker Hub](https://hub.docker.com/) and [Singularity Hub](https://singularity-hub.org/). Docker Hub is much more complete, and has a lot of different versions of base SO. There is no problem of compatibility between Docker and Singularity, so you can find the docker you need in Docker Hub and use it with Singularity.
 
 ## Sci-f
 Scientific Filesystem (SCIF), an organizational format that supports exposure of executables and metadata for discoverability. The format includes a known filesystem structure, a definition for a set of environment variables describing it, and functions for generation of the variables and interaction with the libraries, metadata, and executables located within.
@@ -46,6 +48,9 @@ You can configure your container using apps labels instead of installing everyth
 ### Circleci
 
 ### Nextflow script
+
+### Upload container to Singularity Hub (optional)
+<img src="https://github.com/BU-ISCIII/BU-ISCIII/blob/master/images/singularity_hub_flow.png" width="70%"/>
 
 ## Examples of Singularity/Sci-f Usage
 ### Use a container in Docker or Singularity Hub.
