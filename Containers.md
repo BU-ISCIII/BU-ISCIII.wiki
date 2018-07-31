@@ -23,15 +23,36 @@ The same features which facilitate mobility also facilitate reproducibility. Onc
 Singularity can give the user the freedom they need to install the applications, versions, and dependencies for their workflows without impacting the system in any way. Users can define their own working environment and literally copy that environment image (single file) to a shared resource, and run their workflow inside that image.
 4. **Support on Existing Traditional HPC**
 Singularity can run on host Linux distributions from RHEL6 (RHEL5 for versions lower than 2.2) and similar vintages, and the contained images have been tested as far back as Linux 2.2 (approximately 14 years old). Singularity natively supports InfiniBand, Lustre, and works seamlessly with all resource managers (e.g. SLURM, Torque, SGE, etc.) because it works like running any other command on the system. It also has built-in support for MPI and for containers that need to leverage GPU resources.
+## Singularity Hub and Docker Hub.
 
+## Sci-f
+Scientific Filesystem (SCIF), an organizational format that supports exposure of executables and metadata for discoverability. The format includes a known filesystem structure, a definition for a set of environment variables describing it, and functions for generation of the variables and interaction with the libraries, metadata, and executables located within.
+Although scif is not exclusively for containers, in that a container can provide an encapsulated, reproducible environment, the scientific filesystem works optimally when contained. Containers traditionally have one entrypoint, one environment context, and one set of labels to describe it. A container created with a Scientific Filesystem can expose multiple entry points, each that includes its own environment, metadata, installation steps, tests, files, and a primary executable script. SCIF thus brings internal modularity and programatic accessibility to encapsulated, reproducible environments.
+SCIF is natively included in Singularity, understand it as a standard for configuring your containers in order to maximize the goals of **modularity**, **transparency**, and **consistency** needed for scientific reproducibility.
+ 
+# BU-ISCIII implementation of Singularity
+In BU-ISCIII we have decided to follow Sci-f specification, using Singularity as main container utility, Singularity-Hub as main container repository and github as version control system.
+
+## Workflow for a new nextflow pipeline.
+### Github repo
+
+## SCIF recipe
+
+## Singularity recipe
+
+## Circleci
+
+## Nextflow script
+You can configure your container using apps labels instead of installing everything in the %post section
 
 
 # Links
 1. [Singularity docs](https://www.sylabs.io/guides/2.5.1/user-guide/introduction.html)
 2. [SlideShare Singularity](https://www.slideshare.net/m31/containers-for-science-and-highperformance-computing)
 3. [Sci-f](https://sci-f.github.io/)
-4. [Sci-f Recipes](https://sci-f.github.io/tutorial-preview-install#install-scif-in-docker-using-recipe)
-5. [Sci-f Commands](https://sci-f.github.io/tutorial-commands)
-6. [Sci-f Builder 1](https://vsoch.github.io/2018/scientific-filesystem-builder/)[Sci-f Builder 2](https://sci-f.github.io/builder/)
-7. [Sci-f and Snakemake](https://sci-f.github.io/apps/examples/snakemake.scif)
-8. [Sci-f and Singularity](https://www.sylabs.io/guides/2.5.1/user-guide/reproducible_scif_apps.html)
+4. [Sci-f paper](https://watermark.silverchair.com/giy023.pdf?token=AQECAHi208BE49Ooan9kkhW_Ercy7Dm3ZL_9Cf3qfKAc485ysgAAAdMwggHPBgkqhkiG9w0BBwagggHAMIIBvAIBADCCAbUGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMIfPovNBP4ncYLoiWAgEQgIIBhtOv5EomeAGPUsjV1FrstiUmZgw6KrvsOSzq1hsETUum3ocYXIgyLSTsroYb0Gi8PLK6dXrp8tHwdPEXd7K3z4jJEimS0knRmFdlFDHIJbnOwp4Ws0uP8dpYavYXx_yAjMseFpMarBLH4Mvphlf3uj5IjdbuGeuozb4Rne4JutPlYBbmouzPZejH2AvvepQ22cEOwOdMDXCwG00kTSOWO8Dt_IvxysHut96kudnYSyfxRHTtqzw_4cZuhs9EKYZziHDaxIeVzHc898g_84E1nQ3c2DrSbWscWNqPOd_WFr7M1dGlhG1IpgXP7XirNPNZUTQPCr-7s9XvrzuyIlcEBPfyI6ZGQUTRzVda7fq_pd2UehC3l4eLI37nAIoQJs7IYWZY1VG7VLXmGZ_3mjwmG9dTKA5oB1HMXByxFJ0CZbMuunrfebblSM_Y6VadKFhB-2AseD9QWPyDNFdjtxsZU1Pv9Ib3_6dq1t2gQ08FxvIlo9B1Nc5qCbQuK-ZxRASjPbW0g1t0EA)
+5. [Sci-f Recipes](https://sci-f.github.io/tutorial-preview-install#install-scif-in-docker-using-recipe)
+6. [Sci-f Commands](https://sci-f.github.io/tutorial-commands)
+7. [Sci-f Builder 1](https://vsoch.github.io/2018/scientific-filesystem-builder/)[Sci-f Builder 2](https://sci-f.github.io/builder/)
+8. [Sci-f and Snakemake](https://sci-f.github.io/apps/examples/snakemake.scif)
+9. [Sci-f and Singularity](https://www.sylabs.io/guides/2.5.1/user-guide/reproducible_scif_apps.html)
