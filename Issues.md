@@ -14,7 +14,7 @@ HPC administrators do not know the reason for these issues.
 
 Sometimes the same job takes 6h of processing, others days. We are running statistics to try to discover what's happeining here, but most probably is related with #1 and #2. 
 
-Until now, we have discovered it may caused by a bottleneck in the NFS connection, and extremely high meta-data access. Remember that in our cluster, /home (personal libraries and scripts), /opt (basically all software, including python, java and R) and /processing_Data/bioinformatics (all input, throughput and output data) share the same NFS.
+Until now, we have discovered it may caused by a bottleneck in the NFS connection, and extremely high meta-data access. Remember that in our cluster, `/home` (personal libraries and scripts), `/opt` (basically all software, including python, java and R) and `/processing_Data/bioinformatics` (all input, throughput and output data) share the same NFS.
 
 This is a real example of the high meta-data access while taken some jobs were running at 12:06 of 31/07/2018, where we can see all drives mounted by NFS, tha all of them shar the same connection and that the meta-data traffic is nearly 45% of traffic:
 ```
@@ -82,11 +82,28 @@ Both solutions have to be impleneted and tested before exposing them to the HPC 
 
 HPC administrators do not know the reason for these issues.
 
+Documentation:
+* (How to Display NFS Server and Client Statistics)[https://docs.oracle.com/cd/E19253-01/816-4555/netmonitor-12/index.html]
+* (Parallel distributed file systems)[https://wr.informatik.uni-hamburg.de/_media/research/talks/2016/2016-03-03-parallel_distributed_file_systems.pdf]
+* (Diagnosing Parallel I/O Bottlenecks in HPC Applications)[https://sdm.lbl.gov/students/sc17-harrington-summary.pdf]
+* (Using Filesystem Virtualization to Avoid Metadata Bottlenecks)[http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.185.4044&rep=rep1&type=pdf]
+* (Managing Cluster Software Packages)[http://www.admin-magazine.com/HPC/Articles/Managing-Cluster-Software-Packages]
+* (Setting Up an HPC Cluster)[http://www.admin-magazine.com/HPC/Articles/real_world_hpc_setting_up_an_hpc_cluster]
+
 # 4. Old libraries
 
-Centos 6 sucks, we need to update.
+Centos 6 sucks, we need to update at least to Centos 7. We cannot keep working with system libraries from the 90s...
 
 # 5. Storage
 
+We keep running out of disk space in `/processing_Data/bioinformatics`. We need to optimise the archiving proccess and set a storage expansion scheme for the next years based on our data size historical evolution.
+
 # 6. Fastq files in a dedicate storage
 
+We should have a dedicated storage folder for raw fastq files, so we can avoid copying the input files from the sequencing cabin to `/processing_Data/bioinformatics` for every service (doubling the space used by those files in the cluster).
+
+# 7. SGE parameters do not work
+
+Most of `qsub` parameters do not work properly or do not work at all. We should test them all and make a list of good practices so we can successfully control the resources our jobs use.
+
+HPC admins should also fix the ones giving problems, and create dedicate queues.
