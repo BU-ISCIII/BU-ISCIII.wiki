@@ -5,6 +5,7 @@ We have observed many times jobs failing with no errors in the code, but because
 HPC administrators do not know the reason for these errors. We are tracking them and our observations suggest that it may be related to java and python highly demanding processes.
 
 Example:
+```
 [2018-07-31 17:52:49] Beginning TopHat run (v2.1.1)
 -----------------------------------------------
 [2018-07-31 17:52:49] Checking for Bowtie
@@ -19,7 +20,7 @@ Traceback (most recent call last):
   File "/processing_Data/bioinformatics/pipelines/miniconda2/lib/python2.7/shutil.py", line 98, in copyfile
     copyfileobj(fsrc, fdst)
 IOError: [Errno 5] Input/output error
-
+```
 
 # 2. HPC long response times
 
