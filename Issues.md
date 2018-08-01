@@ -4,6 +4,23 @@ We have observed many times jobs failing with no errors in the code, but because
 
 HPC administrators do not know the reason for these errors. We are tracking them and our observations suggest that it may be related to java and python highly demanding processes.
 
+Example:
+[2018-07-31 17:52:49] Beginning TopHat run (v2.1.1)
+-----------------------------------------------
+[2018-07-31 17:52:49] Checking for Bowtie
+                  Bowtie version:        2.2.5.0
+Traceback (most recent call last):
+  File "./tophat-2.1.1.Linux_x86_64/tophat", line 4107, in <module>
+    sys.exit(main())
+  File "./tophat-2.1.1.Linux_x86_64/tophat", line 3938, in main
+    copy(params.gff_annotation, t_gff)
+  File "/processing_Data/bioinformatics/pipelines/miniconda2/lib/python2.7/shutil.py", line 133, in copy
+    copyfile(src, dst)
+  File "/processing_Data/bioinformatics/pipelines/miniconda2/lib/python2.7/shutil.py", line 98, in copyfile
+    copyfileobj(fsrc, fdst)
+IOError: [Errno 5] Input/output error
+
+
 # 2. HPC long response times
 
 Sometimes the whole cluster (both access nodes and computing nodes) gets frozen, and the response times in the terminal can delay several minutes the ouput of a simple `ls` command. This may be slowing down running jobs too, but we still need to benchmark them in order to have reliable data about the issue.
