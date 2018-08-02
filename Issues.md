@@ -99,6 +99,21 @@ Still, a local installation of software in each node instad in a shared `/opt` m
 Both solutions have to be impleneted and tested before exposing them to the HPC admins, or they may prevent us from doing it until the developement environment is ready.
 
 HPC administrators do not know the reason for these issues.
+Example:
+```
+Log:
+[2018-08-01 16:44:58] Reconstituting reference FASTA file from Bowtie index
+  Executing: /opt/bowtie/bowtie2-2.2.5/bowtie2-inspect ../../REFERENCES/Homo_sapiens.GRCh38.dna.toplevel.fa > C-EXP-2/tmp/Homo_sapiens.GRCh38.dna.toplevel.fa.fa
+[2018-08-01 18:13:53] Generating SAM header for ../../REFERENCES/Homo_sapiens.GRCh38.dna.toplevel.fa
+[2018-08-01 18:14:12] Reading known junctions from GTF file
+[2018-08-01 18:26:19] Preparing reads
+         left reads: min. length=50, max. length=75, 27593767 kept reads (16209 discarded)
+        right reads: min. length=50, max. length=75, 27265099 kept reads (344877 discarded)
+[2018-08-01 19:03:16] Building transcriptome data files ../../REFERENCES/Homo_sapiens.GRCh38.93
+[2018-08-01 19:20:42] Building Bowtie index from Homo_sapiens.GRCh38.93.fa
+[2018-08-01 19:41:38] Mapping left_kept_reads to transcriptome Homo_sapiens.GRCh38.93 with Bowtie2
+date: Thu Aug  2 12:41:22 CEST 2018. Still running.
+```
 
 Documentation:
 * [How to Display NFS Server and Client Statistics](https://docs.oracle.com/cd/E19253-01/816-4555/netmonitor-12/index.html)
