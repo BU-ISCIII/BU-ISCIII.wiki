@@ -114,6 +114,52 @@ Log:
 [2018-08-01 19:41:38] Mapping left_kept_reads to transcriptome Homo_sapiens.GRCh38.93 with Bowtie2
 date: Thu Aug  2 12:41:22 CEST 2018. Still running.
 ```
+Another slow but without stops:
+```
+[2018-08-01 15:51:39] Beginning TopHat run (v2.1.1)
+-----------------------------------------------    
+[2018-08-01 15:51:39] Checking for Bowtie          
+                  Bowtie version:        2.2.5.0   
+[2018-08-01 18:07:40] Checking for Bowtie index files (genome)..
+[2018-08-01 18:07:40] Checking for reference FASTA file         
+        Warning: Could not find FASTA file ../../REFERENCES/Homo_sapiens.GRCh38.dna.toplevel.fa.fa
+[2018-08-01 18:07:40] Reconstituting reference FASTA file from Bowtie index                       
+  Executing: /opt/bowtie/bowtie2-2.2.5/bowtie2-inspect ../../REFERENCES/Homo_sapiens.GRCh38.dna.toplevel.fa > C-DIF-2/tmp/Homo_sapiens.GRCh38.dna.toplevel.fa.fa
+[2018-08-01 18:57:53] Generating SAM header for ../../REFERENCES/Homo_sapiens.GRCh38.dna.toplevel.fa                                                            
+[2018-08-01 18:58:20] Reading known junctions from GTF file                                                                                                     
+[2018-08-01 18:58:56] Preparing reads                                                                                                                           
+         left reads: min. length=50, max. length=75, 30068207 kept reads (17579 discarded)                                                                      
+        right reads: min. length=50, max. length=75, 29631545 kept reads (454241 discarded)                                                                     
+[2018-08-01 19:11:54] Building transcriptome data files ../../REFERENCES/Homo_sapiens.GRCh38.93                                                                 
+[2018-08-01 19:34:01] Building Bowtie index from Homo_sapiens.GRCh38.93.fa                                                                                      
+[2018-08-01 19:54:52] Mapping left_kept_reads to transcriptome Homo_sapiens.GRCh38.93 with Bowtie2
+[2018-08-01 20:15:04] Mapping right_kept_reads to transcriptome Homo_sapiens.GRCh38.93 with Bowtie2
+[2018-08-01 20:36:10] Resuming TopHat pipeline with unmapped reads
+[2018-08-01 20:36:11] Mapping left_kept_reads.m2g_um to genome Homo_sapiens.GRCh38.dna.toplevel.fa with Bowtie2
+[2018-08-01 20:41:37] Mapping left_kept_reads.m2g_um_seg1 to genome Homo_sapiens.GRCh38.dna.toplevel.fa with Bowtie2 (1/3)
+[2018-08-01 20:42:04] Mapping left_kept_reads.m2g_um_seg2 to genome Homo_sapiens.GRCh38.dna.toplevel.fa with Bowtie2 (2/3)
+[2018-08-01 20:42:34] Mapping left_kept_reads.m2g_um_seg3 to genome Homo_sapiens.GRCh38.dna.toplevel.fa with Bowtie2 (3/3)
+[2018-08-01 20:42:51] Mapping right_kept_reads.m2g_um to genome Homo_sapiens.GRCh38.dna.toplevel.fa with Bowtie2
+[2018-08-01 20:48:15] Mapping right_kept_reads.m2g_um_seg1 to genome Homo_sapiens.GRCh38.dna.toplevel.fa with Bowtie2 (1/3)
+[2018-08-01 20:48:29] Mapping right_kept_reads.m2g_um_seg2 to genome Homo_sapiens.GRCh38.dna.toplevel.fa with Bowtie2 (2/3)
+[2018-08-01 20:48:45] Mapping right_kept_reads.m2g_um_seg3 to genome Homo_sapiens.GRCh38.dna.toplevel.fa with Bowtie2 (3/3)
+[2018-08-01 20:48:58] Searching for junctions via segment mapping
+[2018-08-01 21:17:51] Retrieving sequences for splices
+[2018-08-01 21:39:45] Indexing splices
+Building a SMALL index
+[2018-08-01 21:40:08] Mapping left_kept_reads.m2g_um_seg1 to genome segment_juncs with Bowtie2 (1/3)
+[2018-08-01 21:40:14] Mapping left_kept_reads.m2g_um_seg2 to genome segment_juncs with Bowtie2 (2/3)
+[2018-08-01 21:40:21] Mapping left_kept_reads.m2g_um_seg3 to genome segment_juncs with Bowtie2 (3/3)
+[2018-08-01 21:40:27] Joining segment hits
+[2018-08-01 22:02:08] Mapping right_kept_reads.m2g_um_seg1 to genome segment_juncs with Bowtie2 (1/3)
+[2018-08-01 22:02:14] Mapping right_kept_reads.m2g_um_seg2 to genome segment_juncs with Bowtie2 (2/3)
+[2018-08-01 22:02:21] Mapping right_kept_reads.m2g_um_seg3 to genome segment_juncs with Bowtie2 (3/3)
+[2018-08-01 22:02:26] Joining segment hits
+[2018-08-01 22:24:02] Reporting output tracks
+-----------------------------------------------
+[2018-08-01 23:09:42] A summary of the alignment counts can be found in C-DIF-2/align_summary.txt
+[2018-08-01 23:09:42] Run complete: 07:18:03 elapsed
+```
 
 Documentation:
 * [How to Display NFS Server and Client Statistics](https://docs.oracle.com/cd/E19253-01/816-4555/netmonitor-12/index.html)
