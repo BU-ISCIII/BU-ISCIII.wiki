@@ -25,7 +25,7 @@
       - [[Delivery document- template de entrega por servcicio.]]
    5. [[Github and development]]
       - [[Github- gitflow]]
-      - [[zsh, vim]]
+      - [[zsh, vim and tmux]]
       - [[Best programming practices]]
    6. [[Update policy (DB and software)]]
    7. [[FAQs]]
