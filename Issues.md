@@ -28,6 +28,31 @@ Sometimes the whole cluster (both access nodes and computing nodes) gets frozen,
 
 HPC administrators do not know the reason for these issues.
 
+This may be caused by bottlenecking while accessing hard drives, and a possible solution would be using file system designetd to work in this kind of scenarios and not a general one. In the following example, taken on 11/09/2018, we can see how this affects our work. With less than 5% on average of computational capacity in use in each node, and even a smaller proportion of RAM in use, operating was impossible. Most of jobs in execution where reading/writing from/into "/processing_Data/bioinformatics/research", and during execution time it took even a minute to navigate inside its subfolders, list files or edit a line in the terminal:
+
+```
+[mjuliam@asterix02 ~]$ qhost 
+HOSTNAME                ARCH         NCPU  LOAD  MEMTOT  MEMUSE  SWAPTO  SWAPUS
+-------------------------------------------------------------------------------
+global                  -               -     -       -       -       -       -
+obelix01                linux-x64      40  0.44  252.4G    4.2G    8.0G     0.0
+obelix02                linux-x64      20  6.06  252.2G    7.3G    8.0G   14.6M
+obelix03                linux-x64      20 12.23  252.2G   13.2G    8.0G   16.8M
+obelix04                linux-x64      20  4.13  252.2G    6.5G    8.0G   16.3M
+obelix05                linux-x64      20  3.91  252.2G    3.7G    8.0G   15.6M
+obelix06                linux-x64      20  3.72  252.2G    2.5G    8.0G   16.2M
+obelix07                linux-x64      20  6.30  252.2G    7.6G    8.0G   15.8M
+obelix08                linux-x64      20  4.08  252.2G    6.4G    8.0G   16.6M
+obelix09                linux-x64      20  6.02  252.2G    7.4G    8.0G   15.1M
+obelix10                linux-x64      20  2.98  252.2G   10.4G    8.0G   13.6M
+obelix11                linux-x64      20  4.00  252.2G    5.2G    8.0G   15.9M
+obelix12                linux-x64      20  6.97  252.2G    4.0G    8.0G   15.2M
+obelix13                linux-x64      20  2.89  252.2G    2.2G    8.0G   14.9M
+obelix14                linux-x64      20  6.39  252.2G    8.8G    8.0G   15.3M
+obelix15                linux-x64      20  4.93  252.2G    6.6G    8.0G   16.0M
+obelix16                linux-x64      20  7.79  252.2G    7.5G    8.0G   15.5M
+```
+
 # 3. Extreme slowdowns of running jobs
 
 Sometimes the same job takes 6h of processing, others days. We are running statistics to try to discover what's happeining here, but most probably is related with #1 and #2. 
