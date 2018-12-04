@@ -1,4 +1,4 @@
-## zhs
+## zsh
 Despite bash is way more commonly used than zsh, and therefore all our scripts are written in bash for wider compatibility, zsh is more configurable. Used in combination with oh-my-zsh framework makes it much more friendly and easier to work with git repositories. 
 
 ## vim
