@@ -301,7 +301,7 @@ git submodule init
 git submodule update
 git submodule add https://github.com/<user>/submodule_dir submodule_dir
 ```
-# Extra documentation
+
 ## Update submodule
 ```
 cd submodule_dir
@@ -310,6 +310,8 @@ cd ..
 git add submodule_dir
 git commit m "Pulled down update to submodule_dir"
 ```
+
+# Extra documentation
 
 Here you can find useful links in case you want to learn more about Git, Github and git-flow. You should not need anything apart from what has been previously explained (as long as everyone stick to the plan), but extra knowledge does not harm!
 
