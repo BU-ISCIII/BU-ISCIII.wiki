@@ -1,0 +1,1 @@
+Here we will establish some programming rules and some development configuration for BU-ISCIII as well as code templates for most common programming languages in the unit: Python, bash and R
