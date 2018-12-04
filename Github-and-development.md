@@ -1,7 +1,12 @@
 # Introduction
 
 ## Development
-First thing first, when we start programming we need a comfortable environment. If you are already confortable with your own, feel free to use it and don't forget to share it with us. Right now, most of us use a common custom base of zsh and vim with a terminal multiplexer, and we wellcome you to try it if you want.
+First thing first, when we start programming we need a comfortable environment. Experience makes that each one of us improves its own environment and custom configurations, which is good, but here we can share our configurations, and get some new ideas or make a good introduction to our new students. If you are already confortable with your own, feel free to use it and don't forget to share it with us
+
+Right now, most of us use a common custom base including:
+1. Select a good text editor or IDE. In my case VIM is the winner, it is fully configurable, with an incredible community with tones of plugins, and the BEST of it is that it runs just in your terminal. Working with multiple ssh connections is the easiest, all of them with the same configuration just copying one file (.zshrc) into your home.
+2. ZSH configuration for a optimal use of the Linux terminal. ZSH next to OH-MY-ZSH plugin allows full terminal configuration, with many color and prompt information customization, as well as github plugins, and path autocomplete.
+3. 
 
 ## What is zsh?
 Zsh is a shell designed for interactive use, although it is also a powerful scripting language. It is very similar to bash but with more capability for custom configuration. Also is used by oh-my-zsh framework with makes the use of the terminal much more friendly.
@@ -23,4 +28,7 @@ Version control systems take charge of all that hustle for us, allowing us to fo
 ## Which version control system should I use?
 We keep all our repositories in GitHub and we use git-flow as branching model, so git is the obvious way to go.
 
-All the documentation you need to start developing with us can be found in the [wiki](https://github.com/BU-ISCIII/coding_documentation/wiki/Github-and-git-flow) of our repository [coding_documentation](https://github.com/BU-ISCIII/coding_documentation).
+## Getting started
+You can start using all this elements using the BU-ISCIII config files. Installing them is the easiest following the instructions in the repository [dotfiles](https://github.com/BU-ISCIII/dotfiles).
+
+And of course continue reading the docs!
