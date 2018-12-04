@@ -6,7 +6,7 @@ First thing first, when we start programming we need a comfortable environment. 
 Right now, most of us use a common custom base including:
 1. Select a good text editor or IDE. In my case VIM is the winner, it is fully configurable, with an incredible community with tones of plugins, and the BEST of it is that it runs just in your terminal. Working with multiple ssh connections is the easiest, all of them with the same configuration just copying one file (.zshrc) into your home.
 2. ZSH configuration for a optimal use of the Linux terminal. ZSH next to OH-MY-ZSH plugin allows full terminal configuration, with many color and prompt information customization, as well as github plugins, and path autocomplete.
-3. 
+3. [tmux](https://github.com/tmux/tmux/wiki) is a terminal multiplexer: it enables a number of terminals to be created, accessed, and controlled from a single screen
 
 ## What is zsh?
 Zsh is a shell designed for interactive use, although it is also a powerful scripting language. It is very similar to bash but with more capability for custom configuration. Also is used by oh-my-zsh framework with makes the use of the terminal much more friendly.
