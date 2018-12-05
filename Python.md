@@ -71,8 +71,7 @@ try:
     file = open(filename)
 except Exception as e:
     logging.getLogger().error("Something bad happened %s", e)
-
-´´´ 
+``` 
 * Use the `finally` clause to execute code whether or not an exception is raised in the try block. This is often useful for cleanup, i.e., closing a file.
 
 
