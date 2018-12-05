@@ -41,11 +41,10 @@ try:
 except Exception:
     logging.getLogger().error("Something bad happened", exc_info=True)
 ```
-May cause the control flow to be confusing. Easy to miss error cases when making library calls.
 
 #### Exceptions must follow certain conditions:
 
-* When an Exception statement is written in the code this should be documented inside the function description help. Example:
+* When an exception statement is written in the code this should be documented inside the function description help. Example:
       
 ```
 def connect_to_next_port(self, minimum):
@@ -66,9 +65,7 @@ def connect_to_next_port(self, minimum):
 * Libraries or packages may define their own exceptions. When doing so they must inherit from an existing exception class. Exception names should end in `Error` and should not introduce stutter `(foo.FooError)`.
 * Never use catch-all `except`: statements, or `catch Exception` or `StandardError`, unless you are re-raising the exception or in the outermost block in your thread (and printing an error message). Python is very tolerant in this regard and except: will really catch everything including misspelled names, sys.exit() calls, Ctrl+C interrupts, unittest failures and all kinds of other exceptions that you simply don’t want to catch.
 * Minimize the amount of code in a `try/except` block. The larger the body of the `try`, the more likely that an exception will be raised by a line of code that you didn’t expect to raise an exception. In those cases, the `try/except` block hides a real error.
-* Use the `finally` clause to execute code whether or not an exception is raised in the try block. This is often useful for cleanup, i.e., closing a file.
-
-When capturing an exception, use `as` rather than a comma. For example:
+* When capturing an exception, use `as` rather than a comma. For example:
 ```
 try:
     file = open(filename)
@@ -76,7 +73,7 @@ except Exception as e:
     logging.getLogger().error("Something bad happened %s", e)
 
 ´´´ 
-
+* Use the `finally` clause to execute code whether or not an exception is raised in the try block. This is often useful for cleanup, i.e., closing a file.
 
 
 
