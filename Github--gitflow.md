@@ -332,7 +332,7 @@ cd submodule_dir
 git pull
 cd ..
 git add submodule_dir
-git commit m "Pulled down update to submodule_dir"
+git commit -m "Pulled down update to submodule_dir"
 ```
 
 # Extra documentation
