@@ -16,7 +16,7 @@ Use blank lines between blocks to improve readability. For existing files, stay 
 
 Maximum line length is 80 characters.
 
-If you have to write strings that are longer than 80 characters, this should be done with a "here document" or an embedded newline if possible. Literal strings that have to be longer than 80 chars and can't sensibly be split are okay, but it's strongly preferred to find a way to make it shorter.
+If you have to write strings that are longer than 80 characters, this should be done with an embedded newline if possible. Literal strings that have to be longer than 80 chars and can't sensibly be split are okay, but it's strongly preferred to find a way to make it shorter.
 
 ##### _Bad:_
 ```shell
@@ -119,5 +119,5 @@ function my_good_func() {
 
 ```
 
-### Use and check return values
+### Error catching
 
