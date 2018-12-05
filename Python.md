@@ -10,6 +10,8 @@ Use blank lines between blocks to improve readability. Indentation is four space
 
 ### Catching and logging
 
+Exceptions are a means of breaking out of the normal flow of control of a code block to handle errors or other exceptional conditions.
+
 When designing exceptions, it's important to remember that they should be targeted both at humans and computers. That's why they should include an explicit message, and embed as much information as possible. 
 
 That will help to debug and write resilient programs that can pivot their behaviour depending on the attributes of exception, as seen above.
@@ -17,12 +19,58 @@ That will help to debug and write resilient programs that can pivot their behavi
 Also, silencing exceptions completely is to be considered as bad practice. 
 You should **not** write code like that:
 
-`try:
+##### _Bad:_
+```
+try:
     do_something()
 except Exception:
     # Whatever
     pass
-`
+```
+
+Not having any kind of information in a program where an exception occurs is a nightmare to debug.
+
+You should use the logging library. You can use the exc_info parameter to log a complete traceback when an exception occurs, which might help debugging on severe and unrecoverable failure:
+
+
+##### _Good:_
+
+```
+try:
+    do_something()
+except Exception:
+    logging.getLogger().error("Something bad happened", exc_info=True)
+```
+May cause the control flow to be confusing. Easy to miss error cases when making library calls.
+
+#### Exceptions must follow certain conditions:
+
+* When an Exception statement is written in the code this should be documented inside the function description help. Example:
+      
+```
+def connect_to_next_port(self, minimum):
+    """Connects to the next available port.
+
+    Args:
+      minimum: A port value greater or equal to 1024.
+    Raises:
+      ValueError: If the minimum port specified is less than 1024.
+      ConnectionError: If no available port is found.
+    Returns:
+      The new minimum port.
+    """
+```
+* Raise exceptions like this: `raise MyError('Error message')` or `raise MyError()`. Do not use the two-argument form `(raise MyError, 'Error message')`.
+* Make use of built-in exception classes when it makes sense. For example, raise a `ValueError` if you were passed a negative number but were expecting a positive one. Do not use `assert` statements for validating argument values of a public API. `assert` is used to ensure internal correctness, not to enforce correct usage nor to indicate that some unexpected event occurred. If an exception is desired in the latter cases, use a raise statement.
+* Libraries or packages may define their own exceptions. When doing so they must inherit from an existing exception class. Exception names should end in `Error` and should not introduce stutter `(foo.FooError)`.
+* Never use catch-all `except`: statements, or `catch Exception` or `StandardError`, unless you are re-raising the exception or in the outermost block in your thread (and printing an error message). Python is very tolerant in this regard and except: will really catch everything including misspelled names, sys.exit() calls, Ctrl+C interrupts, unittest failures and all kinds of other exceptions that you simply don’t want to catch.
+* Minimize the amount of code in a `try/except` block. The larger the body of the `try`, the more likely that an exception will be raised by a line of code that you didn’t expect to raise an exception. In those cases, the `try/except` block hides a real error.
+* Use the `finally` clause to execute code whether or not an exception is raised in the try block. This is often useful for cleanup, i.e., closing a file.
+
+When capturing an exception, use `as` rather than a comma. For example:
+
+
+
 
 
 
