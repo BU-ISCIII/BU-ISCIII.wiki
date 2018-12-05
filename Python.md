@@ -8,15 +8,15 @@ Indent 4 spaces. No tabs.
 
 Use blank lines between blocks to improve readability. Indentation is four spaces. Whatever you do, don't use tabs. For existing files, stay faithful to the existing indentation.
 
-### Catching and logging
+### Exception Handling errors
 
 Exceptions are a means of breaking out of the normal flow of control of a code block to handle errors or other exceptional conditions.
 
 When designing exceptions, it's important to remember that they should be targeted both at humans and computers. That's why they should include an explicit message, and embed as much information as possible. 
 
-That will help to debug and write resilient programs that can pivot their behaviour depending on the attributes of exception, as seen above.
+That will help to debug and write resilient programs that can pivot their behaviour depending on the attributes of exception.
 
-Also, silencing exceptions completely is to be considered as bad practice. 
+Silencing exceptions completely is to be considered as bad practice. 
 You should **not** write code like that:
 
 ##### _Bad:_
@@ -60,6 +60,7 @@ def connect_to_next_port(self, minimum):
       The new minimum port.
     """
 ```
+* Provide details about the error. This is extremely valuable to be able to log correctly errors or take further action and try to recover.
 * Raise exceptions like this: `raise MyError('Error message')` or `raise MyError()`. Do not use the two-argument form `(raise MyError, 'Error message')`.
 * Make use of built-in exception classes when it makes sense. For example, raise a `ValueError` if you were passed a negative number but were expecting a positive one. Do not use `assert` statements for validating argument values of a public API. `assert` is used to ensure internal correctness, not to enforce correct usage nor to indicate that some unexpected event occurred. If an exception is desired in the latter cases, use a raise statement.
 * Libraries or packages may define their own exceptions. When doing so they must inherit from an existing exception class. Exception names should end in `Error` and should not introduce stutter `(foo.FooError)`.
@@ -68,6 +69,14 @@ def connect_to_next_port(self, minimum):
 * Use the `finally` clause to execute code whether or not an exception is raised in the try block. This is often useful for cleanup, i.e., closing a file.
 
 When capturing an exception, use `as` rather than a comma. For example:
+```
+try:
+    file = open(filename)
+except Exception as e:
+    logging.getLogger().error("Something bad happened %s", e)
+
+´´´ 
+
 
 
 
