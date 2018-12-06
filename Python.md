@@ -28,7 +28,9 @@ logger.info('Finish updating records')
 ```
 
 #### Logging Configuration File
+Create a file named logging_config.ini in your application to configure the information in the logging file.
 
+Example:
 ```
 [loggers]
 keys=root
@@ -53,7 +55,7 @@ args=(sys.stderr,)
 format=%(asctime)s %(name)-12s %(levelname)-8s %(message)s
 
 ```
-Then use logging.config.fileConfig() in the code:
+Then use **logging.config.fileConfig()** in the code:
 ``` 
 import logging
 from logging.config import fileConfig
@@ -61,10 +63,12 @@ from logging.config import fileConfig
 fileConfig('logging_config.ini')
 logger = logging.getLogger()
 ``` 
-* `print` statement should not be use unless exceptional cases to inform the user 
-* Write logging records everywhere with proper level and the information to debug the code 
-* Use __name__ as the logger name
-* Capture exceptions and record them with traceback. It is always a good practice to record when something goes wrong, but it won’t be helpful if there is no traceback. You should capture exceptions and record them with traceback. By calling logger methods with exc_info=True parameter, traceback is dumped to the loggerFollowing is an example:
+* `print` statement should not be used unless exceptional cases to inform the user when it runs the code from console. 
+* Write logging records everywhere with proper level and the information to debug the code.
+* Use __name__ as the logger name.
+* Capture exceptions and record them with traceback. It is always a good practice to record when something goes wrong, but it won’t be helpful if there is no traceback. You should capture exceptions and record them with traceback. By calling logger methods with exc_info=True parameter, traceback is dumped to the logger. 
+
+Following is an example:
 
 ```
 try:
