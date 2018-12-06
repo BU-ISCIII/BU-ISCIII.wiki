@@ -8,7 +8,28 @@ Indent 4 spaces. No tabs.
 
 Use blank lines between blocks to improve readability. Indentation is four spaces. Whatever you do, don't use tabs. For existing files, stay faithful to the existing indentation.
 
-### Exception Handling errors
+### Logging
+
+Logging is an incredibly important feature of any application as it gives both programmers and people supporting the application key insight into what their systems are doing. Without proper logging we have no real idea as to why our applications fail and no real recourse for fixing these applications.
+
+```
+import logging
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
+
+logger.info('Start reading database')
+# read database here
+records = {'john': 55, 'tom': 66}
+logger.debug('Records: %s', records)
+logger.info('Updating records ...')
+# update records here
+logger.info('Finish updating records')
+
+```
+
+
+
+### Exception Handling Errors
 
 Exceptions are a means of breaking out of the normal flow of control of a code block to handle errors or other exceptional conditions.
 
