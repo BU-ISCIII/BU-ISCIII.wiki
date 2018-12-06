@@ -27,6 +27,60 @@ logger.info('Finish updating records')
 
 ```
 
+#### Logging Configuration File
+
+```
+[loggers]
+keys=root
+
+[handlers]
+keys=stream_handler
+
+[formatters]
+keys=formatter
+
+[logger_root]
+level=DEBUG
+handlers=stream_handler
+
+[handler_stream_handler]
+class=StreamHandler
+level=DEBUG
+formatter=formatter
+args=(sys.stderr,)
+
+[formatter_formatter]
+format=%(asctime)s %(name)-12s %(levelname)-8s %(message)s
+
+```
+Then use logging.config.fileConfig() in the code:
+``` 
+import logging
+from logging.config import fileConfig
+
+fileConfig('logging_config.ini')
+logger = logging.getLogger()
+``` 
+* `print` statement should not be use unless exceptional cases to inform the user 
+* Write logging records everywhere with proper level and the information to debug the code 
+* Use __name__ as the logger name
+* Capture exceptions and record them with traceback. It is always a good practice to record when something goes wrong, but it won’t be helpful if there is no traceback. You should capture exceptions and record them with traceback. By calling logger methods with exc_info=True parameter, traceback is dumped to the loggerFollowing is an example:
+
+```
+try:
+    open('/path/to/does/not/exist', 'rb')
+except (SystemExit, KeyboardInterrupt):
+    raise
+except Exception, e:
+    logger.error('Failed to open file', exc_info=True)
+
+```
+
+* Use rotating file handler. 
+* Setup a central log server when you have multiple servers
+
+
+
 
 
 ### Exception Handling Errors
