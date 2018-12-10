@@ -1,28 +1,5 @@
 This guidelines have beeing taken and modified from: http://adv-r.had.co.nz/Style.html
 
-## File names
-
-File names should be meaningful, written in lowercase characters only and end in .R. Both minus (-) and underscore (_) are good options to separate words within a file name, choosing whatever makes more sense. Never use dot (.), and never ever use whitespace ( ) for that purpose.
-
-```
-# Good
-fit-models.R
-utility_functions.R
-
-# Bad
-foo.r
-StuFF.r
-T3rr1bl3 N4m1ng.r
-```
-
-If files need to be run in sequence, prefix them with numbers and underscore (_):
-
-```
-0_download.R
-1_parse.R
-2_explore.R
-```
-
 ## Object names
 
 Variable and function names should be lowercase. Use an underscore (_) to separate words within a name. Generally, variable names should be nouns and function names should be verbs. Strive for names that are concise and meaningful (this is not easy!).
