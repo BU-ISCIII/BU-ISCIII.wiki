@@ -12,25 +12,11 @@ Use blank lines between blocks to improve readability. Indentation is four space
 
 Logging is an incredibly important feature of any application as it gives both programmers and people supporting the application key insight into what their systems are doing. Without proper logging we have no real idea as to why our applications fail and no real recourse for fixing these applications.
 
-```
-import logging
-logging.basicConfig(level=logging.INFO)
-logger = logging.getLogger(__name__)
-
-logger.info('Start reading database')
-# read database here
-records = {'john': 55, 'tom': 66}
-logger.debug('Records: %s', records)
-logger.info('Updating records ...')
-# update records here
-logger.info('Finish updating records')
-
-```
 
 #### Logging Configuration File
 Create a file named logging_config.ini in your application to configure the information in the logging file.
 
-Example:
+Example of logging file (logging_config.ini):
 ```
 [loggers]
 keys=root
@@ -41,31 +27,43 @@ keys=stream_handler
 [formatters]
 keys=formatter
 
+[loggers]
+keys=root
+
+[handlers]
+keys=logfile
+
+[formatters]
+keys=logfile_formatter
+
 [logger_root]
 level=DEBUG
-handlers=stream_handler
+handlers=logfile
 
-[handler_stream_handler]
-class=StreamHandler
-level=DEBUG
-formatter=formatter
-args=(sys.stderr,)
-
-[formatter_formatter]
+[formatter_logfile_formatter]
 format=%(asctime)s %(name)-12s %(levelname)-8s %(message)s
+
+[handler_logfile]
+class=handlers.RotatingFileHandler
+level=NOTSET
+## args(log_file_name, 'a', maxBytes , backupCount)
+args=('/srv/taranis/testing.log','a',150,5)
+formatter=logfile_formatter
 
 ```
 Then use **logging.config.fileConfig()** in the code:
 ``` 
 import logging
 from logging.config import fileConfig
+    def open_log (logger_name)
+    fileConfig('logging_config.ini')
+    logger = logging.getLogger(logger_name)
+    return logger
 
-fileConfig('logging_config.ini')
-logger = logging.getLogger()
 ``` 
 * `print` statement should not be used unless exceptional cases to inform the user when it runs the code from console. 
 * Write logging records everywhere with proper level and the information to debug the code.
-* Use __name__ as the logger name.
+* Use __name__ as the logger name, when the application and the logger code is in the same file. When the logger code is in a separate directory/file than the main application then use a logger name that identify the application.
 * Capture exceptions and record them with traceback. It is always a good practice to record when something goes wrong, but it won’t be helpful if there is no traceback. You should capture exceptions and record them with traceback. By calling logger methods with exc_info=True parameter, traceback is dumped to the logger. 
 
 Following is an example:
