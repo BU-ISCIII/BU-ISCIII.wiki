@@ -121,3 +121,4 @@ function my_good_func() {
 
 ### Error catching
 
+You MUST always use error catching. This varies a lot between programming languages so this issue will be further address in each programming languages code styles.
