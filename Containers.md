@@ -46,6 +46,8 @@ Here we establish a summary of the steps you need to follow for the creation of 
 
 <img src="https://github.com/BU-ISCIII/BU-ISCIII/blob/master/images/singularity_hub_flow.png" width="100%"/>
 
+You can also find useful this [slides](BU-ISCIII/curso_SeqGenBac_session1.X_NextflowAndSingularity.pdf)
+
 # Links
 1. [Singularity docs](https://www.sylabs.io/guides/2.5.1/user-guide/introduction.html)
 2. [SlideShare Singularity](https://www.slideshare.net/m31/containers-for-science-and-highperformance-computing)
