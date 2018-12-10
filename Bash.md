@@ -294,7 +294,11 @@ my_good_func() {
   return 1
 }
 ```
+Example:
+```Bash
+command &>> log_file || error ${LINENO} $(basename $0) "See log for more information. \ncommand: \n commando + params"
 
+```
 ### Check return values
 
 Always check return values and give informative error messages. For unpiped commands, use `$?` or check directly via an if statement to keep it simple. Use nonzero return values to indicate errors.
@@ -368,6 +372,132 @@ var="$(command "$(command1)")"
 
 Eval is evil! Eval munges the input when used for assignment to variables and can set variables without making it possible to check what those variables were. Avoid `eval` if possible.
 
+### Script template
+You can use this [file]() as template for creating a new script.
+
+### Dependency check
+You can dependency check using this script:
+```
+#!/bin/bash
+
+#=============================================================
+# HEADER
+#=============================================================
+
+#INSTITUTION:ISCIII
+#CENTRE:BU-ISCIII
+#AUTHOR: Pedro J. Sola
+VERSION=1.0 
+#CREATED: 19 March 2018
+#REVISION: 12 July 2018: add formated output and colors
+#AKNOWLEDGE: Colored text: https://stackoverflow.com/questions/5947742/how-to-change-the-output-color-of-echo-in-linux
+#DESCRIPTION:Short function to evaluate if programs are on path
+
+#================================================================
+# END_OF_HEADER
+#================================================================
+
+#SHORT USAGE RULES
+#LONG USAGE FUNCTION
+usage() {
+	cat << EOF
+Check_dependencies Short function to evaluate if files exist
+usage : $0 <program_name1> [program_name2] ...
+example: lib/check_dependencies.sh foo bar
+EOF
+}
+
+if [ $# = 0 ] ; then
+ usage >&2
+ exit 1
+fi
+
+#DECLARE FLAGS AND VARIABLES
+missing_dependencies=0
+
+#SET COLORS
+
+RED='\033[0;31m'
+GREEN='\033[0;32m'
+NC='\033[0m'
+
+printf '\n%s\t%20s\n' "DEPENDENCY" "STATUS"
+printf '%s\t%20s\n'   "----------" "------"
+
+for command in "$@"; do
+	#dependency_version=$($command --version)
+	length_command=$(echo $command | wc -m)
+	distance_table=$((30 - $length_command))
+	distance_expression=$(echo "%${distance_table}s")
+	
+	printf '%s' $command
+	if ! [ -x "$(which $command 2> /dev/null)" ]; then
+		
+		
+		printf $distance_expression
+		printf "${RED}NOT INSTALLED${NC} \n"
+		let missing_dependencies++
+	else
+		printf $distance_expression
+		printf "${GREEN}INSTALLED${NC} \n"
+	fi
+done
+
+if [ $missing_dependencies -gt 0 ]; then 
+	printf "${RED}ERROR${NC}: $missing_dependencies missing dependencies, aborting execution\n" >&2
+	exit 1
+fi
+```
+### Mandatory files checking
+```
+#!/bin/bash
+
+#=============================================================
+# HEADER
+#=============================================================
+
+#INSTITUTION:ISCIII
+#CENTRE:BU-ISCIII
+#AUTHOR: Pedro J. Sola
+VERSION=1.0 
+#CREATED: 19 March 2018
+#REVISION:
+#DESCRIPTION:Short function to evaluate if files exist
+
+#================================================================
+# END_OF_HEADER
+#================================================================
+
+#SHORT USAGE RULES
+#LONG USAGE FUNCTION
+usage() {
+	cat << EOF
+Check_mandatory_files Short function to evaluate if files exist
+usage : $0 <file1> [file2] ...
+example: lib/check_mandatory_files.sh foo.txt bar.fasta
+EOF
+}
+
+if [ $# = 0 ] ; then
+ usage >&2
+ exit
+fi
+
+#DECLARE FLAGS AND VARIABLES
+missing_files=0
+
+for file in "$@"; do
+	if [ ! -f $file ]; then
+		echo "$(basename $file)" "not supplied, please, introduce a valid file" >&2
+		let missing_files++
+	fi
+done
+
+if [ $missing_files -gt 0 ]; then 
+	echo "ERROR: $missing_files missing files, aborting execution" >&2
+	exit 1
+fi
+```
 ## References
 
 - [Shell Style Guide](https://google.github.io/styleguide/shell.xml)
