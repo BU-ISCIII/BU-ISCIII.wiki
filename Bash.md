@@ -4,34 +4,9 @@ While you should follow the code style that's already there for files that you'r
 
 ### Indentation
 
-Indent 2 spaces. No tabs.
+Indent 4 spaces. No tabs.
 
-Use blank lines between blocks to improve readability. Indentation is two spaces. Whatever you do, don't use tabs. For existing files, stay faithful to the existing indentation.
-
-### Line Length and Long Strings
-
-Maximum line length is 80 characters.
-
-If you have to write strings that are longer than 80 characters, this should be done with a "here document" or an embedded newline if possible. Literal strings that have to be longer than 80 chars and can't sensibly be split are okay, but it's strongly preferred to find a way to make it shorter.
-
-##### _Bad:_
-```shell
-long_string_1="I am an exceptionalllllllllllly looooooooooooooooooooooooooooooooooooooooong string."
-```
-
-##### _Good:_
-```shell
-cat <<END;
-I am an exceptionalllllllllllly 
-looooooooooooooooooooooooooooooooooooooooong string.
-END
-```
-
-##### _Good:_
-```shell
-long_string_2="I am an exceptionalllllllllllly 
- looooooooooooooooooooooooooooooooooooooooong string."
-```
+Use blank lines between blocks to improve readability. Indentation is four spaces. Whatever you do, don't use tabs. For existing files, stay faithful to the existing indentation.
 
 ### Pipelines
 
@@ -96,54 +71,6 @@ done
 ```
 
 ## Variables
-
-### Naming Conventions
-
-Meaningful self-documenting names should be used. If the variable name does not make it reasonably obvious as to the meaning of the variable, appropriate comments should be added.
-
-##### _Bad:_
-```shell
-local TitleCase=""
-local camelCase=""
-```
-
-##### _Good:_
-```shell
-local snake_case=""
-```
-
-Uppercase strings are reserved for global variables. (WARNING: In functions, only variables explicitly declared as local like `local foo=""` are really local.)
-
-##### _Bad:_
-```shell
-local UPPERCASE=""
-```
-
-##### _Good:_
-```shell
-UPPERCASE=""
-```
-
-Variable names should not clobber command names, such as `dir` or `pwd`.
-
-##### _Bad:_
-```shell
-local pwd=""
-```
-
-##### _Good:_
-```shell
-local pwd_read_in=""
-```
-
-Variable names for loop indexes should be named similarly to any variable you're looping through.
-
-##### _Good:_
-```shell
-for zone in ${zones}; do
-  something_with "${zone}"
-done
-```
 
 ### Use local variables
 
@@ -316,27 +243,6 @@ fi
 
 ## Functions
 
-### Naming Conventions
-
-Lower-case, with underscores to separate words. Parentheses are required after the function name. The `function` keyword is optional when `()` is present after the function name, but it aids readability and prevents [conflicts with alias declarations](http://zsh.sourceforge.net/Doc/Release/Shell-Grammar.html#Aliasing). But the POSIX specification says "`fname() compound-command[io-redirect ...]`", so we prefer the default from the specification!
-
-The opening brace should appear on the same line as the function name.
-
-##### _Bad:_
-```shell
-function my_bad_func {
-  ...
-}
-```
-
-##### _Good:_
-```shell
-my_good_func() {
-  ...
-}
-
-```
-
 Private or utility functions should be prefixed with an underscore:
 
 ##### _Good:_
@@ -403,14 +309,6 @@ mv "${file_list}" "${dest_dir}/"
 mv "${file_list}" "${dest_dir}/" || exit 1
 ```
 
-##### _Good:_
-```shell
-if ! mv "${file_list}" "${dest_dir}/"; then
-  echo "Unable to move ${file_list} to ${dest_dir}" >&2
-  exit 1
-fi
-```
-
 ##### _Good:_ use "$?" to get the last return value
 ```shell
 mv "${file_list}" "${dest_dir}/"
@@ -419,7 +317,35 @@ if [[ "$?" -ne 0 ]]; then
   exit 1
 fi
 ```
+You can use this function for each important command evaluation:
 
+```Bash
+# Error handling
+error(){
+  local parent_lineno="$1"
+  local script="$2"
+  local message="$3"
+  local code="${4:-1}"
+
+	RED='\033[0;31m'
+	NC='\033[0m'
+
+  if [[ -n "$message" ]] ; then
+    echo -e "\n---------------------------------------\n"
+    echo -e "${RED}ERROR${NC} in Script $script on or near line ${parent_lineno}; exiting with status ${code}"
+    echo -e "MESSAGE:\n"
+    echo -e "$message"
+    echo -e "\n---------------------------------------\n"
+  else
+    echo -e "\n---------------------------------------\n"
+    echo -e "${RED}ERROR${NC} in Script $script on or near line ${parent_lineno}; exiting with status ${code}"
+    echo -e "\n---------------------------------------\n"
+  fi
+
+  exit "${code}"
+}
+
+```
 ## Features and Bugs
 
 ### Command Substitution
