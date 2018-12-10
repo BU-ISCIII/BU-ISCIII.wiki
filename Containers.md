@@ -36,27 +36,15 @@ SCIF is natively included in Singularity, understand it as a standard for config
 In BU-ISCIII we have decided to follow Sci-f specification, using Singularity as main container utility, Singularity-Hub as main container repository and github as version control system.
 
 ## Workflow for a new nextflow pipeline.
-Here we establish a summary of the steps you need to follow for the creation of a new container using SciF specification using SCIF Builder, and adapting its usage for Nextflow.
+Here we establish a summary of the steps you need to follow for the creation of a new container using SciF specification using SCIF Builder, and adapting its usage for Nextflow. For a initial guide for practice all this stuff you must go to [nextflow-scif repo](https://github.com/BU-ISCIII/nextflow-scif), there you will find how to perform all this next steps:
 
-### Github repo
+1. Create github repo
+2. Create Singularity/Docker recipe (example in toy repo)
+3. SCIF recipe (example in toy repo and all BU-ISCIII scif recipes can be found in [scif_app_recipes repo](https://github.com/BU-ISCIII/scif_app_recipes))
+4. Circleci config file (example in toy repo)
+5. Nextflow script (example in toy repo)
 
-### Singularity recipe
-
-### SCIF recipe
-You can configure your container using apps labels instead of installing everything in the %post section
-
-### Circleci
-
-### Nextflow script
-
-### Upload container to Singularity Hub (optional)
 <img src="https://github.com/BU-ISCIII/BU-ISCIII/blob/master/images/singularity_hub_flow.png" width="100%"/>
-
-## Examples of Singularity/Sci-f Usage
-### Use a container in Docker or Singularity Hub.
-
-### Build and use a local image.
-
 
 # Links
 1. [Singularity docs](https://www.sylabs.io/guides/2.5.1/user-guide/introduction.html)
