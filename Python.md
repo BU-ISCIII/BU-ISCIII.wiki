@@ -1,14 +1,4 @@
-## General Code Style
-
-While you should follow the code style that's already there for files that you're modifying, the following are required for any new code.
-
-### Indentation
-
-Indent 4 spaces. No tabs.
-
-Use blank lines between blocks to improve readability. Indentation is four spaces. Whatever you do, don't use tabs. For existing files, stay faithful to the existing indentation.
-
-### Logging
+## Logging
 
 Logging is an incredibly important feature of any application as it gives both programmers and people supporting the application key insight into what their systems are doing. Without proper logging we have no real idea as to why our applications fail and no real recourse for fixing these applications.
 
@@ -82,10 +72,7 @@ except Exception, e:
 * Setup a central log server when you have multiple servers
 
 
-
-
-
-### Exception Handling Errors
+## Exception Handling Errors
 
 Exceptions are a means of breaking out of the normal flow of control of a code block to handle errors or other exceptional conditions.
 
@@ -152,7 +139,12 @@ except Exception as e:
 * Use the `finally` clause to execute code whether or not an exception is raised in the try block. This is often useful for cleanup, i.e., closing a file.
 
 
+## References
 
+- [Pyguide](http://google.github.io/styleguide/pyguide.html)
+- [Exception handling guide](https://julien.danjou.info/python-exceptions-guide/)
+- [Python Logging](https://docs.python-guide.org/writing/logging/)
+- [Good logging practice in python](https://fangpenlin.com/posts/2012/08/26/good-logging-practice-in-python/)
 
 
 
