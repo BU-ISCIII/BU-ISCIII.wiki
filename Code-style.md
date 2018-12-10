@@ -1,12 +1,7 @@
 Please follow these coding standards when writing code for BU-ISCIII.
 
 ## General guidelines
-
-## General Code Style
-
-While you should follow the code style that's already there for files that you're modifying, the following are required for any new code.
-
-## File names
+### File names
 
 File names should be meaningful, written in lowercase characters only and end in .R. Both minus (-) and underscore (_) are good options to separate words within a file name, choosing whatever makes more sense. Never use dot (.), and never ever use whitespace ( ) for that purpose.
 
@@ -28,6 +23,11 @@ If files need to be run in sequence, prefix them with numbers and underscore (_)
 1_parse.R
 2_explore.R
 ```
+
+## General Code Style
+
+While you should follow the code style that's already there for files that you're modifying, the following are required for any new code.
+
 
 ### Indentation
 
