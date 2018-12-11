@@ -335,6 +335,11 @@ git add submodule_dir
 git commit -m "Pulled down update to submodule_dir"
 ```
 
+## Check files with merge conflicts
+```
+git diff --name-only --diff-filter=U
+```
+
 # Extra documentation
 
 Here you can find useful links in case you want to learn more about Git, Github and git-flow. You should not need anything apart from what has been previously explained (as long as everyone stick to the plan), but extra knowledge does not harm!
