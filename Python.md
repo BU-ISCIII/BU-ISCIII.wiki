@@ -7,7 +7,7 @@ Logging is an incredibly important feature of any application as it gives both p
 Create a file named logging_config.ini in your application to configure the information in the logging file.
 
 Example of logging file (logging_config.ini):
-```
+```Python
 [loggers]
 keys=root
 
@@ -42,7 +42,7 @@ formatter=logfile_formatter
 
 ```
 Then use **logging.config.fileConfig()** in the code:
-``` 
+```Python
 import logging
 from logging.config import fileConfig
     def open_log (logger_name)
@@ -58,7 +58,7 @@ from logging.config import fileConfig
 
 Following is an example:
 
-```
+```Python
 try:
     open('/path/to/does/not/exist', 'rb')
 except (SystemExit, KeyboardInterrupt):
@@ -84,7 +84,7 @@ Silencing exceptions completely is to be considered as bad practice.
 You should **not** write code like that:
 
 ##### _Bad:_
-```
+```Python
 try:
     do_something()
 except Exception:
