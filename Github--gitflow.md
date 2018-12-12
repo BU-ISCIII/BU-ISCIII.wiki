@@ -37,6 +37,62 @@ In order to start working with Github and git-flow, you will just need to:
 
 Finally, ask an admin to make you a collaborator of the BU-ISCIII repository and you are ready to go.
 
+## File status
+
+Pay attention now — here is the main thing to remember about Git if you want the rest of your learning process to go smoothly. Git has four main states that your files can reside in: committed, modified, and staged:
+
+* Untracked means that the file is not been tracked by git.
+
+* Unmodified means that the data is safely stored in your local database.
+
+* Modified means that you have changed the file but have not committed it to your database yet.
+
+* Staged means that you have marked a modified file in its current version to go into your next commit snapshot.
+
+![](https://git-scm.com/book/en/v2/images/lifecycle.png)
+
+Each file in your working directory can be in one of two states: tracked or untracked. Tracked files are files that were in the last snapshot; they can be unmodified, modified, or staged. In short, tracked files are files that Git knows about.
+
+Untracked files are everything else — any files in your working directory that were not in your last snapshot and are not in your staging area. When you first clone a repository, all of your files will be tracked and unmodified because Git just checked them out and you haven’t edited anything.
+
+As you edit files, Git sees them as modified, because you’ve changed them since your last commit. As you work, you selectively stage these modified files and then commit all those staged changes, and the cycle repeats.
+
+To summ up: If a particular version of a file is in the Git directory, it’s considered committed and unmodified. If it has been modified and was added to the staging area, it is staged. And if it was changed since it was checked out but has not been staged, it is modified.
+
+## Checking the status of a file
+
+File status can be check with `git status` and looks like this:
+
+```
+$ git status
+On branch master
+Your branch is up-to-date with 'origin/master'.
+Changes to be committed:
+  (use "git reset HEAD <file>..." to unstage)
+
+    new file:   README
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git checkout -- <file>..." to discard changes in working directory)
+
+    modified:   CONTRIBUTING.md
+```
+
+File status change when you add, modify or delete a file. In order to reverse changes to previous commit, you can simply `git checkout` the repository. When you are ready to make a new commit, stage the changes you want to include with `git add`. Not all changes have to be staged, only the ones that correspond to that particular commit.
+
+```
+$ git add CONTRIBUTING.md
+$ git status
+On branch master
+Your branch is up-to-date with 'origin/master'.
+Changes to be committed:
+  (use "git reset HEAD <file>..." to unstage)
+
+    new file:   README
+    modified:   CONTRIBUTING.md
+```
+
 # Our working methodology
 ## Introduction
 
