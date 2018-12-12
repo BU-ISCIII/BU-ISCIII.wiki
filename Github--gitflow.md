@@ -319,6 +319,10 @@ Do not make any changes here, THIS BRANCH IS NOT FOR DEVELOPMENT. Everything sho
 
 `git flow release finish <version>`
 
+Version tags to the main repository have to be manually pushed:
+
+`git push --tags`
+
 ## Download submodule
 ```
 git submodule init
