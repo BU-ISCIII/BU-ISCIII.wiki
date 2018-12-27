@@ -426,3 +426,7 @@ Here you can find useful links in case you want to learn more about Git, Github 
 
 * [Official guides](https://guides.github.com/)
 
+## Git is fun!
+
+![http://www.htzcomic.com/2018/12/25/git/](http://www.htzcomic.com/comics/2018-12-25-1223.png)
+
