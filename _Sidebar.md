@@ -17,7 +17,7 @@
    3. [[Service portfolio]]
    4. [[Service documentation]]
       - [[Article for user]]
-      - [[Usage and documentation of pipeline (one for service)]]
+      - [[Pipelines]]
       - [[Delivery document- template de entrega por servcicio.]]  
    6. [[Delivery methods]] 
    5. [[Update policy (DB and software)]]
