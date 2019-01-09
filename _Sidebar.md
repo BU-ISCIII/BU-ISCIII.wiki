@@ -18,7 +18,8 @@
    4. [[Service documentation]]
       - [[Article for user]]
       - [[Usage and documentation of pipeline (one for service)]]
-      - [[Delivery document- template de entrega por servcicio.]]   
+      - [[Delivery document- template de entrega por servcicio.]]  
+   6. Delivery methods 
    5. [[Update policy (DB and software)]]
 - [[Github and development]]
     - [[Github- gitflow]]
