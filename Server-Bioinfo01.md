@@ -70,9 +70,9 @@ Services machines are mainly used as linux filesystem servers. This machines are
         - write permissions for managing samba shared folders 
         - Samba server restart.
     - Main shared folders:
-        - bioinfo_doc: main documentation folder for BU-ISCIII (See [bioinfo_doc structure]())
+        - bioinfo_doc: main documentation folder for BU-ISCIII (See [[bioinfo_doc]])
         - courseNGS: shared folder for courses documentation to the students.
         - NGSGenomica: shared folder with Genomica Unit.
         - master2017: shared folder for Master students.
-        - Shared folders for service delivery (See [How to deliver a service]()).
+        - Shared folders for service delivery (See how to deliver a service in [[Delivery methods]]).
 - **Amnesix**: VM for backup tasks.
