@@ -13,7 +13,6 @@
    2. [[Data structure]]
       - [[bioinfo_doc]]
       - [[bioinformatics]]
-      - [[extension explication (_NC, _DEL, S, C, P)]]
    3. [[Service portfolio]]
    4. [[Service documentation]]
       - [[Article for user]]
