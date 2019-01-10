@@ -1,0 +1,6 @@
+## Introduction
+In this section we are going to explain how BU-ISCIII manages service requests. BU-ISCIII provides support to ISCIII users offering a set of services described in our portfolio, which will be described in the next section. Users can ask for a service using our iSkyLIMS application, it is implemented using a web interface and users can access select the service they want to ask, identify the data to analyze and track the status of its request in time.
+
+The service flow begins when a user asks for a new service, the petition is recorded using iSkyLIMS and a notification is sent to the user and to BU-ISCIII responsible. The petition is evaluated and a resolution is created, accepting or denying the service. If accepted, the service is queued till the responsible for the task is available and then passes to in progress state. Finally, when the service is finished a delivery is sent to the researcher and the service passes to Delivered state.
+
+<img src="https://github.com/BU-ISCIII/BU-ISCIII/blob/master/images/service_management.png" width="70%"/>
