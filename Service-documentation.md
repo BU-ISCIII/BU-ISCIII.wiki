@@ -1,0 +1,65 @@
+## Introduction
+BU-ISCIII offers a bunch of services determined in its [[Services portfolio]] with fixed input and output. The pipelines developed offer standard analysis for different experiments of next generation sequencing data involving human and microbial research.
+In order to get access to this pipelines users have three possibilities:
+- **Ask for a service**: we will download the data and perform the analysis making a delivery of the results and an analysis report.
+- **Do it yourself** asking for a Virtual Machine or HPC access and following each service documentation (linux and bioinformatics skills required.)
+- **Do it yourself** using our galaxy server implementation (*Coming soon*)
+
+## Services available
+
+- Trio/family variant calling
+    - Description
+    - Pipeline repo
+    - Results report
+- Variant calling and annotation
+    - Description
+    - Pipeline repo
+    - Results report
+- Microbial: Whole genome outbreak analysis
+    - Description
+    - Pipeline repo
+    - Results report
+- Microbial: wgMLST
+    - Description
+    - Pipeline repo
+    - Results report
+- Microbial: MLST + virulence + AMR + plasmid analysis
+    - Description
+    - Pipeline repo
+    - Results report
+- Microbial: Assembly + automatic annotation
+    - Description
+    - Pipeline repo
+    - Results report
+- Microbial: plasmidID pipeline - strain plasmid characterization
+    - Description
+    - Pipeline repo
+    - Results report
+- miRNA-Seq analysis
+    - Description
+    - Pipeline repo
+    - Results report
+- mRNA-Seq analysis
+    - Description
+    - Pipeline repo
+    - Results report
+- Low frequency variant detection
+    - Description
+    - Pipeline repo
+    - Results report
+- Viral: assembly and minor variants detection
+    - Description
+    - Pipeline repo
+    - Results report
+- 16S taxonomic profiling
+    - Description
+    - Pipeline repo
+    - Results report
+- Shotgun metagenomics
+    - Description
+    - Pipeline repo
+    - Results report
+- Peak detection and annotation
+    - Description
+    - Pipeline repo
+    - Results report
