@@ -1,5 +1,5 @@
 ## Introduction
-BU-ISCIII offers a bunch of services determined in its [[Services portfolio]] with fixed input and output. The pipelines developed offer standard analysis for different experiments of next generation sequencing data involving human and microbial research.
+BU-ISCIII offers a bunch of services determined in its [[Service portfolio]] with fixed input and output. The pipelines developed offer standard analysis for different experiments of next generation sequencing data involving human and microbial research.
 In order to get access to this pipelines users have three possibilities:
 - **Ask for a service**: we will download the data and perform the analysis making a delivery of the results and an analysis report.
 - **Do it yourself** asking for a Virtual Machine or HPC access and following each service documentation (linux and bioinformatics skills required.)
