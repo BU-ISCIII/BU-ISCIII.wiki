@@ -6,11 +6,11 @@ An inventory with IPs, HOSTNAMES and item ids can be found in our shared resourc
 
 Panoramix has to be mounted each time the machine is restarted:
 
-```sudo mount -t cifs -o username=panoramix/mjuliam //panoramix/bioinfo_doc /processing_Data/bioinfo_doc```
+```sudo mount -t cifs -o username=panoramix/<user_name> //panoramix/bioinfo_doc /processing_Data/bioinfo_doc```
 
 Only on demand (the command crashes sometimes and need to be killed and remounted), you can mount bioinformatics' shared folder from the HPC:
 
-```sudo sshfs -o allow_other,default_permissions mjuliam@asterix.isciii.es:/processing_Data/bioinformatics /processing_Data/bioinformatics```
+```sudo sshfs -o allow_other,default_permissions <user_name>@asterix.isciii.es:/processing_Data/bioinformatics /processing_Data/bioinformatics```
 
 If stuck, `kill -9` and:
 
