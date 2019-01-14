@@ -11,7 +11,7 @@ Here we describe how to use this resources.
 
 
 ### sFTP
-ISCIII's sFTP is managed using syncplify.me software. BU-ISCIII has access to its own virtual sftp site ```sftpbioinfo```. Instructions for accessing the resouce are located in [[bioinfo_doc]]/documentation/sftp/Guía de Administración para Bioinformática de su Virtual SFTP.pdf
+ISCIII's sFTP is managed using syncplify.me software. BU-ISCIII has access to its own virtual sftp site ```sftpbioinfo```. Instructions for accessing the resouce are located in [[bioinfo_doc]]/documentation/sftp/Guía de Administración para Bioinformática de su Virtual SFTP.pdf. Also in this folder you can find a easy tutorial for setting up Filezilla and access the sftp.
 
 BU-ISCIII has a shared folder named sftp an located in ```/processing_Data/bioinformatics/sftp``` with 500 gb available for data sharing. Any folder/file copied to this directory is seen in the virtual sftp site for access and sharing configuration. A folder for each ISCIII research group is generated and shared with the service requesting users, also custom folders can be generated for specific purposes. sftp folder looks like this:
 
@@ -58,11 +58,17 @@ Here you can see all virtual folders created (they match the folders you see in 
 Name the folder, you should use the same name as the folder in /processing_Data/bioinformatics/sftp. Then select the folder in the dropdown list menu. Finally save the changes:
 <img src="https://github.com/BU-ISCIII/BU-ISCIII/blob/master/images/syncfyme_tut4.PNG" width="100%"/>
 
-
+Now you have to add the user/s you are going to grant access to the virtual folder you just created. Go to Users tab in the left menu. You will see all the users present in the system, you can check if the user you are goint to add is already registered. If so go to the next step. If it is not created click on **Add** for adding a new user.
 <img src="https://github.com/BU-ISCIII/BU-ISCIII/blob/master/images/syncfyme_tut5.PNG" width="100%"/>
 
+There are two possibilities here:
+- You want to grant access to a ISCIII user with a active domain user. If so you must set as username the ISCIII email for the user (smonzon@isciii.es, for instance), and you have to select active directory in the dropdown list menu. If you want to grant access to a user with no active domain user you can create a local user, name the username as you want and select Normal user in the dropdown list menu. In any case you have to select InfoSFTP in the remaining menu which will add the IT department SFTP basic user information to the users sftp home. Click next.
 <img src="https://github.com/BU-ISCIII/BU-ISCIII/blob/master/images/syncfyme_tut6.PNG" width="100%"/>
 
+Finally if there is a Normal user you will have to provide a password for the user, use a GOOD password as explained in the document [[bioinfo_doc]]/documentation/sftp/Guía de Administración para Bioinformática de su Virtual SFTP.pdf. If it is an active directory user you just need to press ok and finish the user creation, unless you want some special permission configuration.
 <img src="https://github.com/BU-ISCIII/BU-ISCIII/blob/master/images/syncfyme_tut7.PNG" width="100%"/>
 
+Once the user is created you have to grant access to the virtual folder you want. Click in Users tab, select the user you have just created and click Virtual Folders horizontal tab. Then add a new virtual folder and select the one you want to grant access to. **Important** mark the visible checkbox for the virtualfolder to be visible to the user. If you want to grant write permission you can set it here, by default only view and download is allowed. Finally **DON'T FORGET** to save user information in the upper right of the page!
 <img src="https://github.com/BU-ISCIII/BU-ISCIII/blob/master/images/syncfyme_tut8.PNG" width="100%"/>
+
+And that's all, you can add the virtual folder to your own user the same way you just did for the researcher in order to test with Filezilla if everything looks fine. You can add as many virtualfolders as you want to any users, you'll just see more folders once connected to the sftpbioinfo through Filezilla.
