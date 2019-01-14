@@ -47,19 +47,18 @@ Once this is set there are two possibilities:
 3. Configure sftp shared folder access.
 Go to virtual sftp site, an use our credentials to access it, as said below you can find this information in [[bioinfo_doc]]/documentation/sftp/Guía de Administración para Bioinformática de su Virtual SFTP.pdf
 
-![](images/syncfyme_tut1.PNG) 
-<img src="https://github.com/BU-ISCIII/BU-ISCIII/blob/master/images/syncfyme_tut1.PNG" width="100%"/>
+<img src="https://github.com/BU-ISCIII/BU-ISCIII/blob/master/images/syncfyme_tut1.PNG" width="50%"/>
 
- <img src="https://github.com/BU-ISCIII/BU-ISCIII/blob/master/images/syncfyme_tut2.PNG" width="100%"/>
+<img src="https://github.com/BU-ISCIII/BU-ISCIII/blob/master/images/syncfyme_tut2.PNG" width="100%"/>
 
- <img src="https://github.com/BU-ISCIII/BU-ISCIII/blob/master/images/syncfyme_tut3.PNG" width="100%"/>
+<img src="https://github.com/BU-ISCIII/BU-ISCIII/blob/master/images/syncfyme_tut3.PNG" width="100%"/>
 
- <img src="https://github.com/BU-ISCIII/BU-ISCIII/blob/master/images/syncfyme_tut4.PNG" width="100%"/>
+<img src="https://github.com/BU-ISCIII/BU-ISCIII/blob/master/images/syncfyme_tut4.PNG" width="100%"/>
 
- <img src="https://github.com/BU-ISCIII/BU-ISCIII/blob/master/images/syncfyme_tut5.PNG" width="100%"/>
+<img src="https://github.com/BU-ISCIII/BU-ISCIII/blob/master/images/syncfyme_tut5.PNG" width="100%"/>
 
- <img src="https://github.com/BU-ISCIII/BU-ISCIII/blob/master/images/syncfyme_tut6.PNG" width="100%"/>
+<img src="https://github.com/BU-ISCIII/BU-ISCIII/blob/master/images/syncfyme_tut6.PNG" width="100%"/>
 
- <img src="https://github.com/BU-ISCIII/BU-ISCIII/blob/master/images/syncfyme_tut7.PNG" width="100%"/>
+<img src="https://github.com/BU-ISCIII/BU-ISCIII/blob/master/images/syncfyme_tut7.PNG" width="100%"/>
 
- <img src="https://github.com/BU-ISCIII/BU-ISCIII/blob/master/images/syncfyme_tut8.PNG" width="100%"/>
+<img src="https://github.com/BU-ISCIII/BU-ISCIII/blob/master/images/syncfyme_tut8.PNG" width="100%"/>
