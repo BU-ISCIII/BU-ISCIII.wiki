@@ -13,11 +13,11 @@ Here we describe how to use this resources.
 ### sFTP
 ISCIII's sFTP is managed using syncplify.me software. BU-ISCIII has access to its own virtual sftp site ```sftpbioinfo```. Instructions for accessing the resouce are located in [[bioinfo_doc]]/documentation/sftp/Guía de Administración para Bioinformática de su Virtual SFTP.pdf
 
-BU-ISCIII has a shared folder named sftp an located in ```/processing_Data/sftp``` with 500 gb available for data sharing. Any folder/file copied to this directory is seen in the virtual sftp site for access and sharing configuration. A folder for each ISCIII research group is generated and shared with the service requesting users, also custom folders can be generated for specific purposes. sftp folder looks like this:
+BU-ISCIII has a shared folder named sftp an located in ```/processing_Data/bioinformatics/sftp``` with 500 gb available for data sharing. Any folder/file copied to this directory is seen in the virtual sftp site for access and sharing configuration. A folder for each ISCIII research group is generated and shared with the service requesting users, also custom folders can be generated for specific purposes. sftp folder looks like this:
 
 ```
 pwd
-    /processing_Data/sftp
+    /processing_Data/bioinformatics/sftp
 ls
 labbacteriavac
 SpainUDP
@@ -34,7 +34,7 @@ GeneticDiagnosis
         - 02-preprocessing to 02_preprocessing_NC
 Depending on the analysis more folders may not be needed, please evaluate which files are needed specially when they are really BIG files like fastq, bam, etc (Send only one bam per sample). Moreover you need to assure that analysis has been **cleaned** and not duplicates or intermediate files are sent to the researcher (unless the researcher specifically has requested them).
 
-2. Copy service results to /processing_Data/sftp/{folder} excluding "_NC" folders, scripts, and lablogs.
+2. Copy service results to /processing_Data/bioinformatics/sftp/{folder} excluding "_NC" folders, scripts, and lablogs.
 
 ```Bash
 rsync -rlv --exclude "*_NC" --exclude "*.sh" --exclude "lablog" --exclude "*.R" {service_path} {sftp_shared_folder}
@@ -49,11 +49,15 @@ Go to virtual sftp site, an use our credentials to access it, as said below you 
 
 <img src="https://github.com/BU-ISCIII/BU-ISCIII/blob/master/images/syncfyme_tut1.PNG" width="50%"/>
 
+Once logged in go to Virtual File Systems tab on the left menu:
 <img src="https://github.com/BU-ISCIII/BU-ISCIII/blob/master/images/syncfyme_tut2.PNG" width="100%"/>
 
+Here you can see all virtual folders created (they match the folders you see in /processing_Data/bioinformatics/sftp). Click **Add** for creating a new one:
 <img src="https://github.com/BU-ISCIII/BU-ISCIII/blob/master/images/syncfyme_tut3.PNG" width="100%"/>
 
+Name the folder, you should use the same name as the folder in /processing_Data/bioinformatics/sftp. Then select the folder in the dropdown list menu. Finally save the changes:
 <img src="https://github.com/BU-ISCIII/BU-ISCIII/blob/master/images/syncfyme_tut4.PNG" width="100%"/>
+
 
 <img src="https://github.com/BU-ISCIII/BU-ISCIII/blob/master/images/syncfyme_tut5.PNG" width="100%"/>
 
