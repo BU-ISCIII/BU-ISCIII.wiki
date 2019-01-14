@@ -6,7 +6,8 @@ BU-ISCIII has two possible methods for results sharing with the requesting users
 - **Bioinformatics sFTP resource** managed with syncplify.me software mantained by the IT department.
 
 Here we describe how to use this resources.
-## Delivery methos
+
+## Delivery methods
 ### SAMBA shares
 
 
