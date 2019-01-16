@@ -9,6 +9,36 @@ Here we describe how to use this resources.
 
 ## Delivery methods
 ### SAMBA shares
+In section [[Server Bioinfo01]] was described panoramix as a virtual machine used as linux filesystem server. Panoramix is connected to ISCIII active directory and has a samba server for folder sharing. 
+Configuration of new shared folders is delegated to user **bioinfoadm** managed by BU-ISCIII. Here we explain how to create new shared folders in panoramix:
+
+1. Connect to panoramix using ssh, please ask for password if needed.
+```Bash
+ssh -X bioinfoadm@panoramix
+``` 
+2. Samba config file for shared folder configuration is located in ```/etc/samba/smbdir.conf```. Each folder configuration is set using this template:
+```
+[bioinfo_doc]
+        comment = Carpeta Compartida Unidad de Bioinformatica
+        path = /srv/bioinfo_doc
+        browsable = no
+        read only = no
+        guest ok = no
+        valid users = panoramix\icuesta,panoramix\smonzon,pjsola
+        write list = panoramix\icuesta,panoramix\smonzon,pjsola
+        create mask = 664
+        directory mask = 775
+        force group = bioinfo
+```
+You can give access to active directory users, or to local panoramix users as in the example. For local users you have to create the local user and add it to the active directory database.
+```
+## Look for commands to do this
+```
+
+3. Restart samba server for the changes to be effective.
+```
+sudo /etc/init.d/smb restart
+```
 
 
 ### sFTP
