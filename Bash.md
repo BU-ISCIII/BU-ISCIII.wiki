@@ -24,9 +24,9 @@ command1 | command2 | command3 | command4 | command5 | command6 | command7
 ##### _Good:_
 ```shell
 command1 \
-  | command2 \
-  | command3 \
-  | command4
+    | command2 \
+    | command3 \
+    | command4
 ```
 
 ##### _Good:_ All fits on one line
@@ -55,18 +55,18 @@ Put `; do` and `; then` on the same line as the `while`, `for` or `if`.
 ##### _Good:_
 ```shell
 for dir in ${dirs_to_cleanup}; do
-  if [[ -d "${dir}/${ORACLE_SID}" ]]; then
-    log_date "Cleaning up old files in ${dir}/${ORACLE_SID}"
-    rm "${dir}/${ORACLE_SID}/"*
-    if [[ "$?" -ne 0 ]]; then
-      error_message
+    if [[ -d "${dir}/${ORACLE_SID}" ]]; then
+        log_date "Cleaning up old files in ${dir}/${ORACLE_SID}"
+        rm "${dir}/${ORACLE_SID}/"*
+        if [[ "$?" -ne 0 ]]; then
+            error_message
+        fi
+    else
+        mkdir -p "${dir}/${ORACLE_SID}"
+        if [[ "$?" -ne 0 ]]; then
+            error_message
+        fi
     fi
-  else
-    mkdir -p "${dir}/${ORACLE_SID}"
-    if [[ "$?" -ne 0 ]]; then
-      error_message
-    fi
-  fi
 done
 ```
 
@@ -79,8 +79,8 @@ Ensure that local variables are only seen inside a function and its children by 
 ##### _Bad:_
 ```shell
 function func_bad() {
-  global_var=37  #  Visible only within the function block
-                 #  before the function has been called. 
+    global_var=37  #  Visible only within the function block
+                   #  before the function has been called. 
 }
 
 echo "global_var = $global_var"  # Function "func_bad" has not yet been called,
@@ -94,9 +94,9 @@ echo "global_var = $global_var"  # global_var = 37
 ##### _Good:_
 ```shell
 func_good() {
-  local local_var=""
-  local_var=37
-  echo $local_var
+    local local_var=""
+    local_var=37
+    echo $local_var
 }
 
 echo "local_var = $local_var" # local
@@ -115,36 +115,36 @@ In the next example, lots of global variables are used over and over again, but 
 #!/bin/bash
 
 parse_json() {
-  parent_prop=$1
-  prop=$2
+    parent_prop=$1
+    prop=$2
 
-  # "'TODO: fix this hack' is the Snooze button of development" - @iamdevloper
-  result=`echo $json \
-    | sed 's/\\\\\//\//g' \
-    | sed 's/^[\ ]*//g' \
-    | sed 's/[{}]//g' \
-    | awk -v k="$parent_prop" '{n=split($0,a,"\","); for (i=1; i<=n; i++) print a[i]}' \
-    | sed 's/\"\:\"/\|/g' \
-    | sed 's/"[\,]/ /g' \
-    | sed 's/\"//g' \
-    | grep "$prop|" \
-    | sed "s/^$prop|//g"`
+    # "'TODO: fix this hack' is the Snooze button of development" - @iamdevloper
+    result=`echo $json \
+        | sed 's/\\\\\//\//g' \
+        | sed 's/^[\ ]*//g' \
+        | sed 's/[{}]//g' \
+        | awk -v k="$parent_prop" '{n=split($0,a,"\","); for (i=1; i<=n; i++) print a[i]}' \
+        | sed 's/\"\:\"/\|/g' \
+        | sed 's/"[\,]/ /g' \
+        | sed 's/\"//g' \
+        | grep "$prop|" \
+        | sed "s/^$prop|//g"`
 }
 
 parse_ubuntuusers_json() {
-  json=`curl -s -X GET 'http://suckup.de/planet-ubuntuusers-json/json.php?callback='`
+    json=`curl -s -X GET 'http://suckup.de/planet-ubuntuusers-json/json.php?callback='`
 
-  parse_json "posts" "title"
-  mapfile -t titles_array <<< "$result"
+    parse_json "posts" "title"
+    mapfile -t titles_array <<< "$result"
 
-  parse_json "posts" "date"
-  mapfile -t dates_array <<< "$result"
+    parse_json "posts" "date"
+    mapfile -t dates_array <<< "$result"
 
-  counter=0
-  for i in "${titles_array[@]}"; do
-    echo "${titles_array[$counter]} | ${dates_array[$counter]}"
-    let counter+=1
-  done
+    counter=0
+    for i in "${titles_array[@]}"; do
+        echo "${titles_array[$counter]} | ${dates_array[$counter]}"
+        let counter+=1
+    done
 }
 
 parse_ubuntuusers_json
@@ -159,42 +159,42 @@ In shell scripts, it is less common that you really want to reuse the functional
 #!/bin/zsh
 
 parse_json() {
-  local json=`cat $1`
-  local parent_prop=$2
-  local prop=$3
+    local json=`cat $1`
+    local parent_prop=$2
+    local prop=$3
 
-  # "'TODO: this hack' is the Snooze button of development" - @iamdevloper
-  echo $json \
-    | sed 's/\\\\\//\//g' \
-    | sed 's/^[\ ]*//g' \
-    | sed 's/[{}]//g' \
-    | awk -v k="$parent_prop" '{n=split($0,a,"\","); for (i=1; i<=n; i++) print a[i]}' \
-    | sed 's/\"\:\"/\|/g' \
-    | sed 's/"[\,]/ /g' \
-    | sed 's/\"//g' \
-    | grep "$prop|" \
-    | sed "s/^$prop|//g"
+    # "'TODO: this hack' is the Snooze button of development" - @iamdevloper
+    echo $json \
+        | sed 's/\\\\\//\//g' \
+        | sed 's/^[\ ]*//g' \
+        | sed 's/[{}]//g' \
+        | awk -v k="$parent_prop" '{n=split($0,a,"\","); for (i=1; i<=n; i++) print a[i]}' \
+        | sed 's/\"\:\"/\|/g' \
+        | sed 's/"[\,]/ /g' \
+        | sed 's/\"//g' \
+        | grep "$prop|" \
+        | sed "s/^$prop|//g"
 }
 
 parse_ubuntuusers_json() {
-  local temp_file=`mktemp`
-  local json=`curl -s -X GET 'http://suckup.de/planet-ubuntuusers-json/json.php?callback=' -o $temp_file`
+    local temp_file=`mktemp`
+    local json=`curl -s -X GET 'http://suckup.de/planet-ubuntuusers-json/json.php?callback=' -o $temp_file`
 
-  local titles=`parse_json "$temp_file" "posts" "title"`
-  local titles_array
-  mapfile -t titles_array <<< "$titles"
+    local titles=`parse_json "$temp_file" "posts" "title"`
+    local titles_array
+    mapfile -t titles_array <<< "$titles"
 
-  local dates=`parse_json "$temp_file" "posts" "date"`
-  local dates_array
-  mapfile -t dates_array <<< "$dates"
+    local dates=`parse_json "$temp_file" "posts" "date"`
+    local dates_array
+    mapfile -t dates_array <<< "$dates"
 
-  local counter=0 i
-  for i in "${titles_array[@]}"; do
-    echo "${titles_array[$counter]} | ${dates_array[$counter]}"
-    let counter+=1
-  done
+    local counter=0 i
+    for i in "${titles_array[@]}"; do
+        echo "${titles_array[$counter]} | ${dates_array[$counter]}"
+        let counter+=1
+    done
 
-  rm $temp_file
+    rm $temp_file
 }
 
 parse_ubuntuusers_json
@@ -221,9 +221,9 @@ Some things become constant at their first setting (for example, via `getopts`).
 ```shell
 VERBOSE='false'
 while getopts 'v' flag; do
-  case "${flag}" in
-    v) VERBOSE='true' ;;
-  esac
+    case "${flag}" in
+        v) VERBOSE='true' ;;
+    esac
 done
 readonly VERBOSE
 ```
@@ -235,9 +235,9 @@ Use `readonly` or `declare -r` to ensure they're read only. As globals are widel
 ```shell
 zip_version="$(dpkg --status zip | grep Version: | cut -d ' ' -f 2)"
 if [[ -z "${zip_version}" ]]; then
-  error_message
+    error_message
 else
-  readonly zip_version
+    readonly zip_version
 fi
 ```
 
@@ -248,7 +248,7 @@ Private or utility functions should be prefixed with an underscore:
 ##### _Good:_
 ```shell
 _helper-util()  {
-  ...
+    ...
 }
 ```
 
@@ -259,39 +259,39 @@ After a script or function terminates, a `$?` from the command line gives the ex
 ##### _Bad:_
 ```shell
 my_bad_func() {
-  # didn't work with zsh / bash is ok
-  #read lowerPort upperPort < /proc/sys/net/ipv4/ip_local_port_range
+    # didn't work with zsh / bash is ok
+    #read lowerPort upperPort < /proc/sys/net/ipv4/ip_local_port_range
 
-  for port in $(seq 32768 61000); do
-    for i in $(netstat_used_local_ports); do
-      if [[ $used_port -eq $port ]]; then
-        continue
-      else
-        echo $port
-      fi
+    for port in $(seq 32768 61000); do
+        for i in $(netstat_used_local_ports); do
+            if [[ $used_port -eq $port ]]; then
+                continue
+            else
+                echo $port
+            fi
+        done
     done
-  done
 }
 ```
 
 ##### _Good:_
 ```shell
 my_good_func() {
-  # didn't work with zsh / bash is ok
-  #read lowerPort upperPort < /proc/sys/net/ipv4/ip_local_port_range
+    # didn't work with zsh / bash is ok
+    #read lowerPort upperPort < /proc/sys/net/ipv4/ip_local_port_range
 
-  for port in $(seq 32768 61000); do
-    for i in $(netstat_used_local_ports); do
-      if [[ $used_port -eq $port ]]; then
-        continue
-      else
-        echo $port
-        return 0
-      fi
+    for port in $(seq 32768 61000); do
+        for i in $(netstat_used_local_ports); do
+            if [[ $used_port -eq $port ]]; then
+                continue
+            else
+                echo $port
+                return 0
+            fi
+        done
     done
-  done
 
-  return 1
+    return 1
 }
 ```
 Example:
@@ -317,8 +317,8 @@ mv "${file_list}" "${dest_dir}/" || exit 1
 ```shell
 mv "${file_list}" "${dest_dir}/"
 if [[ "$?" -ne 0 ]]; then
-  echo "Unable to move ${file_list} to ${dest_dir}" >&2
-  exit 1
+    echo "Unable to move ${file_list} to ${dest_dir}" >&2
+    exit 1
 fi
 ```
 You can use this function for each important command evaluation:
@@ -326,27 +326,27 @@ You can use this function for each important command evaluation:
 ```Bash
 # Error handling
 error(){
-  local parent_lineno="$1"
-  local script="$2"
-  local message="$3"
-  local code="${4:-1}"
+    local parent_lineno="$1"
+    local script="$2"
+    local message="$3"
+    local code="${4:-1}"
 
 	RED='\033[0;31m'
 	NC='\033[0m'
 
-  if [[ -n "$message" ]] ; then
-    echo -e "\n---------------------------------------\n"
-    echo -e "${RED}ERROR${NC} in Script $script on or near line ${parent_lineno}; exiting with status ${code}"
-    echo -e "MESSAGE:\n"
-    echo -e "$message"
-    echo -e "\n---------------------------------------\n"
-  else
-    echo -e "\n---------------------------------------\n"
-    echo -e "${RED}ERROR${NC} in Script $script on or near line ${parent_lineno}; exiting with status ${code}"
-    echo -e "\n---------------------------------------\n"
-  fi
+    if [[ -n "$message" ]] ; then
+        echo -e "\n---------------------------------------\n"
+        echo -e "${RED}ERROR${NC} in Script $script on or near line ${parent_lineno}; exiting with status ${code}"
+        echo -e "MESSAGE:\n"
+        echo -e "$message"
+        echo -e "\n---------------------------------------\n"
+    else
+        echo -e "\n---------------------------------------\n"
+        echo -e "${RED}ERROR${NC} in Script $script on or near line ${parent_lineno}; exiting with status ${code}"
+        echo -e "\n---------------------------------------\n"
+    fi
 
-  exit "${code}"
+    exit "${code}"
 }
 
 ```
@@ -408,8 +408,8 @@ EOF
 }
 
 if [ $# = 0 ] ; then
- usage >&2
- exit 1
+    usage >&2
+    exit 1
 fi
 
 #DECLARE FLAGS AND VARIABLES
@@ -425,27 +425,27 @@ printf '\n%s\t%20s\n' "DEPENDENCY" "STATUS"
 printf '%s\t%20s\n'   "----------" "------"
 
 for command in "$@"; do
-	#dependency_version=$($command --version)
-	length_command=$(echo $command | wc -m)
-	distance_table=$((30 - $length_command))
-	distance_expression=$(echo "%${distance_table}s")
-	
-	printf '%s' $command
-	if ! [ -x "$(which $command 2> /dev/null)" ]; then
+    #dependency_version=$($command --version)
+    length_command=$(echo $command | wc -m)
+    distance_table=$((30 - $length_command))
+    distance_expression=$(echo "%${distance_table}s")
+
+    printf '%s' $command
+    if ! [ -x "$(which $command 2> /dev/null)" ]; then
 		
 		
-		printf $distance_expression
-		printf "${RED}NOT INSTALLED${NC} \n"
-		let missing_dependencies++
-	else
-		printf $distance_expression
-		printf "${GREEN}INSTALLED${NC} \n"
-	fi
+        printf $distance_expression
+        printf "${RED}NOT INSTALLED${NC} \n"
+        let missing_dependencies++
+    else
+        printf $distance_expression
+        printf "${GREEN}INSTALLED${NC} \n"
+    fi
 done
 
 if [ $missing_dependencies -gt 0 ]; then 
-	printf "${RED}ERROR${NC}: $missing_dependencies missing dependencies, aborting execution\n" >&2
-	exit 1
+    printf "${RED}ERROR${NC}: $missing_dependencies missing dependencies, aborting execution\n" >&2
+    exit 1
 fi
 ```
 ### Mandatory files checking
@@ -471,7 +471,7 @@ VERSION=1.0
 #SHORT USAGE RULES
 #LONG USAGE FUNCTION
 usage() {
-	cat << EOF
+    cat << EOF
 Check_mandatory_files Short function to evaluate if files exist
 usage : $0 <file1> [file2] ...
 example: lib/check_mandatory_files.sh foo.txt bar.fasta
@@ -479,23 +479,23 @@ EOF
 }
 
 if [ $# = 0 ] ; then
- usage >&2
- exit
+    usage >&2
+    exit
 fi
 
 #DECLARE FLAGS AND VARIABLES
 missing_files=0
 
 for file in "$@"; do
-	if [ ! -f $file ]; then
-		echo "$(basename $file)" "not supplied, please, introduce a valid file" >&2
-		let missing_files++
-	fi
+    if [ ! -f $file ]; then
+        echo "$(basename $file)" "not supplied, please, introduce a valid file" >&2
+        let missing_files++
+    fi
 done
 
 if [ $missing_files -gt 0 ]; then 
-	echo "ERROR: $missing_files missing files, aborting execution" >&2
-	exit 1
+    echo "ERROR: $missing_files missing files, aborting execution" >&2
+    exit 1
 fi
 ```
 ## References
