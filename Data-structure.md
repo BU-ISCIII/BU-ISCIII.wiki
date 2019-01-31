@@ -29,6 +29,9 @@ How to mount bioinformatics:
 ```Bash
 sudo sshfs -o allow_other,default_permissions <your_username>@asterix.isciii.es:/processing_Data/bioinformatics /processing_Data/bioinformatics
 ```
+If stuck, `kill -9` and:
+
+```sudo fusermount -uz /processing_Data/bioinformatics```
 
 Remember to unmount them when you finish working on them. Remote connections over the intranet timeout quickly, and leaving them mounted could cause you problems (usually fixed by hard unmounting the folders or rebooting your machine) next time you try to mount them. Sometimes this can be tedious and there is a way the connection won't die so ofter, see [[FAQs]] for how to fix this.
 
