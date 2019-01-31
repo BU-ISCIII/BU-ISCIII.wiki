@@ -7,6 +7,15 @@ BU-ISCIII has two possible methods for results sharing with the requesting users
 
 Here we describe how to use this resources.
 
+## Cleaning instructions
+Independently of the delivery method you **MUST Clean the service folder** before making the delivery to the user. Only necessary results are shared with the researcher, therefore you need to mark somehow the folders you don't want to copy. We use "_NC" mark to rename folder we are not going to copy, by default we rename:
+    - RAW to RAW_NC
+    - TMP to TMP_NC
+    - Inside analysis:
+        - 00-reads to 00_reads_NC
+        - 02-preprocessing to 02_preprocessing_NC
+Depending on the analysis more folders may not be needed, please evaluate which files are needed specially when they are really BIG files like fastq, bam, etc (Send only one bam per sample). Moreover you need to assure that analysis has been **cleaned** and not duplicates or intermediate files are sent to the researcher (unless the researcher specifically has requested them).
+
 ## Delivery methods
 ### SAMBA shares
 In section [[Server Bioinfo01]] was described panoramix as a virtual machine used as linux filesystem server. Panoramix is connected to ISCIII active directory and has a samba server for folder sharing. 
@@ -64,15 +73,7 @@ GeneticDiagnosis
 ```
 #### Steps for delivering a service
 
-1. Clean service folder. Only necessary results are shared with the researcher, therefore you need to mark somehow the folders you don't want to copy. We use "_NC" mark to rename folder we are not going to copy, by default we rename:
-    - RAW to RAW_NC
-    - TMP to TMP_NC
-    - Inside analysis:
-        - 00-reads to 00_reads_NC
-        - 02-preprocessing to 02_preprocessing_NC
-Depending on the analysis more folders may not be needed, please evaluate which files are needed specially when they are really BIG files like fastq, bam, etc (Send only one bam per sample). Moreover you need to assure that analysis has been **cleaned** and not duplicates or intermediate files are sent to the researcher (unless the researcher specifically has requested them).
-
-2. Copy service results to /processing_Data/bioinformatics/sftp/{folder} excluding "_NC" folders, scripts, and lablogs.
+1. Copy service results to /processing_Data/bioinformatics/sftp/{folder} excluding "_NC" folders, scripts, and lablogs.
 
 ```Bash
 rsync -rlv --exclude "*_NC" --exclude "*.sh" --exclude "lablog" --exclude "*.R" {service_path} {sftp_shared_folder}
