@@ -21,10 +21,14 @@ By default, it is not likely the folders will be mounted on your local workstati
 
 By default we mount the folder into /processing_Data/ because that's the HPC organization, so we reproduce it in our workstations in order to make testing easier. 
 If you mount the remote folders in your local machine, you will need to create the folders “/processing_data/bioinformatics/” and “/processing_data/bioinfo_doc/” in your local machine (NOTE: you will need admin permissions to create them at “/”). Once they are created, mount the remote folders at need by entering the following commands in your terminal (changing <your_username> with your user name) :
-
-`sudo mount -t cifs -o username=panoramix/<your_username> //panoramix/bioinfo_doc /processing_Data/bioinfo_doc`
-
-`sudo sshfs -o allow_other,default_permissions <your_username>@asterix.isciii.es:/processing_Data/bioinformatics /processing_Data/bioinformatics`
+How to mount bioinfo_doc:
+```Bash
+sudo mount -t cifs -o username=panoramix/<your_username> //panoramix/bioinfo_doc /processing_Data/bioinfo_doc
+```
+How to mount bioinformatics:
+```Bash
+sudo sshfs -o allow_other,default_permissions <your_username>@asterix.isciii.es:/processing_Data/bioinformatics /processing_Data/bioinformatics
+```
 
 Remember to unmount them when you finish working on them. Remote connections over the intranet timeout quickly, and leaving them mounted could cause you problems (usually fixed by hard unmounting the folders or rebooting your machine) next time you try to mount them. Sometimes this can be tedious and there is a way the connection won't die so ofter, see [[FAQs]] for how to fix this.
 
