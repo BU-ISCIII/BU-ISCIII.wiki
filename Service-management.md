@@ -34,6 +34,6 @@ Once a new service is recorded, BU-ISCIII members can access to all the service 
 Once the assigned bioinformatician to a service stats a queued service iSkyLIMS is used to set the service to In progress state. A new notification is send to the requesting user informing of the change of state.
 
 ### Delivered
-Finally when the assigned bioinformatician has completed a service a new delivery is created. The delivery is marked in iSkyLIMS but analysis results are sent to the user using one of the [[Delivery methods]] describe in other section. Moreover a results report is sent with all analysis information (software versions, pipeline description, results highlight...) depending on the type of analysis requested. 
+Finally when the assigned bioinformatician has completed a service a new delivery is created. The delivery is marked in iSkyLIMS but analysis results are sent to the user using one of the [[Delivery methods]] described in other section. Moreover a results report is sent with all analysis information (software versions, pipeline description, results highlight...) depending on the type of analysis requested. 
 
 More than one delivery can be added to a service, if more than one resolution has been created. Each resolution has its own delivery in 1:1 relation.
