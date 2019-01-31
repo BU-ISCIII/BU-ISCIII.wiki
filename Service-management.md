@@ -8,7 +8,7 @@ The service flow begins when a user asks for a new service, the petition is reco
 ## States description
 
 ### Recorded
-BU-ISCIII users can ask for a new service using iSkyLIMS web interface. iSkyLIMS allows to ask for all the services in the Unit portfolio using one of the forms in iSkyLIMS. There they can select the data they want to analyze, the type of service and include any needed information for the analysis. For more information about how iSkyLIMS work please go to [iSkyLIMS wiki](https://github.com/BU-ISCIII/iSkyLIMS/wiki/DRYLAB) in its own repository.
+BU-ISCIII users can ask for a new service using iSkyLIMS web interface. iSkyLIMS allows to ask for all the services in the Unit portfolio using one of the forms in iSkyLIMS. There they can select the data they want to analyze, the type of service and include any needed information for the analysis. For more information about how iSkyLIMS works please go to [iSkyLIMS wiki](https://github.com/BU-ISCIII/iSkyLIMS/wiki/DRYLAB) in its own repository.
 
 Users can download a request confirmation with all the data they have included in the petition, and a notification of a new service recorded is sent by email to BU-ISCIII responsible and the user.
 
