@@ -4,9 +4,9 @@ In this document we'll describe how BU-ISCIII's filesystem works.
 
 There are two main folders used by BU-ISCIII:
 
-* bioinformatics: this folder is located in HPC's storage cabin (quibitka at the moment). We access it using sshfs since ssh is the only way to access HPC environment. **You need a HPC user to access, if you don't have so, please ask for it.** This folder is dedicated for bioinformatic analysis including, raw data (fastq), bam files, script and all possible results. This folder is not **backed up**, please be careful!
+* **bioinformatics:** this folder is located in HPC's storage cabin (quibitka at the moment). We access it using sshfs since ssh is the only way to access HPC environment. **You need a HPC user to access, if you don't have so, please ask for it.** This folder is dedicated for bioinformatic analysis including, raw data (fastq), bam files, script and all possible results. This folder is not **backed up**, please be careful!
 
-* bioinfo_doc: this folder is located in Panoramix VM inside [[Server Bioinfo01]] and is dedicated to BU-ISCIII documentation files. Therefore only **doc files** must be stored here, for example, service documentation, congress abtracts and files, training documentation,..
+* **bioinfo_doc:** this folder is located in Panoramix VM inside [[Server Bioinfo01]] and is dedicated to BU-ISCIII documentation files. Therefore only **doc files** must be stored here, for example, service documentation, congress abtracts and files, training documentation,..
 
 
 ## Accessing files
