@@ -34,12 +34,19 @@ You can give access to active directory users, or to local panoramix users as in
 ```
 ## Look for commands to do this
 ```
-
 3. Restart samba server for the changes to be effective.
 ```
 sudo /etc/init.d/smb restart
 ```
 
+In order to deliver a service using SAMBA share you have to:
+1. Create the samba share for the requesting lab if it does not exist yet.
+2. Grant access to the requesting user, using its Active directory user.
+3. Copy the results file to the shared folder.
+```
+rsync -rlv {result_files} bioinfoadm@panoramix:/srv/bioinfoshare/{shared_folder}
+```
+4. Send the email with the needed instructions for the user to download the results.
 
 ### sFTP
 ISCIII's sFTP is managed using [syncplify.me](https://www.syncplify.me/) software. BU-ISCIII has access to its own virtual sftp site ```sftpbioinfo```. Instructions for accessing the resouce are located in [[bioinfo_doc]]/documentation/sftp/Guía de Administración para Bioinformática de su Virtual SFTP.pdf. Also in this folder you can find a easy tutorial for setting up Filezilla and access the sftp.
