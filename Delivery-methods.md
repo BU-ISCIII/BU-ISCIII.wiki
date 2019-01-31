@@ -9,11 +9,13 @@ Here we describe how to use this resources.
 
 ## Cleaning instructions
 Independently of the delivery method you **MUST Clean the service folder** before making the delivery to the user. Only necessary results are shared with the researcher, therefore you need to mark somehow the folders you don't want to copy. We use "_NC" mark to rename folder we are not going to copy, by default we rename:
-    - RAW to RAW_NC
-    - TMP to TMP_NC
-    - Inside analysis:
-        - 00-reads to 00_reads_NC
-        - 02-preprocessing to 02_preprocessing_NC
+    
+- RAW to RAW_NC
+- TMP to TMP_NC
+- Inside analysis:
+    - 00-reads to 00_reads_NC
+    - 02-preprocessing to 02_preprocessing_NC
+
 Depending on the analysis more folders may not be needed, please evaluate which files are needed specially when they are really BIG files like fastq, bam, etc (Send only one bam per sample). Moreover you need to assure that analysis has been **cleaned** and not duplicates or intermediate files are sent to the researcher (unless the researcher specifically has requested them).
 
 ## Delivery methods
