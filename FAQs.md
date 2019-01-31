@@ -1,3 +1,10 @@
+# Index
+1. [I can't copy data from the HPC to my workstation.](#I-can't-copy-data-from-the-HPC-to-my-workstation.)
+2. [Keep ssh sessions alive](#Keep-ssh-sessions-alive)
+3. [Decent working environment in Windows 10 WSL](Decent-working-environment-in-Windows-10-WSL)
+
+## I can't copy data from the HPC to my workstation.
+Take notice than ssh connection to HPC is unidirectional, I mean you can only access the HPC from your workstation, and you cannot access your workstation from the HPC. This means you have to copy date from your workstation to the HPC and **NOT** backwards.
 
 ## Keep ssh sessions alive
 Asterix will kick you out every time you keep your connection idle for a set period of time. To avoid this annoying feature of the firewall, you can modify your ssh connection settings to send NULL packages every X seconds, which will keep your connection up and running. 
