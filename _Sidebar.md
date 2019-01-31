@@ -27,5 +27,4 @@
         - [[Python]]
         - [[R]]
         - [[Bash]]
-    - [[Decent working environment in Windows 10 WSL]]
 - [[FAQs]]
