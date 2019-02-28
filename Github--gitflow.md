@@ -391,7 +391,7 @@ Version tags to the main repository have to be manually pushed:
 ```
 git submodule init
 git submodule update
-git submodule add https://github.com/<user>/submodule_dir submodule_dir
+git submodule add git@github.com:<user>/submodule_dir.git submodule_dir
 ```
 
 ## Update submodule
