@@ -16,18 +16,18 @@ See [[Data Structure]].
 
 ## Clean installation
 In live cd
-1. Create boot and boot efi as primary partitions gparted.
-2. Create pvolume in gparted with the rest of disk space.
-3. Create vgroup and lvolumes with the command line.
+1. Create boot and boot efi as primary partitions gparted. (500MB each)
+2. Create pvolume in gparted with the rest of disk space. (Remaining space)
+3. Create swap primary partition at the end of the disk. (Take 8GB from the previous partition)
+4. Create vgroup and lvolumes with the command line as follows, where <vgroup> is "vg_<your_pc_name>", and <your_pc_name> is "pc" followed by the nomeric code on the isciii's label of the phiscal machine: 
 ```
     pvdisplay
-    vgcreate vg_pc046614 /dev/sda3
-    lvcreate -L 20G -n lv_root vg_pc046614
-    lvcreate -L 2T -n lv_home vg_pc046614
-    lvcreate -L 30G -n lv_opt vg_pc046614
-    lvcreate -L 20G -n lv_tmp vg_pc046614
-    lvcreate -L 20G -n lv_var vg_pc046614
-    lvcreate -L 2G -n lv_var_log vg_pc046614
-    lvcreate -L 8G -n lv_swap vg_pc046614
-    lvcreate -L 20G -n lv_root_all vg_pc046614
+    vgcreate <vgroup> /dev/sda3
+    lvcreate -L 20G -n lv_root <vgroup>
+    lvcreate -L 2T -n lv_home <vgroup>
+    lvcreate -L 30G -n lv_opt <vgroup>
+    lvcreate -L 20G -n lv_tmp <vgroup>
+    lvcreate -L 20G -n lv_var <vgroup>
+    lvcreate -L 2G -n lv_var_log <vgroup>
+    lvcreate -L 20G -n lv_root_all <vgroup>
 ```
