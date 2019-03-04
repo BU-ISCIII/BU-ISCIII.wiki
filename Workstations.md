@@ -45,6 +45,41 @@ lv_var      -> /var     (ext4)
 lv_var_log  -> /var/log (ext4)
 swap        -> swap     (linux_swap)
 ```
+6. During OS installation, create the user "bioinfoadm" with the password we all know and nobody talks about. 
+
+## Users and groups
+
+Now that the minimal OS is installed, log as bioinfoadm and change to root. 
+
+1. Create your user and the following groups:
+```
+adduser <user>
+addgroup bioinfo
+groupmod -g 1201 bioinfo
+addgroup sshaccess
+groupmod -g 597 sshaccess
+addgroup bioinfoaccess
+groupmod -g 1202 bioinfoaccess
+```
+2. Add users to the groups
+```
+usermod -a -G bioinfoaccess bioinfoadm
+usermod -a -G sshaccess bioinfoadm
+usermod -a -G bioinfo bioinfoadm
+usermod -a -G bioinfoaccess <user>
+usermod -a -G sshaccess <user>
+usermod -a -G bioinfo <user>
+```
+3. Use `id <user>` logged in asterix to know your assigned uid and gid, and change them in your local machine:
+```
+usermod -u <uid> <user>
+groupmod -g <gid> <user>
+```
+4. Change ownership of your files to the new uid and gid. In this example I am assuming 1001 was the uid and gid assigned by default when creating <user> in the local machine, adapt them if needed:
+```
+find / -group 1001 -exec chgrp -h <user> {} \;
+find / -user 1001 -exec chown -h <user> {} \;
+```
 
 ## OS Installation
 
