@@ -22,15 +22,15 @@ In live cd
 3. Create swap primary partition at the end of the disk. (Take 8GB from the previous partition)
 4. Create vgroup and lvolumes with the command line as follows, where <vgroup> is "vg_<your_pc_name>", and <your_pc_name> is "pc" followed by the nomeric code on the isciii's label of the phiscal machine: 
 ```
-    pvdisplay
-    vgcreate <vgroup> /dev/sda3
-    lvcreate -L 20G -n lv_root <vgroup>
-    lvcreate -L [whatever space is left]T -n lv_home <vgroup>
-    lvcreate -L 30G -n lv_opt <vgroup>
-    lvcreate -L 20G -n lv_tmp <vgroup>
-    lvcreate -L 20G -n lv_var <vgroup>
-    lvcreate -L 2G -n lv_var_log <vgroup>
-    lvcreate -L 20G -n lv_root_all <vgroup>
+pvdisplay
+vgcreate <vgroup> /dev/sda3
+lvcreate -L 20G -n lv_root <vgroup>
+lvcreate -L [whatever space is left]T -n lv_home <vgroup>
+lvcreate -L 30G -n lv_opt <vgroup>
+lvcreate -L 20G -n lv_tmp <vgroup>
+lvcreate -L 20G -n lv_var <vgroup>
+lvcreate -L 2G -n lv_var_log <vgroup>
+lvcreate -L 20G -n lv_root_all <vgroup>
 ```
 5. Install your favourite Linux distribution on top of those partitions, assigning the following mounting points:
 ```
@@ -60,3 +60,4 @@ sudo apt install synaptic gnome-tweak-tool tmux git vim zsh nfs-common cifs-util
 ```
 5. Install Rstudio by downloading the .deb package from their website.
 6. Set up your ssh keys to work with your github account, and install our basic config: https://github.com/BU-ISCIII/dotfiles
+7. You will want to check this: https://github.com/BU-ISCIII/BU-ISCIII/wiki/FAQs
