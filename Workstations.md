@@ -92,8 +92,13 @@ Right now we work with different flavours of minimal [Ubuntu 18.04 LTS](http://r
 4. Inside Ubuntu Software, install libreoffice, gimp, inkscape, okular, and whatever else you need. To install Google Chrome, download the .deb package and install it using (double click and install inside Ubuntu Software).
 4. Install the following packages:
 ```
-sudo apt install synaptic gnome-tweak-tool tmux git vim zsh nfs-common cifs-utils filezilla singularity r-base openjdk-11-jdk openjdk-8-jdk net-tools
+sudo apt install synaptic gnome-tweak-tool tmux git vim zsh nfs-common cifs-utils filezilla singularity docker r-base openjdk-11-jdk openjdk-8-jdk net-tools
 ```
 5. Install Rstudio by downloading the .deb package from their website.
 6. Set up your ssh keys to work with your github account, and install our basic config: https://github.com/BU-ISCIII/dotfiles
 7. You will want to check this: https://github.com/BU-ISCIII/BU-ISCIII/wiki/FAQs
+8. Install nextflow:
+```
+wget -qO- https://get.nextflow.io | bash
+sudo mv nextflow /usr/bin/
+```
