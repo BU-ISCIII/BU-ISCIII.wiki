@@ -51,7 +51,7 @@ swap        -> swap     (linux_swap)
 
 Now that the minimal OS is installed, log as bioinfoadm and change to root. 
 
-1. Create your user ´<user>´ and the following groups:
+1. Create your user `<user>` and the following groups:
 ```
 adduser <user>
 addgroup bioinfo
@@ -75,7 +75,7 @@ usermod -a -G bioinfo <user>
 usermod -u <uid> <user>
 groupmod -g <gid> <user>
 ```
-4. Change ownership of your files to the new uid and gid. In this example I am assuming 1001 was the uid and gid assigned by default when creating ´<user>´ in the local machine, adapt them if needed:
+4. Change ownership of your files to the new uid and gid. In this example I am assuming 1001 was the uid and gid assigned by default when creating `<user>` in the local machine, adapt them if needed:
 ```
 find / -group 1001 -exec chgrp -h <user> {} \;
 find / -user 1001 -exec chown -h <user> {} \;
