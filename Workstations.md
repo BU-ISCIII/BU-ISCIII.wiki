@@ -109,3 +109,12 @@ sudo apt install synaptic gnome-tweak-tool tmux git vim zsh nfs-common cifs-util
 wget -qO- https://get.nextflow.io | bash
 sudo mv nextflow /usr/bin/
 ```
+
+## Basic bioinformatics software
+Install miniconda:
+
+
+Install software:
+```
+conda install -c bioconda samtools bwa fastqc trimmomatic prokka unicycler quast raxml mummer mauve mafft jellyfish htslib
+```
