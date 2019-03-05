@@ -152,9 +152,9 @@ We run a weekly backup schedule where we use BackInTime to backup our home folde
 mkdir -p /media/My\ Passport/backups/<pc_id>/<user>
 ```
 4. Open BackInTime in your machine and create the following backup plan:
-
+[!](https://raw.githubusercontent.com/BU-ISCIII/BU-ISCIII/master/images/backintime_general.png)
 5. Select your home folder in the include tab, and whatever you want to exclude in the correspondent tab.
 6. In autoremove, set it to this:
-
+[!](https://raw.githubusercontent.com/BU-ISCIII/BU-ISCIII/master/images/backintime_autoremove.png)
 7. Click ok and done!
 
