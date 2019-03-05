@@ -132,3 +132,29 @@ Install software:
 ```
 conda install -c bioconda samtools bwa fastqc trimmomatic prokka unicycler quast raxml mummer mauve mafft jellyfish htslib
 ```
+
+## Set up BackUps plan
+
+Install BackInTime:
+```
+sudo add-apt-repository ppa:bit-team/stable
+sudo apt-get update
+sudo apt-get install backintime-qt4
+```
+
+We can learn more about BackInTime in their [documentation site](https://backintime.readthedocs.io/en/latest/index.html).
+
+We run a weekly backup schedule where we use BackInTime to backup our home folder in a remote disk. We are mostly worried about our users data, software can always be reinstalled and containers redownloaded. In order to set up the backup of your home folder of your workstation, follow these steps:
+1. Create your user in `barbarroja`
+2. Create an rsa key with `ssh-keygen` and copy it to both `barbarroja` and the machine you want to backup.
+3. ssh into `barbarroja` and create your backup folder by:
+```
+mkdir -p /media/My\ Passport/backups/<pc_id>/<user>
+```
+4. Open BackInTime in your machine and create the following backup plan:
+
+5. Select your home folder in the include tab, and whatever you want to exclude in the correspondent tab.
+6. In autoremove, set it to this:
+
+7. Click ok and done!
+
