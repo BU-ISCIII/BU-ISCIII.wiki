@@ -111,7 +111,7 @@ sudo mv nextflow /usr/bin/
 ```
 
 ## Basic bioinformatics software
-Install miniconda:
+Install miniconda. Download latest miniconda bundle in [Miniconda download page](https://docs.conda.io/en/latest/miniconda.html).
 ```
 bash Miniconda3-latest-Linux-x86_64.sh
 ```
