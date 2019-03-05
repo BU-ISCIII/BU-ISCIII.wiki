@@ -84,6 +84,7 @@ find / -user 1001 -exec chown -h <user> {} \;
 ```
 passwd
 sed -i 's/#PermitRootLogin prohibit-password/PermitRootLogin yes/' /etc/ssh/sshd_config
+service ssh restart
 ```
 
 6. Log off as root and bioinfoadm and log as `<user>`.
