@@ -162,3 +162,21 @@ mkdir -p /media/My\ Passport/backups/<pc_id>/<user>
 ![](https://raw.githubusercontent.com/BU-ISCIII/BU-ISCIII/master/images/backintime_autoremove.png)
 7. Click ok and done! Create your first one on demand to check if everything works.
 
+## Mount disks on startup
+
+1. Create a folder where the disk is going to be mounted:
+```
+mkdir /media/<disk_name>
+```
+2. Locate <disk_id> disk to mount. It should be in `/dev`
+3. The command you will need to mount it is `mount /dev/<disk_id> /media/<disk_name>`. In order to make it run on boot we need to follow these steps:
+* Execute `crontab`
+```
+crontab -e
+```
+* Select your favourite text editor (NANO is recommended by default).
+* Add this line to the end of the file:
+```
+@reboot mount /dev/<disk_id> /media/<disk_name>
+```
+* Save and exit.
