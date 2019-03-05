@@ -146,7 +146,11 @@ We can learn more about BackInTime in their [documentation site](https://backint
 
 We run a weekly backup schedule where we use BackInTime to backup our home folder in a remote disk. We are mostly worried about our users data, software can always be reinstalled and containers redownloaded. In order to set up the backup of your home folder of your workstation, follow these steps:
 1. Create your user in `barbarroja`
-2. Create an rsa key with `ssh-keygen` and copy it to both `barbarroja` and the machine you want to backup.
+2. Create a new rsa key and copy it to the repository:
+```
+ssh-keygen
+ssh-copy-id <user>@10.15.60.49
+```
 3. ssh into `barbarroja` and create your backup folder by:
 ```
 mkdir -p /media/My\ Passport/backups/<pc_id>/<user>
@@ -156,5 +160,5 @@ mkdir -p /media/My\ Passport/backups/<pc_id>/<user>
 5. Select your home folder in the include tab, and whatever you want to exclude in the correspondent tab.
 6. In autoremove, set it to this:
 ![](https://raw.githubusercontent.com/BU-ISCIII/BU-ISCIII/master/images/backintime_autoremove.png)
-7. Click ok and done!
+7. Click ok and done! Create your first one on demand to check if everything works.
 
