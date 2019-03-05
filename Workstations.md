@@ -80,7 +80,13 @@ groupmod -g <gid> <user>
 find / -group 1001 -exec chgrp -h <user> {} \;
 find / -user 1001 -exec chown -h <user> {} \;
 ```
-5. Log off as root and bioinfoadm and log as `<user>`.
+5. Set `root` password and enable ssh as root:
+```
+passwd
+sed -i 's/#PermitRootLogin prohibit-password/PermitRootLogin yes/' /etc/ssh/sshd_config
+```
+
+6. Log off as root and bioinfoadm and log as `<user>`.
 
 ## OS Installation
 
