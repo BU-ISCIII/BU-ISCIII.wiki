@@ -119,7 +119,7 @@ bash Miniconda3-latest-Linux-x86_64.sh
 Add to /etc/profile.d/ this script:
 
 ```
-cp {PATH_TO_BIOCONDA_INSTALL}/miniconda3/etc/profile.d/conda.sh /etc/profile.d
+cp {PATH_TO_BIOCONDA_INSTALL}/miniconda3/etc/profile.d/conda.sh /etc/profile.d/
 ```
 
 Add this line to /etc/zsh/zshrc or /etc/bashrc depending on your favourite shell:
