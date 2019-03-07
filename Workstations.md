@@ -130,7 +130,7 @@ source /etc/profile.d/conda.sh
 
 Install software:
 ```
-conda install -c bioconda samtools bwa fastqc trimmomatic prokka unicycler quast raxml mummer mauve mafft jellyfish htslib
+conda install -c bioconda samtools bwa fastqc trimmomatic prokka unicycler quast raxml mummer mauve mafft jellyfish htslib graphviz
 ```
 
 ## Set up BackUps plan
