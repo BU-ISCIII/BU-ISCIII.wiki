@@ -55,11 +55,11 @@ Now that the minimal OS is installed, log as bioinfoadm and change to root.
 ```
 adduser <user>
 addgroup bioinfo
-groupmod -g 1201 bioinfo
+groupmod -g <gid_bioinfo> bioinfo
 addgroup sshaccess
-groupmod -g 597 sshaccess
+groupmod -g <gid_sshaccess> sshaccess
 addgroup bioinfoaccess
-groupmod -g 1202 bioinfoaccess
+groupmod -g <gid_bioinfoaccess> bioinfoaccess
 ```
 2. Add users to the groups
 ```
