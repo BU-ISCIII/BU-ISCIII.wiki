@@ -145,15 +145,15 @@ sudo apt-get install backintime-qt4
 We can learn more about BackInTime in their [documentation site](https://backintime.readthedocs.io/en/latest/index.html).
 
 We run a weekly backup schedule where we use BackInTime to backup our home folder in a remote disk. We are mostly worried about our users data, software can always be reinstalled and containers redownloaded. In order to set up the backup of your home folder of your workstation, follow these steps:
-1. Create your user in `barbarroja`
+1. Create your user in the machine containing the backup disks. At this point, the machine is `pc046614`.
 2. Create a new rsa key and copy it to the repository:
 ```
 ssh-keygen
 ssh-copy-id <user>@10.15.60.49
 ```
-3. ssh into `barbarroja` and create your backup folder by:
+3. ssh into `pc046614` and create your backup folder (if it does not exists already):
 ```
-mkdir -p /media/My\ Passport/backups/<pc_id>/<user>
+mkdir -p /media/backup
 ```
 4. Open BackInTime in your machine and create the following backup plan:
 ![](https://raw.githubusercontent.com/BU-ISCIII/BU-ISCIII/master/images/backintime_general.png)
