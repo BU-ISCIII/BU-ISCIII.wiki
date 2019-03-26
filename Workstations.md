@@ -180,3 +180,24 @@ crontab -e
 @reboot mount /dev/<disk_id> /media/<disk_name>
 ```
 * Save and exit.
+
+## Configure printers
+
+The printer network in ISCIII is connected via samba, so first we need to install the samba client package:
+```
+sudo apt install smbclient
+```
+
+Also, you will need to download and extract the [PPD files for the printer models we have](https://cdn.kyostatics.net/dlc/es/driver/all/linux_8_1301_taskalfa3051.-downloadcenteritem-Single-File.downloadcenteritem.tmp/Linux_8.1301_TA...3051_x5x1ci.zip). 
+
+Now we can start configuring them:
+1. Open ubuntu settings manager
+2. Go to "Devices" -> Printers, scroll down to the bottom of the list of printers and click on "Additional Printer Settings"
+3. Click on "Add", and in the new window select "Network Printer" -> "Windows Printer via SAMBA"
+4. Set SMB Printer Address to:
+```
+smb://eunapio/MVirtual
+```
+5. Set Authentication to "Set authorization details now" and fill the details with your domain password and ISCIII\<your_domain_username>
+6. Click on "Forward" and now select the option to use your PPD file. You will need to select the right PPD file in "/wherever_you_extracted_PDP_folder/Linux_8.1301_TA...3051_x5x1ci/EU/Spanish/Kyocera_CS_3051ci.PPD".
+7. Finish the configuration setting the alias of the printer if you want and you are ready to go!
