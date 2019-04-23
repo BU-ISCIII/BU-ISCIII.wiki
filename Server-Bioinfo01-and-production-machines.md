@@ -1,4 +1,6 @@
 ## Description
+Our production and development machines are located in two environments Bioinfo01 server and production IT environment (this is "a matter of concern" due to network restrictions among different environments).
+
 Bionfo01 is a HP ProLiant DL385 G7 server, with the next characteristics:
 - 2 AMD Opteron  16 cores a 2.2GHz y 16 MB cache L3 (32 cores) 
 - 128 GB RAM 4Rx4 PC3-8500R-7 RDIMM (8 modules of 16GB)
@@ -76,3 +78,20 @@ Services machines are mainly used as linux filesystem servers. This machines are
         - master2017: shared folder for Master students.
         - Shared folders for service delivery (See how to deliver a service in [[Delivery methods]]).
 - **Amnesix**: VM for backup tasks.
+
+### Production machines
+This machines are deployed in the IT production environment:
+
+- **Neptuno**: linux filesystem implementing a SAMBA/CIFS server. 
+    - SO: centos 6.10
+    - User: bioinfoadm
+    - Password: ask for it! 
+    - Permissions: 
+        - write permissions for managing samba shared folders 
+        - Samba server restart.
+    - Main shared folders:
+        - bioinfo_doc: main documentation folder for BU-ISCIII (See [[bioinfo_doc]])
+        - courseNGS: shared folder for courses documentation to the students.
+        - NGSGenomica: shared folder with Genomica Unit.
+        - master2017: shared folder for Master students.
+        - Shared folders for service delivery (See how to deliver a service in [[Delivery methods]]).
