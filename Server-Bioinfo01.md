@@ -18,7 +18,7 @@ Bioinfo01 is organized in the next pool resources:
 - **Back-end machines:** VMs used by BU-ISCIII members and students.
 - **Curso_ngs:** VMs used in the training courses organized by the Unit in the ISCIII.
 - **Laboratory:** testing VMs.
-- **Services:** VMs configured as service machines, currently panoramix (samba file server) and amnesix (backup file server).
+- **Services:** VMs configured as service machines, currently panoramix (former samba file server, deprecated, now Neptuno) and amnesix (backup file server).
 
 ### Front-end machines
 
