@@ -2,7 +2,7 @@
 - [[Infrastructure]]
    1. [[Users and groups]]
    2. [[Workstations]]
-   3. [[Server Bioinfo01]]
+   3. [[Server Bioinfo01 and production machines]]
    4. [[High Performance Computing (ISCIII-HPC)]]
       - [[Usage]]
       - [[Issues]]
