@@ -65,7 +65,7 @@ VMs are named **ideafixXX** with the characteristics determined for the course, 
 ### Services
 Services machines are mainly used as linux filesystem servers. This machines are created and maintained by our IT department, with some tasks delegated to us.
 
-- **Panoramix**: linux filesystem implementing a SAMBA/CIFS server. ** DEPRECATED: NOW THIS IS ALLOCATED IN NEPTUNO **
+- **Panoramix**: linux filesystem implementing a SAMBA/CIFS server. **DEPRECATED: NOW THIS IS ALLOCATED IN NEPTUNO**
     - SO: centos 6.10
     - User: bioinfoadm
     - Permissions: 
