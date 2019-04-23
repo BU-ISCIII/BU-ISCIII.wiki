@@ -20,7 +20,12 @@ In order to access them, first you will need an IT account with permissions to d
 By default, it is not likely the folders will be mounted on your local workstation/PC, unless another user manually mounted them. If that's the case, check who mounted the folders and under which user they are configured. You should unmount them if your user is not the one who mounted them, as you could experience errors (permissions, passwords, file ownership, …) if you use a different user.
 
 By default we mount the folder into /processing_Data/ because that's the HPC organization, so we reproduce it in our workstations in order to make testing easier. 
-If you mount the remote folders in your local machine, you will need to create the folders “/processing_data/bioinformatics/” and “/processing_data/bioinfo_doc/” in your local machine (NOTE: you will need admin permissions to create them at “/”). Once they are created, mount the remote folders at need by entering the following commands in your terminal (changing <your_username> with your user name) :
+If you mount the remote folders in your local machine, you will need to create the folders “/processing_data/bioinformatics/” and “/processing_data/bioinfo_doc/” in your local machine (NOTE: you will need admin permissions to create them at “/”). Once they are created, mount the remote folders at need by entering the following commands in your terminal (changing <your_username> with your user name,<uid> with your user uid, and <gid> with bioinfo group gid - you can find this information in /etc/passwd file) :
+```Bash
+grep "<username>" /etc/passwd # for user info
+grep "bioinfo" /etc/group # for group info
+## You will see something like this bioinfo:x:1201:smonzon,mjuliam. The number 1201 is the gid or uid 
+```
 How to mount bioinfo_doc:
 ```Bash
 mount -t cifs -o username=<your_domain_username>,domain=ISCIII,uid=<uid>,gid=<bioinfo_gid> //neptuno/bioinfo_doc /processing_Data/bioinfo_doc
