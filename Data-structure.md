@@ -23,7 +23,7 @@ By default we mount the folder into /processing_Data/ because that's the HPC org
 If you mount the remote folders in your local machine, you will need to create the folders “/processing_data/bioinformatics/” and “/processing_data/bioinfo_doc/” in your local machine (NOTE: you will need admin permissions to create them at “/”). Once they are created, mount the remote folders at need by entering the following commands in your terminal (changing <your_username> with your user name) :
 How to mount bioinfo_doc:
 ```Bash
-sudo mount -t cifs -o username=panoramix/<your_username> //panoramix/bioinfo_doc /processing_Data/bioinfo_doc
+mount -t cifs -o username=<your_domain_username>,domain=ISCIII,uid=<uid>,gid=<bioinfo_gid> //neptuno/bioinfo_doc /processing_Data/bioinfo_doc
 ```
 How to mount bioinformatics:
 ```Bash
