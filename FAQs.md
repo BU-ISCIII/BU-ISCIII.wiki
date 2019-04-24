@@ -102,6 +102,8 @@ https://github.com/chriskempson/base16-xfce4-terminal
 
 Then click on "Edit -> Preferences" and set it to your likes.
 
+## Install only SSH
+
 Another, simpler option is to install the native ssh client and ssh into your remote workstation or HPC user to work there. Windows 10 has a hidden native ssh client that has to be manually activated: https://rm-rf.es/windows-10-ssh-client-nativo/
 
 ## Documentation
