@@ -190,6 +190,7 @@ Documentation:
 * [How to Display NFS Server and Client Statistics](https://docs.oracle.com/cd/E19253-01/816-4555/netmonitor-12/index.html)
 * [Parallel distributed file systems](https://wr.informatik.uni-hamburg.de/_media/research/talks/2016/2016-03-03-parallel_distributed_file_systems.pdf)
 * [Diagnosing Parallel I/O Bottlenecks in HPC Applications](https://sdm.lbl.gov/students/sc17-harrington-summary.pdf)
+* [Parallel file systems for linux clusters](https://es.slideshare.net/RaheemUnnisa1/parallel-file-system-for-linux-clusters)
 * [Using Filesystem Virtualization to Avoid Metadata Bottlenecks](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.185.4044&rep=rep1&type=pdf)
 * [Managing Cluster Software Packages](http://www.admin-magazine.com/HPC/Articles/Managing-Cluster-Software-Packages)
 * [Setting Up an HPC Cluster](http://www.admin-magazine.com/HPC/Articles/real_world_hpc_setting_up_an_hpc_cluster)
