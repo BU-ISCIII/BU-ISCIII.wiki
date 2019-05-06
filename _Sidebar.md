@@ -27,4 +27,5 @@
         - [[Python]]
         - [[R]]
         - [[Bash]]
+- [[Useful resources]]
 - [[FAQs]]
