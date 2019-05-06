@@ -99,7 +99,7 @@ Right now we work with different flavours of minimal [Ubuntu 18.04 LTS](http://r
 4. Inside Ubuntu Software, install libreoffice, gimp, inkscape, okular, and whatever else you need. To install Google Chrome, download the .deb package and install it using (double click and install inside Ubuntu Software).
 4. Install the following packages:
 ```
-sudo apt install synaptic gnome-tweak-tool tmux git vim vim-gtk zsh nfs-common cifs-utils filezilla singularity-container docker.io r-base openjdk-11-jdk openjdk-8-jdk net-tools desktop-file-utils openssh-server graphviz sshfs git-flow libreoffice
+sudo apt install synaptic gnome-tweak-tool tmux git vim vim-gtk zsh nfs-common cifs-utils filezilla docker.io r-base openjdk-11-jdk openjdk-8-jdk net-tools desktop-file-utils openssh-server graphviz sshfs git-flow libreoffice
 ```
 5. Install Rstudio by downloading the .deb package from their website.
 6. Set up your ssh keys to work with your github account, and install our basic config: https://github.com/BU-ISCIII/dotfiles
@@ -109,7 +109,13 @@ sudo apt install synaptic gnome-tweak-tool tmux git vim vim-gtk zsh nfs-common c
 wget -qO- https://get.nextflow.io | bash
 sudo mv nextflow /usr/bin/
 ```
-
+9. Install singularity:
+```
+sudo wget -O- http://neuro.debian.net/lists/xenial.us-ca.full | sudo tee /etc/apt/sources.list.d/neurodebian.sources.list
+sudo apt-key adv --recv-keys --keyserver hkp://pool.sks-keyservers.net:80 0xA5D32F012649A5A9
+sudo apt-get update
+sudo apt-get install -y singularity-container
+```
 ## Basic bioinformatics software
 Install miniconda. Download latest miniconda bundle in [Miniconda download page](https://docs.conda.io/en/latest/miniconda.html).
 ```
