@@ -28,4 +28,6 @@
         - [[R]]
         - [[Bash]]
 - [[Useful resources]]
+    - [[Statistics]]
+        - [[ROG and PR Curves]]
 - [[FAQs]]
