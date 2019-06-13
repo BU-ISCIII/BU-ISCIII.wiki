@@ -20,34 +20,36 @@ Depending on the analysis more folders may not be needed, please evaluate which 
 
 ## Delivery methods
 ### SAMBA shares
-In section [[Server Bioinfo01]] was described panoramix as a virtual machine used as linux filesystem server. Panoramix is connected to ISCIII active directory and has a samba server for folder sharing. 
-Configuration of new shared folders is delegated to user **bioinfoadm** managed by BU-ISCIII. Here we explain how to create new shared folders in panoramix:
+<del>In section [[Server Bioinfo01]] was described panoramix as a virtual machine used as linux filesystem server. Panoramix is connected to ISCIII active directory and has a samba server for folder sharing. </del>Panoramix does no longer exists.
+
+Neptuno is connected to ISCIII active directory and has a samba server for folder sharing. Configuration of new shared folders is delegated to user **bioinfoadm** managed by BU-ISCIII. Here we explain how to create new shared folders in neptuno:
 
 1. Connect to panoramix using ssh, please ask for password if needed.
 ```Bash
-ssh -X bioinfoadm@panoramix
+ssh -X bioinfoadm@neptuno
 ``` 
-2. Samba config file for shared folder configuration is located in ```/etc/samba/smbdir.conf```. Each folder configuration is set using this template:
+2. Samba config file for shared folder configuration is located in ```/etc/samba/smbbioinfoadm.conf```. Each folder configuration is set using this template:
 ```
 [bioinfo_doc]
-        comment = Carpeta Compartida Unidad de Bioinformatica
-        path = /srv/bioinfo_doc
-        browsable = no
-        read only = no
-        guest ok = no
-        valid users = panoramix\icuesta,panoramix\smonzon,pjsola
-        write list = panoramix\icuesta,panoramix\smonzon,pjsola
-        create mask = 664
-        directory mask = 775
-        force group = bioinfo
+   comment = Carpeta Compartida Unidad de Bioinformatica
+   path = /srv/bioinformatica/bioinfo_doc
+   browsable = yes
+   read only = no
+   guest ok = no
+   valid users = @Bioinfo,iskylims
+   #read list =
 ```
-You can give access to active directory users, or to local panoramix users as in the example. For local users you have to create the local user and add it to the active directory database.
+
+You can give access to active directory users, or to local neptuno users as in the example. For local users you have to create the local user and add it to the active directory database. For users in the active directory, just use their email without @isciii.es as username and, if it does not exists in the local machine, it will autmatically check in the active directory list.
+
 ```
 ## Look for commands to do this
 ```
+
 3. Restart samba server for the changes to be effective.
+
 ```
-sudo /etc/init.d/smb restart
+sudo service smb restart
 ```
 
 In order to deliver a service using SAMBA share you have to:
@@ -55,8 +57,9 @@ In order to deliver a service using SAMBA share you have to:
 2. Grant access to the requesting user, using its Active directory user.
 3. Copy the results file to the shared folder.
 ```
-rsync -rlv {result_files} bioinfoadm@panoramix:/srv/bioinfoshare/{shared_folder}
+rsync -rlv {result_files} bioinfoadm@neptuno:/srv/bioinformatica/{shared_folder}
 ```
+
 4. Send the email with the needed instructions for the user to download the results.
 
 ### sFTP
