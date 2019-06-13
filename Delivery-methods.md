@@ -20,7 +20,7 @@ Depending on the analysis more folders may not be needed, please evaluate which 
 
 ## Delivery methods
 ### SAMBA shares
-<del>In section [[Server Bioinfo01]] was described panoramix as a virtual machine used as linux filesystem server. Panoramix is connected to ISCIII active directory and has a samba server for folder sharing. </del>Panoramix does no longer exists.
+<del>In section [[Server Bioinfo01]] was described panoramix as a virtual machine used as linux filesystem server. Panoramix is connected to ISCIII active directory and has a samba server for folder sharing. </del>Panoramix does no longer exist.
 
 Neptuno is connected to ISCIII active directory and has a samba server for folder sharing. Configuration of new shared folders is delegated to user **bioinfoadm** managed by BU-ISCIII. Here we explain how to create new shared folders in neptuno:
 
