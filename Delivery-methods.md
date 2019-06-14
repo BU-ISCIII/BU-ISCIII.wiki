@@ -1,7 +1,7 @@
 ## Introduction
 BU-ISCIII has two possible methods for results sharing with the requesting users. 
 
-- **SAMBA share** located in panoramix virtual machine (See more in [[Server-Bioinfo01]])
+- **SAMBA share** located in neptunovirtual machine (See more in [[Server-Bioinfo01]])
 
 - **Bioinformatics sFTP resource** managed with syncplify.me software mantained by the IT department.
 
