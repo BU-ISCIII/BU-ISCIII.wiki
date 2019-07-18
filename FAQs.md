@@ -17,7 +17,7 @@ How you do it, depends on the tool you are using for ssh-ing. I will explain the
 
 Add the following lines to your "/etc/ssh/ssh_config" file
 
-...
+```
 # Keep alive
 Host *
     ServerAliveInterval 300
@@ -29,9 +29,9 @@ Host *
 Same as above, but you will have to modify your personal config file (usually "~/.ssh/config")
 
 Now restart ssh service:
-...
+```
 sudo service ssh restart
-...
+```
 
 ### PUTTY
 
