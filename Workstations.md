@@ -204,6 +204,9 @@ Now we can start configuring them:
 ```
 smb://eunapio/IMVirtual
 ```
-5. Set Authentication to "Set authorization details now" and fill the details with your domain password and ISCIII\<your_domain_username>
-6. Click on "Forward" and now select the option to use your PPD file. You will need to select the right PPD file in "/wherever_you_extracted_PDP_folder/Linux_8.1301_TA...3051_x5x1ci/EU/Spanish/Kyocera_CS_3051ci.PPD".
+5. Set Authentication to "Set authorization details now" and fill the details with your domain password and isciii/<your_domain_username>
+6. Click on "Forward" and now select the option to use your PPD file. Download the PPD file from the manufacturer, for Kyocera are [here](https://www.kyoceradocumentsolutions.co.za/index/service___support/download_center.false.driver.TASKALFA3501I._.EN.html#). You will need to select the right PPD file in "/wherever_you_extracted_PDP_folder/Linux_8.1301_TA...3051_x5x1ci/EU/Spanish/Kyocera_CS_3051ci.PPD".
 7. Finish the configuration setting the alias of the printer if you want and you are ready to go!
+
+#### WARNING!
+Due to internal configuration, if you are not allowed to print in colour you will not be able to print whatever you desire. You can only print word documents by opening them with libreoffice and printing with the advanced option "Colour: print text in black".
