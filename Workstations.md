@@ -202,7 +202,7 @@ Now we can start configuring them:
 3. Click on "Add", and in the new window select "Network Printer" -> "Windows Printer via SAMBA"
 4. Set SMB Printer Address to:
 ```
-smb://eunapio/MVirtual
+smb://eunapio/IMVirtual
 ```
 5. Set Authentication to "Set authorization details now" and fill the details with your domain password and ISCIII\<your_domain_username>
 6. Click on "Forward" and now select the option to use your PPD file. You will need to select the right PPD file in "/wherever_you_extracted_PDP_folder/Linux_8.1301_TA...3051_x5x1ci/EU/Spanish/Kyocera_CS_3051ci.PPD".
