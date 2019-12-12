@@ -212,3 +212,27 @@ We should have a dedicated storage folder for raw fastq files, so we can avoid c
 Most of `qsub` parameters do not work properly or do not work at all. We should test them all and make a list of good practices so we can successfully control the resources our jobs use.
 
 HPC admins should also fix the ones giving problems, and create dedicate queues.
+
+# 8. Java heap size ("Fixed")
+He observado algo que podríamos llamar curioso respecto a la máquina virtual de java. No lo pongo como incidencia porque no es exactamente algo que haya que "solucionar" sólo una observación por si algún otro usuario lo experimenta o da problemas en algún momento.
+
+Con la nueva configuración de la memoria ram por defecto cada job sólo puede usar 12,5 gb de ram como me indicásteis en la resolución de la incidencia para la configuración del parámetro h_vmem del sge. Es memoria RAM de sobra para los jobs individuales en la mayoría de los casos por lo que parece un valor correcto. 
+
+Sin embargo, en el caso de la máquina virtual de java parece ser que por defecto java calcula en función de la memoria RAM física del nodo (1/4th de la memoria física según javadoc, pero varía un poco según la versión y hay discusiones en los foros asíque lo tomo como orientativo), por lo que calcula estos valores de RAM necesarios para crear la máquina virtual: 
+    uintx ErgoHeapSizeLimit                         = 0               {product}           
+    uintx HeapSizePerGCThread                       = 87241520        {product}           
+    uintx InitialHeapSize                          := 2147483648      {product}           
+    uintx LargePageHeapSizeThreshold                = 134217728       {product}           
+    uintx MaxHeapSize                              := 32038191104     {product}  
+
+Un mínimo de 2 gb y un máximo de 32gb. De forma que parece ser que necesita tener disponible el valor máximo para crearse la máquina virtual, de forma que si intentas crear una máquina virtual con los valores por defecto escribiendo java sin más en la terminal de un nodo obtengo el siguiente error:
+
+Error occurred during initialization of VM
+Could not reserve enough space for object heap
+Error: Could not create the Java Virtual Machine.
+Error: A fatal exception has occurred. Program will exit.
+
+La solución es sencilla se tiene que iniciar la máquina de java con la opción -Xmx con un valor menor a 10g para que funcione, o darle como valor a qsub -l h_vmem=>32g siempre que se utilice java. 
+
+Lo que no sé es si convendría cambiar los parámetros por defecto de java para que se ajuste al tamaño configurado en las colas del sge. 
+
