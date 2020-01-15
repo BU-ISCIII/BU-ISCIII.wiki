@@ -17,15 +17,15 @@ See [[Data Structure]].
 ## Clean installation
 
 In live cd
-1. Create boot and boot efi as primary partitions gparted. (500MB each)
-2. Create pvolume in gparted with the rest of disk space. (Remaining space)
-3. Create swap primary partition at the end of the disk. (Take 8GB from the previous partition)
-4. Create vgroup and lvolumes with the command line as follows, where <vgroup> is "vg_<your_pc_name>", and <your_pc_name> is "pc" followed by the nomeric code on the isciii's label of the phiscal machine: 
+1. Create boot and boot efi as primary partitions gparted. Select filesystem as ext4 for boot and fat-fs for boot efi and partition /boot and /boot/efi, label as boot and boot efi. (500MB each)
+2. Create swap primary partition at the end of the disk (8000 MB). Select filesystem as ext4 and partition name and label as swap.
+3. Create pvolume in gparted with the rest of disk space. Select as filesystem lvm2 pv, and as partition name and label pvolume.(Remaining space)
+4. Create vgroup and lvolumes with the command line as follows, where <vgroup> is "vg_<your_pc_name>", and <your_pc_name> is "pc" followed by the numeric code on the isciii's label of the phiscal machine: 
 ```
 pvdisplay
 vgcreate <vgroup> /dev/sda3
 lvcreate -L 20G -n lv_root <vgroup>
-lvcreate -L [whatever space is left]T -n lv_home <vgroup>
+lvcreate -L [whatever space you want to assign to your home]T -n lv_home <vgroup> # Left some space free so you can reassign this space in whatever partition you need in the future.
 lvcreate -L 30G -n lv_opt <vgroup>
 lvcreate -L 20G -n lv_tmp <vgroup>
 lvcreate -L 20G -n lv_var <vgroup>
