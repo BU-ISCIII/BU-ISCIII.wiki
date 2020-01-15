@@ -82,6 +82,7 @@ find / -user 1001 -exec chown -h <user> {} \;
 ```
 5. Set `root` password and enable ssh as root:
 ```
+apt install ssh
 passwd
 sed -i 's/#PermitRootLogin prohibit-password/PermitRootLogin yes/' /etc/ssh/sshd_config
 service ssh restart
