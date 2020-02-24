@@ -2,6 +2,7 @@
 1. [I can't copy data from the HPC to my workstation.](#I-can't-copy-data-from-the-HPC-to-my-workstation.)
 2. [Keep ssh sessions alive](#Keep-ssh-sessions-alive)
 3. [Decent working environment in Windows 10 WSL](Decent-working-environment-in-Windows-10-WSL)
+4. [Copy and export only visible cells in libreoffice calc](Copy and export only visible cells in libreoffice calc)
 
 ## I can't copy data from the HPC to my workstation.
 Take notice than ssh connection to HPC is unidirectional, I mean you can only access the HPC from your workstation, and you cannot access your workstation from the HPC. This means you have to copy date from your workstation to the HPC and **NOT** backwards.
@@ -110,6 +111,11 @@ Then click on "Edit -> Preferences" and set it to your likes.
 ## Install only SSH
 
 Another, simpler option is to install the native ssh client and ssh into your remote workstation or HPC user to work there. Windows 10 has a hidden native ssh client that has to be manually activated: https://rm-rf.es/windows-10-ssh-client-nativo/
+
+## Copy and export only visible cells in libreoffice calc
+Filtered and hidden cells are always copied with libreoffice calc. In order to copy only selected cells, you need to install an addon: [Copy only visible cells](https://extensions.libreoffice.org/extensions/copy-only-visible-cells).
+
+When exporting only visible cells to another format (i.e. tab or csv), first copy only visible cells to a new empty sheet and then export that sheet to the new format, or all hidden cells will be exported too.
 
 ## Documentation
 
