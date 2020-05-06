@@ -3,7 +3,7 @@
 2. [Keep ssh sessions alive](#Keep-ssh-sessions-alive)
 3. [Decent working environment in Windows 10 WSL](#Decent-working-environment-in-Windows-10-WSL)
 4. [Copy and export only visible cells in libreoffice calc](#Copy-and-export-only-visible-cells-in-libreoffice-calc)
-5. [I've installed docker and now I can't connect to my machine with ssh](#I've-installed-docker-and-now-I-can't-connect-to my-machine-with-ssh)
+5. [I've installed docker and now I can't connect to my machine with ssh](#I've-installed-docker-and-now-I-can't-connect-to-my-machine-with-ssh)
 
 ## I can't copy data from the HPC to my workstation.
 Take notice than ssh connection to HPC is unidirectional, I mean you can only access the HPC from your workstation, and you cannot access your workstation from the HPC. This means you have to copy date from your workstation to the HPC and **NOT** backwards.
