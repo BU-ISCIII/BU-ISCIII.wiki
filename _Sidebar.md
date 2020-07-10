@@ -17,6 +17,7 @@
    3. [[Service documentation]]
    4. [[Execution guidelines]]
    5. [[Delivery methods]] 
+   7. [[Service reports]]
    6. [[Update policy (DB and software)]]
 - [[Github and development]]
     - [[Github- gitflow]]
