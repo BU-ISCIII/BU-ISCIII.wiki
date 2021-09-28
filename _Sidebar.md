@@ -19,6 +19,10 @@
    5. [[Delivery methods]] 
    7. [[Service reports]]
    6. [[Update policy (DB and software)]]
+   8. [[How to: guides for BU-ISCIII members]]
+      -[[[Service choosing]]]
+      -[[[Assembly service]]]
+    
 - [[Github and development]]
     - [[Github- gitflow]]
     - [[ZSH and OH-MY-ZSH]]
