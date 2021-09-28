@@ -1,12 +1,11 @@
 ## How to perform the Assembly Service
+Welcome to this (as) brief (as possible) tutorial on how to perform a Assembly Service as a member of the ISCIII's Bioinformatics Unit!
 
-First of all, take the service and place it `in progress` so the solicitant is notified that the service has started.
+First of all, take the service and place it `in progress` so the solicitant is notified that the service has started. This is a common step for all services provided by BU-ISCIII.
 
-          **INSERT SUPER COOL SCREENSHOT**
+          **INSERT SUPER COOL SCREENSHOT YET TO BE PREPPED**
 
-
-
-Go to the appropriate service directory, according to the nature of the service (the center and the area):
+Now, login in our HPC with your credentials, and go to the appropriate service directory, according to the nature of the service (the center and the area):
 ```
 cd /processing_Data/bioinformatics/services_and_colaborations/SERVICE_CENTER/AREA
 ```
