@@ -1,1 +1,1 @@
-Welcome to this series of tutorials on how to carry out the services as part of the BU-ISCIII. These sections will serve as a guide for common services. Of course, all this content, as bioinformatics, is submitted to a high selective pressure, and therefore is prone to change.  
+Welcome to this series of tutorials on how to carry out the services as part of the BU-ISCIII. These sections will serve as a guide for common services. Of course, all this content, as bioinformatics, is submitted to a high selective pressure, and therefore is prone to change.
