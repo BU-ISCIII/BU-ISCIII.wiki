@@ -69,7 +69,10 @@ usermod -a -G bioinfo bioinfoadm
 usermod -a -G bioinfoaccess <user>
 usermod -a -G sshaccess <user>
 usermod -a -G bioinfo <user>
+usermod -a -G sudo <user>
 ```
+**Note:** You have to restart in order to become sudo.
+
 3. Use `id <user>` logged in asterix to know your assigned uid and gid, and change them in your local machine:
 ```
 usermod -u <uid> <user>
