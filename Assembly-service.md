@@ -10,10 +10,9 @@ Now, login in our HPC with your credentials, and go to the appropriate service d
 cd /processing_Data/bioinformatics/services_and_colaborations/SERVICE_CENTER/AREA
 ```
 Create the directory with the Folder Name you are given in the service information, and enter it. This will be the workdir for the service.
-
 ```
-mkdir $SERVICE_FOLDER_NAME
-cd $SERVICE_FOLDER_NAME
+
+mkdir $SERVICE_FOLDER_NAME && cd $_
 ```
 
 Create the directory structure
@@ -25,7 +24,6 @@ Move to the RAW directory
 cd RAW
 ```
 Inside the Service Info Display page, check the name of the sequencing runs that are involved.
-
 
 Create a symbolic link to the reads that will be used. 
 ```
@@ -40,10 +38,16 @@ Move to the ANALYSIS directory
 ```
 cd ../ANALYSIS
 ```
-Go to a previous ASSEMBLY service, enter the ANALYSIS directory inside it, and copy its lablog. 
+Record the assembly template path, we will copy all the lablogs from there (of course, this will only work inside the BU-ISCIII file system).
 
 ```
-cp $PREVIOUS_ASSEMBLY_JOB/ANALYSIS/lablog .
+ASSEMBLY_TEMPLATE=/data/bi/pipelines/TEMPLATES/ASSEMBLY_TEMPLATE
+```
+
+Enter the ANALYSIS directory inside the service, and copy the corresponding lablog from the template. 
+
+```
+cp $ASSEMBLY_TEMPLATE/ANALYSIS/lablog .
 ```
 
 <span style="color:red;"> Check the lablog </span> just in case (do always check the lablog to avoid disasters), then execute it.
@@ -58,9 +62,9 @@ Enter this analysis directory.
 ```
 cd *_ANALYSIS01_ASSEMBLY
 ```
-Copy the lablog of this directory from a previous assembly analysis.
+Copy the lablog of this directory from the template.
 ```
-cp $PREVIOUS_ASSEMBLY_JOB/ANALYSIS/*ANALYSIS01_ASSEMBLY/lablog .
+cp $ASSEMBLY_TEMPLATE/ANALYSIS/ANALYSIS01_ASSEMBLY/lablog .
 ```
 Check the lablog and execute.
 ```
@@ -81,7 +85,7 @@ cd 01-preprocessing
 ```
 Copy the lablog from the 01-preprocessing of a previous service.
 ```
-cp $PREVIOUS_ASSEMBLY_JOB/ANALYSIS/*ANALYSIS01_ASSEMBLY/01-preprocessing*/lablog .
+cp $ASSEMBLY_TEMPLATE/ANALYSIS/ANALYSIS01_ASSEMBLY/01-preprocessing*/lablog .
 ```
 Check the lablog just in case, and execute it.
 ```
@@ -116,10 +120,10 @@ Go to the next part, 02-kmerfinder
 ```
 cd ../02-kmerfinder
 ```
-Again, copy the lablog from the 02-kmerfinder of a previous assembly service
+Again, copy the lablog from the 02-kmerfinder of the template
 
 ```
-cp $PREVIOUS_ASSEMBLY_JOB/ANALYSIS/*ANALYSIS01_ASSEMBLY/02-kmerfinder/lablog .
+cp $ASSEMBLY_TEMPLATE/ANALYSIS/ANALYSIS01_ASSEMBLY/02-kmerfinder/lablog .
 ```
 
 Check the lablog, and execute it
@@ -166,9 +170,9 @@ As we will run the nf assembly pipeline, we will activate the appropriate <span 
 ```
 conda activate nextflow
 ```
-Now, we will change the reference used in the `_01_nf_assembly.sh` script to the reference we just downloaded.
+Now, we will change the reference used in the `_01_nf_assembly.sh` script to the reference we just downloaded (dont include the `_genomic` part).
 ```
-sed -i “s/your_reference/previous_reference/g” _01_nf_assembly.sh
+sed -i “s/@@@@@/your_reference/g” _01_nf_assembly.sh
 ```
 Once changed, execute the script in the background (so it cant be interrupted if connection to the HPC is lost).
 ```
@@ -178,9 +182,9 @@ While the previous script is running, go to 99-stats to generate the statistics 
 ```
 cd 99-stats
 ```
-Copy the lablog from a previous 99-stats folder of a previous assembly service.
+Copy the lablog from the 99-stats folder of the service template.
 ```
-cp $PREVIOUS_ASSEMBLY_JOB/ANALYSIS/*ANALYSIS01_ASSEMBLY/99-stats/lablog . 
+cp $ASSEMBLY_TEMPLATE/ANALYSIS/ANALYSIS01_ASSEMBLY/99-stats/lablog . 
 ```
 
 Check the lablog and execute it (this one will do all the work).
@@ -194,7 +198,7 @@ Once all of these steps have ended, the service will be finished. However, there
 
 Before delivering the service, it is necessary to **remove not-so-useful and redundant data** (such as the trimmed reads). Go to the main directory of the service.
 ```
-cd ../../...
+cd ../../..
 ```
 
 Change the name of the `RAW` and `TMP` directories, adding a _NC (no copy) to their names
