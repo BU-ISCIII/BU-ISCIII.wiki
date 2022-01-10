@@ -18,6 +18,65 @@ See [[Data Structure]].
 
 In live cd
 1. Create boot and boot efi as primary partitions gparted. Select filesystem as ext4 for boot and fat-fs for boot efi and partition /boot and /boot/efi, label as boot and boot efi. (500MB each)
+When during software installation, select the following options:
+   *  Which applications would you like to start with?
+      *  Normal installation
+   *  Other options
+      *  Click on the Download updates while installing 
+   *  Click Install third-party software for graphics and Wi-Fi hardware
+
+   *  Installation type menu.
+       *  Where would you like to install ?
+          *  Click on the "Guided - use entire disk"
+Create the user "bioinfoadm" with the password we all know and nobody talks about. 
+
+Named your computer as, "PC-<inventoryNunber>"
+
+## Steps after installation 
+
+###  Users and groups
+ 
+1. Create the following groups replacing the gid values for the ones defined in axterix:
+```
+sudo addgroup bioinfo
+sudo groupmod -g <gid_bioinfo> bioinfo
+sudo addgroup sshaccess
+sudo groupmod -g <gid_sshaccess> sshaccess
+sudo addgroup bioinfoaccess
+sudo groupmod -g <gid_bioinfoaccess> bioinfoaccess
+```
+2. Add bioinfoadm user to the groups
+```
+sudo usermod -a -G bioinfoaccess bioinfoadm
+sudo usermod -a -G sshaccess bioinfoadm
+sudo usermod -a -G bioinfo bioinfoadm
+
+3. Create your user `<user>` and adding to the following groups:
+3.1 If your user name is already defined in asterix use the same uid and gid as in asterix
+```
+sudo adduser <user> -u <uid>
+sudo usermod -a -G bioinfoaccess,sshaccess,bioinfo,sudo <user>
+sudo groupmod -g <gid> <user>
+```
+3.2 If you do not have user account in asterix yet, do the following:
+```
+sudo adduser <user>
+sudo usermod -a -G bioinfoaccess,sshaccess,bioinfo,sudo <user>
+```
+3.2.1 If you get your user account in asterix after some time using your server, perform the following:
+Use `id <user>` logged in asterix to know your assigned uid and gid, and change them in your local machine:
+```
+usermod -u <uid> <user>
+groupmod -g <gid> <user>
+```
+
+  *  Change ownership of your files to the new uid and gid. In this example I am assuming 1001 was the uid and gid assigned by default when creating `<user>` in the local machine, adapt them if needed:
+```
+find / -group 1001 -exec chgrp -h <user> {} \;
+find / -user 1001 -exec chown -h <user> {} \;
+```
+
+Normal 
 2. Create swap primary partition at the end of the disk (8000 MB). Select filesystem as ext4 and partition name and label as swap.
 3. Create pvolume in gparted with the rest of disk space. Select as filesystem lvm2 pv, and as partition name and label pvolume.(Remaining space)
 4. Create vgroup and lvolumes with the command line as follows, where <vgroup> is "vg_<your_pc_name>", and <your_pc_name> is "pc" followed by the numeric code on the isciii's label of the phiscal machine: 
@@ -45,11 +104,10 @@ lv_var      -> /var     (ext4)
 lv_var_log  -> /var/log (ext4)
 swap        -> swap     (linux_swap)
 ```
-6. During OS installation, create the user "bioinfoadm" with the password we all know and nobody talks about. 
-
+6. During OS installation, c
+After installation is completed 
 ## Users and groups
-
-Now that the minimal OS is installed, log as bioinfoadm and change to root. 
+ 
 
 1. Create your user `<user>` and the following groups:
 ```
