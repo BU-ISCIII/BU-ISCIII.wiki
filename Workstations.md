@@ -84,7 +84,7 @@ Once installation is complete, you will need to add the following packages:
 
 1. `sudo apt update`
 2. `sudo apt upgrade`
-3. sudo apt install tmux git git-flow vim vim-gtk zsh nfs-common cifs-utils filezilla docker.io openjdk-11-jdk openjdk-8-jdk net-tools desktop-file-utils openssh-server graphviz sshfs 
+3. `sudo apt install tmux git git-flow vim vim-gtk zsh nfs-common cifs-utils filezilla docker.io openjdk-11-jdk openjdk-8-jdk net-tools desktop-file-utils openssh-server graphviz sshfs build-essential`
 4. To install Google Chrome, download the .deb package and install it using (double click and install inside Ubuntu Software).
 5. Optional software, according to your needs select the ones that apply to you.
 ```
@@ -96,6 +96,8 @@ Install miniconda. Download latest miniconda bundle in [Miniconda download page]
 ```
 bash Miniconda3-latest-Linux-x86_64.sh
 ```
+Write "yes" when asking for "Do you wish the installer to initialize Miniconda3" 
+
 
 Add to /etc/profile.d/ this script:
 
