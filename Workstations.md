@@ -30,7 +30,7 @@ When during software installation, select the following options:
           *  Click on the "Guided - use entire disk"
 Create the user "bioinfoadm" with the password we all know and nobody talks about. 
 
-Named your computer as, "PC-<inventoryNunber>"
+Named your computer as, "PC-`<inventoryNumber>`"
 
 ## Steps after installation 
 
@@ -50,8 +50,9 @@ sudo groupmod -g <gid_bioinfoaccess> bioinfoaccess
 sudo usermod -a -G bioinfoaccess bioinfoadm
 sudo usermod -a -G sshaccess bioinfoadm
 sudo usermod -a -G bioinfo bioinfoadm
+```
+3. Create your user `<user>` and add the following groups
 
-3. Create your user `<user>` and adding to the following groups:
 3.1 If your user name is already defined in asterix use the same uid and gid as in asterix
 ```
 sudo adduser <user> -u <uid>
@@ -76,10 +77,43 @@ find / -group 1001 -exec chgrp -h <user> {} \;
 find / -user 1001 -exec chown -h <user> {} \;
 ```
 
+4. Reboot your server and login with your user.
+
+### Install additional software
+Once installation is complete, you will need to add the following packages:
+
+1. `sudo apt update`
+2. `sudo apt upgrade`
+3. sudo apt install tmux git git-flow vim vim-gtk zsh nfs-common cifs-utils filezilla docker.io openjdk-11-jdk openjdk-8-jdk net-tools desktop-file-utils openssh-server graphviz sshfs 
+4. To install Google Chrome, download the .deb package and install it using (double click and install inside Ubuntu Software).
+5. Optional software, according to your needs select the ones that apply to you.
+```
+sudo apt install synaptic gnome-tweak-tool nfs-common cifs-utils filezilla gimp inkscape okular 
+```
+
+## Basic bioinformatics software
+Install miniconda. Download latest miniconda bundle in [Miniconda download page](https://docs.conda.io/en/latest/miniconda.html).
+```
+bash Miniconda3-latest-Linux-x86_64.sh
+```
+
+Add to /etc/profile.d/ this script:
+
+```
+cp {PATH_TO_BIOCONDA_INSTALL}/miniconda3/etc/profile.d/conda.sh /etc/profile.d/
+```
+
+Add this line to /etc/zsh/zshrc or /etc/bashrc depending on your favourite shell:
+
+```
+source /etc/profile.d/conda.sh
+```
+
+
 Normal 
 2. Create swap primary partition at the end of the disk (8000 MB). Select filesystem as ext4 and partition name and label as swap.
 3. Create pvolume in gparted with the rest of disk space. Select as filesystem lvm2 pv, and as partition name and label pvolume.(Remaining space)
-4. Create vgroup and lvolumes with the command line as follows, where <vgroup> is "vg_<your_pc_name>", and <your_pc_name> is "pc" followed by the numeric code on the isciii's label of the phiscal machine: 
+4. Create vgroup and lvolumes with the command line as follows, where <vgroup> is "vg_<your_pc_name>", and <your_pc_name> is "pc" followed by the numeric code on the isciii's label of the physical machine: 
 ```
 pvdisplay
 vgcreate <vgroup> /dev/sda3
@@ -210,9 +244,9 @@ sudo apt-get update
 sudo apt-get install backintime-qt4
 ```
 
-We can learn more about BackInTime in their [documentation site](https://backintime.readthedocs.io/en/latest/index.html).
+You can learn more about BackInTime at [documentation site](https://backintime.readthedocs.io/en/latest/index.html).
 
-We run a weekly backup schedule where we use BackInTime to backup our home folder in a remote disk. We are mostly worried about our users data, software can always be reinstalled and containers redownloaded. In order to set up the backup of your home folder of your workstation, follow these steps:
+Backup schedule are running weekly, using BackInTime. to backup our home folder in a remote disk. We are mostly worried about our users data, software can always be reinstalled and containers redownloaded. In order to set up the backup of your home folder of your workstation, follow these steps:
 1. Create your user in the machine containing the backup disks. At this point, the machine is `pc046614`.
 2. Create a new rsa key and copy it to the repository:
 ```
