@@ -40,7 +40,7 @@ There are 2 different settings when installed the OS. It will depend if the serv
 Create the user "bioinfoadm" with the password we all know and nobody talks about. 
 
 Named your computer as, "PC`<inventoryNumber>`"
-After finish this step continue on [Steps after installation](#Steps after installation)
+After finish this step continue on [Steps after installation](#Steps-after-installation)
 
 
 
