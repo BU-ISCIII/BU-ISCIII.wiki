@@ -88,7 +88,7 @@ Once installation is complete, you will need to add the following packages:
 4. To install Google Chrome, download the .deb package and install it using (double click and install inside Ubuntu Software).
 5. Optional software, according to your needs select the ones that apply to you.
 ```
-sudo apt install synaptic gnome-tweak-tool nfs-common cifs-utils filezilla gimp inkscape okular 
+sudo apt install synaptic gnome-tweak-tool  gimp inkscape okular 
 ```
 
 ## Basic bioinformatics software
@@ -97,19 +97,6 @@ Install miniconda. Download latest miniconda bundle in [Miniconda download page]
 bash Miniconda3-latest-Linux-x86_64.sh
 ```
 Write "yes" when asking for "Do you wish the installer to initialize Miniconda3" 
-
-
-Add to /etc/profile.d/ this script:
-
-```
-cp {PATH_TO_BIOCONDA_INSTALL}/miniconda3/etc/profile.d/conda.sh /etc/profile.d/
-```
-
-Add this line to /etc/zsh/zshrc or /etc/bashrc depending on your favourite shell:
-
-```
-source /etc/profile.d/conda.sh
-```
 
 ## Mount internal disk at startup
 1. Get the uuid of your disk 
@@ -130,7 +117,8 @@ UUID=19fa40a3-fd17-412f-9063-a29ca0e75f93 /media/data   ext4    rw,nosuid,nodev,
 findmnt --verify
 ```
 
-Normal 
+## Workstation installation for several users configuration. 
+
 2. Create swap primary partition at the end of the disk (8000 MB). Select filesystem as ext4 and partition name and label as swap.
 3. Create pvolume in gparted with the rest of disk space. Select as filesystem lvm2 pv, and as partition name and label pvolume.(Remaining space)
 4. Create vgroup and lvolumes with the command line as follows, where <vgroup> is "vg_<your_pc_name>", and <your_pc_name> is "pc" followed by the numeric code on the isciii's label of the physical machine: 
@@ -157,102 +145,6 @@ lv_tmp      -> /tmp     (ext4)
 lv_var      -> /var     (ext4)
 lv_var_log  -> /var/log (ext4)
 swap        -> swap     (linux_swap)
-```
-6. During OS installation, c
-After installation is completed 
-## Users and groups
- 
-
-1. Create your user `<user>` and the following groups:
-```
-adduser <user>
-addgroup bioinfo
-groupmod -g <gid_bioinfo> bioinfo
-addgroup sshaccess
-groupmod -g <gid_sshaccess> sshaccess
-addgroup bioinfoaccess
-groupmod -g <gid_bioinfoaccess> bioinfoaccess
-```
-2. Add users to the groups
-```
-usermod -a -G bioinfoaccess bioinfoadm
-usermod -a -G sshaccess bioinfoadm
-usermod -a -G bioinfo bioinfoadm
-usermod -a -G bioinfoaccess <user>
-usermod -a -G sshaccess <user>
-usermod -a -G bioinfo <user>
-usermod -a -G sudo <user>
-```
-**Note:** You have to restart in order to become sudo.
-
-3. Use `id <user>` logged in asterix to know your assigned uid and gid, and change them in your local machine:
-```
-usermod -u <uid> <user>
-groupmod -g <gid> <user>
-```
-4. Change ownership of your files to the new uid and gid. In this example I am assuming 1001 was the uid and gid assigned by default when creating `<user>` in the local machine, adapt them if needed:
-```
-find / -group 1001 -exec chgrp -h <user> {} \;
-find / -user 1001 -exec chown -h <user> {} \;
-```
-5. Set `root` password and enable ssh as root:
-```
-apt install ssh
-passwd
-sed -i 's/#PermitRootLogin prohibit-password/PermitRootLogin yes/' /etc/ssh/sshd_config
-service ssh restart
-```
-
-6. Log off as root and bioinfoadm and log as `<user>`.
-
-## OS Installation
-
-Right now we work with different flavours of minimal [Ubuntu 18.04 LTS](http://releases.ubuntu.com/18.04/). Once installation is complete, you will need to add the following packages:
-
-1. `sudo apt update`
-2. `sudo apt upgrade`
-3. Open Ubuntu Software and add Canonical partners repository and proprietary drivers.
-4. Inside Ubuntu Software, install libreoffice, gimp, inkscape, okular, and whatever else you need. To install Google Chrome, download the .deb package and install it using (double click and install inside Ubuntu Software).
-4. Install the following packages:
-```
-sudo apt install synaptic gnome-tweak-tool tmux git vim vim-gtk zsh nfs-common cifs-utils filezilla docker.io r-base openjdk-11-jdk openjdk-8-jdk net-tools desktop-file-utils openssh-server graphviz sshfs git-flow libreoffice
-```
-5. Install Rstudio by downloading the .deb package from their website.
-6. Set up your ssh keys to work with your github account, and install our basic config: https://github.com/BU-ISCIII/dotfiles
-7. You will want to check this: https://github.com/BU-ISCIII/BU-ISCIII/wiki/FAQs
-8. Install nextflow:
-```
-wget -qO- https://get.nextflow.io | bash
-sudo mv nextflow /usr/bin/
-```
-9. Install singularity:
-```
-sudo wget -O- http://neuro.debian.net/lists/xenial.us-ca.full | sudo tee /etc/apt/sources.list.d/neurodebian.sources.list
-sudo apt-key adv --recv-keys --keyserver hkp://pool.sks-keyservers.net:80 0xA5D32F012649A5A9
-sudo apt-get update
-sudo apt-get install -y singularity-container
-```
-## Basic bioinformatics software
-Install miniconda. Download latest miniconda bundle in [Miniconda download page](https://docs.conda.io/en/latest/miniconda.html).
-```
-bash Miniconda3-latest-Linux-x86_64.sh
-```
-
-Add to /etc/profile.d/ this script:
-
-```
-cp {PATH_TO_BIOCONDA_INSTALL}/miniconda3/etc/profile.d/conda.sh /etc/profile.d/
-```
-
-Add this line to /etc/zsh/zshrc or /etc/bashrc depending on your favourite shell:
-
-```
-source /etc/profile.d/conda.sh
-```
-
-Install software:
-```
-conda install -c bioconda samtools bwa fastqc trimmomatic prokka unicycler quast raxml mummer mauve mafft jellyfish htslib
 ```
 
 ## Set up BackUps plan
