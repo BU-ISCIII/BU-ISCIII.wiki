@@ -111,6 +111,24 @@ Add this line to /etc/zsh/zshrc or /etc/bashrc depending on your favourite shell
 source /etc/profile.d/conda.sh
 ```
 
+## Mount internal disk at startup
+1. Get the uuid of your disk 
+```
+ls -al /dev/disk/by-uuid/
+```
+2. Copy the resultant UUID (for your disk) and then open fstab for editing
+```
+sudo vim /etc/fstab
+```
+3. Write the following lines at the end of the file by replacing the example value of the UUID by the one your disk
+```
+# data drive
+UUID=19fa40a3-fd17-412f-9063-a29ca0e75f93 /media/data   ext4    rw,nosuid,nodev,relatime,stripe=8191 0 0
+```
+4. Test the fstab before rebooting (an incorrect fstab can render a disk unbootable).  To test do:
+```
+findmnt --verify
+```
 
 Normal 
 2. Create swap primary partition at the end of the disk (8000 MB). Select filesystem as ext4 and partition name and label as swap.
