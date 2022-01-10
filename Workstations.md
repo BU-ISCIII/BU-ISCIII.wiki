@@ -23,7 +23,7 @@ In your Linux server open the "startup disk Creation" tool to create a bootable 
 
 1. Boot the server using the bootable disk.
 
-There are 2 different settings when installed the OS. It will depend if the server is used for a [single user](#Installation-for-single-user) or for [many people](# Workstation-installation-for-several-users-configuration) in the unit.
+There are 2 different settings when installed the OS. It will depend if the server is used for a [single user](#Installation-for-single-user) or for [many people](#Workstation-installation-for-several-users-configuration) in the unit.
 
 ### Installation for single user
   
