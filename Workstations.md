@@ -14,11 +14,20 @@ Other software needed for testing, developing or one-time use can be installed i
 
 See [[Data Structure]].
 
+## Create boot start disk
+Download the latest LTS version from [ubuntu.com](https://ubuntu.com/download/desktop).
+
+In your Linux server open the "startup disk Creation" tool to create a bootable USB disk.
+
 ## Clean installation
 
-In live cd
-1. Create boot and boot efi as primary partitions gparted. Select filesystem as ext4 for boot and fat-fs for boot efi and partition /boot and /boot/efi, label as boot and boot efi. (500MB each)
-When during software installation, select the following options:
+1. Boot the server using the bootable disk.
+
+There are 2 different settings when installed the OS. It will depend if the server is used for a single user or for many people in the unit.
+
+### Installation for single user
+  
+   During software installation, select the following options:
    *  Which applications would you like to start with?
       *  Normal installation
    *  Other options
@@ -30,7 +39,10 @@ When during software installation, select the following options:
           *  Click on the "Guided - use entire disk"
 Create the user "bioinfoadm" with the password we all know and nobody talks about. 
 
-Named your computer as, "PC-`<inventoryNumber>`"
+Named your computer as, "PC`<inventoryNumber>`"
+After finish this step continue on [Steps after installation](#Steps after installation)
+
+
 
 ## Steps after installation 
 
@@ -116,6 +128,7 @@ UUID=19fa40a3-fd17-412f-9063-a29ca0e75f93 /media/data   ext4    rw,nosuid,nodev,
 ```
 findmnt --verify
 ```
+Check the last line for errors.  Warnings can help in improving your fstab.
 
 ## Workstation installation for several users configuration. 
 
