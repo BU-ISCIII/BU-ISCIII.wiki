@@ -26,6 +26,7 @@ In your Linux server open the "startup disk Creation" tool to create a bootable 
 There are 2 different settings when installed the OS. It will depend if the server is used for a [single user](#Installation-for-single-user) or for [many people](#Workstation-installation-for-several-users-configuration) in the unit.
 
 ### Installation for single user
+#### Kubuntu
   
    During software installation, select the following options:
    *  Which applications would you like to start with?
@@ -40,6 +41,26 @@ There are 2 different settings when installed the OS. It will depend if the serv
 Create the user "bioinfoadm" with the password we all know and nobody talks about. 
 
 Named your computer as, "PC`<inventoryNumber>`"
+After finish this step continue on [Steps after installation](#Steps-after-OS-installation)
+
+#### Gnome
+1. *Welcome*: Select `English` in the left panel and `install Ubuntu`
+2. *Keyboard layout*: `Spanish` > `Spanish`
+3. *Updates and other software*: Select:
+    - `Normal installation`
+    - `Install third-party software`...
+4. *Installation Type*: Select:
+    - `Erase Ubuntu and reinstall`
+    - `Install Now`
+    - `Continue` in the new window
+5. *Where are you*: `Madrid`
+6. Who are you?:
+    - Your name: `bioinfoadm`
+    - Your computer's name: "PC`<inventoryNumber>`"
+    - Username same as your name
+    - Password: `YKWIM`
+    - Require my password to log in
+    - Continue
 After finish this step continue on [Steps after installation](#Steps-after-OS-installation)
 
 ### Workstation installation for several users configuration
