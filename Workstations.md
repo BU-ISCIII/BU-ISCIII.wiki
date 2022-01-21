@@ -256,33 +256,31 @@ Additional to htop you can install "btop+" tool to get more information about th
 
 To install btop execute these steps
 1. Install compiler version 10 and configure settings
-'''
+```
 sudo apt install coreutils sed gcc-10 g++-10
 
-# Select the g++-10 compiler instead of version 9
+ # Select the g++-10 compiler instead of version 9
 sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-9 40
 sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-10 60
 sudo update-alternatives --config g++
-# select in the menu the option for g++-10
-'''
+ # Select in the menu the option for g++-10
+```
 2. Create a temporary directory under Downloads folder
-'''
+```
 mkdir ~/Downloads/tmp
 cd ~/Downloads/tmp
-'''
+```
 
 3. Clone the github respitory located at https://github.com/aristocratos/btop
-'''
+```
 git clone https://github.com/aristocratos/btop.git .
-'''
+```
 
 4. Edit the Makefile and search by -std=c++20’ and replace by -std=c++2a'
 
 5. Then compile and install
-'''
-make
+```
+sudo make
 sudo make install
-'''
+```
 6. open the tool with "btop"
-
-2. 
