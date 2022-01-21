@@ -225,25 +225,6 @@ mkdir -p /media/backup
 ![](https://raw.githubusercontent.com/BU-ISCIII/BU-ISCIII/master/images/backintime_autoremove.png)
 7. Click ok and done! Create your first one on demand to check if everything works.
 
-## Mount disks on startup
-
-1. Create a folder where the disk is going to be mounted:
-```
-mkdir /media/<disk_name>
-```
-2. Locate <disk_id> disk to mount. It should be in `/dev`
-3. The command you will need to mount it is `mount /dev/<disk_id> /media/<disk_name>`. In order to make it run on boot we need to follow these steps:
-* Execute `crontab`
-```
-crontab -e
-```
-* Select your favourite text editor (NANO is recommended by default).
-* Add this line to the end of the file:
-```
-@reboot mount /dev/<disk_id> /media/<disk_name>
-```
-* Save and exit.
-
 ## Configure printers
 
 The printer network in ISCIII is connected via samba, so first we need to install the samba client package:
@@ -267,3 +248,41 @@ smb://eunapio/IMVirtual
 
 #### WARNING!
 Due to internal configuration, if you are not allowed to print in colour you will not be able to print whatever you desire. You can only print word documents by opening them with libreoffice and printing with the advanced option "Colour: print text in black".
+
+
+## Monitoring tools
+
+Additional to htop you can install "btop+" tool to get more information about the process running, memory usage, and some other useful information about your workstation.
+
+To install btop execute these steps
+1. Install compiler version 10 and configure settings
+'''
+sudo apt install coreutils sed gcc-10 g++-10
+
+# Select the g++-10 compiler instead of version 9
+sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-9 40
+sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-10 60
+sudo update-alternatives --config g++
+# select in the menu the option for g++-10
+'''
+2. Create a temporary directory under Downloads folder
+'''
+mkdir ~/Downloads/tmp
+cd ~/Downloads/tmp
+'''
+
+3. Clone the github respitory located at https://github.com/aristocratos/btop
+'''
+git clone https://github.com/aristocratos/btop.git .
+'''
+
+4. Edit the Makefile and search by -std=c++20’ and replace by -std=c++2a'
+
+5. Then compile and install
+'''
+make
+sudo make install
+'''
+6. open the tool with "btop"
+
+2. 
