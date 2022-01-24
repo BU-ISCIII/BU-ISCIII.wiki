@@ -96,12 +96,11 @@ Here, create a symbolic link to the reads. To know the folder to which the link 
 
 **WARNING** Take a look at the folder where the reads are: 
 
-**e.g**: ls /srv/fastq_repo/NextSeq_GEN_344_20211223_ICasas/
+**e.g**: `ls /srv/fastq_repo/NextSeq_GEN_344_20211223_ICasas/`
 
 If the sample identifier starts by number this will correspond to **Human host**. If this identifier is not numeric, the **host is different from human**. An email must be sent to the researcher requesting the service, to ask them which is the host if it is not specified in iSkyLIMS section **Notes included in the service request** .
 
 If the host is known, perform the symbolic link.
-
 
 **e.g**:  `ln -s /srv/fastq_repo/NextSeq_GEN_344_20211223_ICasas `
 
@@ -125,16 +124,13 @@ Review the lablog just copied:
 
 In this case the lablog should look something like this: 
 
-`ls ../RAW/*/* | tr '\/' '\t' | cut -f4 | cut -d "_" -f 1 | sort -u | grep -v "md5" > samples_id.txt`
-
-`mkdir -p 00-reads`
-
-`mkdir -p $(date '+%Y%m%d')_ANALYSIS01_AMPLICONS_HUMAN`
-
-`mkdir -p $(date '+%Y%m%d')_ANALYSIS02_MET`
-
-`cd 00-reads; cat ../samples_id.txt | xargs -I % echo "ln -s ../../RAW/*/%_*R1*.fastq.gz %_R1.fastq.gz" | bash; cat ../samples_id.txt | xargs -I % echo "ln -s ../../RAW/*/%_*R2*.fastq.gz %_R2.fastq.gz" | bash; cd -`
-
+```
+ls ../RAW/*/* | tr '\/' '\t' | cut -f4 | cut -d "_" -f 1 | sort -u | grep -v "md5" > samples_id.txt
+mkdir -p 00-reads
+mkdir -p $(date '+%Y%m%d')_ANALYSIS01_AMPLICONS_HUMAN
+mkdir -p $(date '+%Y%m%d')_ANALYSIS02_MET
+cd 00-reads; cat ../samples_id.txt | xargs -I % echo "ln -s ../../RAW/*/%_*R1*.fastq.gz %_R1.fastq.gz" | bash; cat ../samples_id.txt | xargs -I % echo "ln -s ../../RAW/*/%_*R2*.fastq.gz %_R2.fastq.gz" | bash; cd -
+```
 This lablog does:
  
 1. Create the samples_id.txt file
