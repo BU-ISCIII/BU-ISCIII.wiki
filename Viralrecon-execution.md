@@ -17,10 +17,6 @@
 5.8 [Inside ANALYSIS01,  into `_pangolin` folder ](#pangolin)
 5.9 [ANALYSIS01,  into `_variants_table` folder ](#variants)
 
-
-
-
-
 ### 1. A user at iSkyLIMS is required<a name="user"></a>
 
 [iSkyLIMS](https://iskylims.isciii.es/) 
@@ -137,9 +133,9 @@ This lablog does:
 
 2. Creates the 00-reads folder
 
-3. Creates the folder for the analysis (date '+%Y%m%d')_ANALYSIS01_AMPLICONS_HUMAN with current date
+3. Creates the folder for the analysis `(date '+%Y%m%d')_ANALYSIS01_AMPLICONS_HUMAN` with current date
 
-4. Created the folder for the meta-genomics analysis (date '+%Y%m%d')_ANALYSIS02_MET`with current date 
+4. Created the folder for the meta-genomics analysis `(date '+%Y%m%d')_ANALYSIS02_MET` with current date 
 
 5. Performs a symbolic link and renames the with a shorter name the samples 
 
@@ -167,37 +163,36 @@ Check the lablog as before:
 
 `cat lablog`
 
-In this case the lablog should look something like this: 
+In this case the lablog should look something like this:
 
-`#conda activate nextflow`
+```
+#conda activate nextflow
 
-`ln -s ../00-reads .`
+ln -s ../00-reads .
 
-`ln -s ../samples_id.txt .`
+ln -s ../samples_id.txt .
 
-`echo "sample,fastq_1,fastq_2" > samplesheet.csv`
+echo "sample,fastq_1,fastq_2" > samplesheet.csv
 
-`cat samples_id.txt | while read in; do echo "${in},00-reads/${in}_R1.fastq.gz,00-reads/${in}_R2.fastq.gz"; done >> samplesheet.csv`
+cat samples_id.txt | while read in; do echo "${in},00-reads/${in}_R1.fastq.gz,00-reads/${in}_R2.fastq.gz"; done >> samplesheet.csv
 
-`echo "nextflow run /data/bi/pipelines/viralrecon_prod/main.nf -bg --input samplesheet.csv -profile hpc_isciii --outdir $(date '+%Y%m%d')_viralrecon_mapping --assemblers none --amplicon_fasta '/data/bi/references/virus/2019-nCoV/amplicons/NC_045512.2/V4/nCoV-2019.artic.V4.fasta' --amplicon_bed '/data/bi/references/virus/2019-nCoV/amplicons/NC_045512.2/V4/nCoV-2019.artic.V4.scheme.bed' --kraken2_db /data/bi/references/eukaria/homo_sapiens/hg38/UCSC/kraken2/kraken2_human.tar.gz --protocol amplicon --fasta '/data/bi/references/virus/2019-nCoV/genome/NC_045512.2.fasta' --gff /data/bi/references/virus/2019-nCoV/genes/NC_045512.2.gff --save_align_intermeds --skip_vg --skip_markduplicates --save_mpileup --min_allele_freq 0 -resume" > _01_viralrecon_mapping.sh`
+echo "nextflow run /data/bi/pipelines/viralrecon_prod/main.nf -bg --input samplesheet.csv -profile hpc_isciii --outdir $(date '+%Y%m%d')_viralrecon_mapping --assemblers none --amplicon_fasta '/data/bi/references/virus/2019-nCoV/amplicons/NC_045512.2/V4/nCoV-2019.artic.V4.fasta' --amplicon_bed '/data/bi/references/virus/2019-nCoV/amplicons/NC_045512.2/V4/nCoV-2019.artic.V4.scheme.bed' --kraken2_db /data/bi/references/eukaria/homo_sapiens/hg38/UCSC/kraken2/kraken2_human.tar.gz --protocol amplicon --fasta '/data/bi/references/virus/2019-nCoV/genome/NC_045512.2.fasta' --gff /data/bi/references/virus/2019-nCoV/genes/NC_045512.2.gff --save_align_intermeds --skip_vg --skip_markduplicates --save_mpileup --min_allele_freq 0 -resume" > _01_viralrecon_mapping.sh
 
+#echo "nextflow run /data/bi/pipelines/viralrecon/main.nf -bg --input samplesheet.csv -profile hpc_isciii --outdir $(date '+%Y%m%d')_viralrecon_assembly --skip_variants --amplicon_fasta 'https://raw.githubusercontent.com/nf-core/test-datasets/viralrecon/genome/NC_045512.2/amplicon/nCoV-2019.artic.V3.primer.fasta' --amplicon_bed 'https://raw.githubusercontent.com/nf-core/test-datasets/viralrecon/genome/NC_045512.2/amplicon/nCoV-2019.artic.V3.bed' --protocol amplicon --genome NC_045512.2 --save_align_intermeds --skip_vg --skip_markduplicates -resume" > _02_viralrecon_assembly.sh
 
-`#echo "nextflow run /data/bi/pipelines/viralrecon/main.nf -bg --input samplesheet.csv -profile hpc_isciii --outdir $(date '+%Y%m%d')_viralrecon_assembly --skip_variants --amplicon_fasta 'https://raw.githubusercontent.com/nf-core/test-datasets/viralrecon/genome/NC_045512.2/amplicon/nCoV-2019.artic.V3.primer.fasta' --amplicon_bed 'https://raw.githubusercontent.com/nf-core/test-datasets/viralrecon/genome/NC_045512.2/amplicon/nCoV-2019.artic.V3.bed' --protocol amplicon --genome NC_045512.2 --save_align_intermeds --skip_vg --skip_markduplicates -resume" > _02_viralrecon_assembly.sh`
+#nohup bash _01_viralrecon_mapping.sh &> $(date '+%Y%m%d')_mapping01.log &
 
-`#nohup bash _01_viralrecon_mapping.sh &> $(date '+%Y%m%d')_mapping01.log &`
+cp /data/bi/services_and_colaborations/CNM/virologia/SRVCNM501_20211011_SARSCOV269_icasas_S/ANALYSIS/20211011_ANALYSIS01_AMPLICONS_HUMAN/create_summary_report.sh .
+cp /data/bi/services_and_colaborations/CNM/virologia/SRVCNM327_20210201_SARSCOV228_icasas_S/ANALYSIS/20210201_ANALYSIS01_AMPLICONS_HUMAN/percentajeNs.py .
 
+## Create summary report
+RUN=$(ls ../../RAW/)
+DATE=$(date '+%Y%m%d')
+echo "bash create_summary_report.sh ./$(date '+%Y%m%d')_viralrecon_mapping/variants/summary_variants_metrics_mqc.tsv ./$(date '+%Y%m%d')_viralrecon_mapping/variants/varscan2/consensus/ ./$(date '+%Y%m%d')_viralrecon_mapping/assembly/kraken2/ ./samples_id.txt summary_report.tab '${RUN}\ticasas\thuman\tNC_045512.2'" > _03_create_summary.sh
 
-`cp /data/bi/services_and_colaborations/CNM/virologia/SRVCNM501_20211011_SARSCOV269_icasas_S/ANALYSIS/20211011_ANALYSIS01_AMPLICONS_HUMAN/create_summary_report.sh .`
-`cp /data/bi/services_and_colaborations/CNM/virologia/SRVCNM327_20210201_SARSCOV228_icasas_S/ANALYSIS/20210201_ANALYSIS01_AMPLICONS_HUMAN/percentajeNs.py .`
-
-`## Create summary report`
-`RUN=$(ls ../../RAW/)`
-`DATE=$(date '+%Y%m%d')`
-`echo "bash create_summary_report.sh ./$(date '+%Y%m%d')_viralrecon_mapping/variants/summary_variants_metrics_mqc.tsv ./$(date '+%Y%m%d')_viralrecon_mapping/variants/varscan2/consensus/ ./$(date '+%Y%m%d')_viralrecon_mapping/assembly/kraken2/ ./samples_id.txt summary_report.tab '${RUN}\ticasas\thuman\tNC_045512.2'" > _03_create_summary.sh`
-
-`mkdir -p $(date '+%Y%m%d')_pangolin`
-`mkdir -p $(date '+%Y%m%d')_variants_table`
-
+mkdir -p $(date '+%Y%m%d')_pangolin
+mkdir -p $(date '+%Y%m%d')_variants_table
+```
 
 This lablog does the following: 
 
