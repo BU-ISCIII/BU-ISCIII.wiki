@@ -96,7 +96,7 @@ Here, create a symbolic link to the reads. To know the folder to which the link 
 
 **WARNING** Take a look at the folder where the reads are: 
 
-**e.g**: ls NextSeq_GEN_344_20211223_ICasas/
+**e.g**: ls /srv/fastq_repo/NextSeq_GEN_344_20211223_ICasas/
 
 If the sample identifier starts by number this will correspond to **Human host**. If this identifier is not numeric, the **host is different from human**. An email must be sent to the researcher requesting the service, to ask them which is the host if it is not specified in iSkyLIMS section **Notes included in the service request** .
 
