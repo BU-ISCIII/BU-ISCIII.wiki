@@ -265,13 +265,11 @@ Check the lablog as before:
 
 In this case the lablog should look something like this: 
 
-`ln -s ../00-reads .`
-
-`echo "nextflow run /data/bi/pipelines/mag/main.nf -bg --reads '00-reads/*_R{1,2}.fastq.gz' -profile hpc_isciii --outdir $(date '+%Y%m%d')_mag --kraken2_db /data/bi/references/kraken/minikraken_8GB_20200312.tgz --skip_busco --skip_spades --skip_spadeshybrid --skip_megahit -resume" > _01_mag.sh`
-
-`#nohup bash _01_mag.sh &> $(date '+%Y%m%d')_mag01.log &`
-
-
+```
+ln -s ../00-reads .
+echo "nextflow run /data/bi/pipelines/mag/main.nf -bg --reads '00-reads/*_R{1,2}.fastq.gz' -profile hpc_isciii --outdir $(date '+%Y%m%d')_mag --kraken2_db /data/bi/references/kraken/minikraken_8GB_20200312.tgz --skip_busco --skip_spades --skip_spadeshybrid --skip_megahit -resume" > _01_mag.sh
+#nohup bash _01_mag.sh &> $(date '+%Y%m%d')_mag01.log &
+```
 
 This lablog does the following: 
 
@@ -318,24 +316,18 @@ Check the lablog as before:
 
 In this case the lablog should look something like this:  
 
-`#conda activate pangolin`
-
-`#pangolin --update`
-
-`#pangolin --update-data`
-
-`cat ../*_viralrecon_mapping/variants/varscan2/consensus/*.AF0.80.consensus.masked.fa > human_masked.fasta
-echo "qsub -V -b y -j y -cwd -N PANGOLIN -q all.q pangolin human_masked.fasta" > _01_pangolin.sh`
-
-`pangolin -v  >> version.log`
-
-`pangolin -pv >> version.log`
-
-`pangolin -dv >> version.log`
-
-`#cat ../samples_id.txt | while read in; do grep -P "${in}," lineage_report.csv; done | tr ',' '\t' | cut -f2`
-
-`#cat ../samples_id.txt | while read in; do grep -P "${in}," lineage_report.csv; done | tr ',' '\t' | cut -f2 | sort -u | grep -v 'None' | sed ':a;N;$!ba;s/\n/, /g'`
+```
+#conda activate pangolin
+#pangolin --update
+#pangolin --update-data
+cat ../*_viralrecon_mapping/variants/varscan2/consensus/*.AF0.80.consensus.masked.fa > human_masked.fasta
+echo "qsub -V -b y -j y -cwd -N PANGOLIN -q all.q pangolin human_masked.fasta" > _01_pangolin.sh
+pangolin -v  >> version.log
+pangolin -pv >> version.log
+pangolin -dv >> version.log
+#cat ../samples_id.txt | while read in; do grep -P "${in}," lineage_report.csv; done | tr ',' '\t' | cut -f2`
+#cat ../samples_id.txt | while read in; do grep -P "${in}," lineage_report.csv; done | tr ',' '\t' | cut -f2 | sort -u | grep -v 'None' | sed ':a;N;$!ba;s/\n/, /g'
+```
 
 This lablog does the following: 
 
@@ -351,20 +343,13 @@ In case of different **percentages of N**  use:
 
 `pangolin --help` 
 
-The option to change it is the following: 
-
-**--max_ambig** (By default 0.3 /1) 
-
-
+The option to change it is `--max_ambig` (By default 0.3 /1) 
 
 After checking the lablog is correct, run the lablog: 
 
 `bash lablog`
 
-
 #### 9. Go inside the folder  ANALYSIS01,  into `_variants_table` folder <a name="variants"></a>
-
-
  
 `cd ..`
 
