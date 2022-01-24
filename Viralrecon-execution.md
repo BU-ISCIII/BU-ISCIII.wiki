@@ -366,33 +366,23 @@ Check the lablog as before:
 
 In this case the lablog should look something like this: 
 
-`#conda activate nf-core-viralrecon-1.2.0dev`
+```
+#conda activate nf-core-viralrecon-1.2.0dev
+cat ../samples_id.txt | while read in; do ln -s ../*_viralrecon_mapping/variants/varscan2/${in}.AF0.80.vcf.gz* .; done
+#remove samples that didn't finish
+VCF_FILES=$(ls *.gz | tr '\n' ' ')
+echo "qsub -V -b y -j y -cwd -N BCFTOOLS_MERGE -q all.q bcftools merge -m none $VCF_FILES-Ov -o all_samples_merged.vcf" > _01_bcftools_merge.sh
+echo "bcftools query -H -f '%POS\t%REF\t%ALT\t[%DP\t]\n' all_samples_merged.vcf > all_variants.table" > _02_bcftools_query.sh
+echo "sed -i 's/\# //g' all_variants.table" > _03_parse_table.sh
+echo "sed -i 's/\[[0-9]*\]//g' all_variants.table" >> _03_parse_table.sh
 
-`cat ../samples_id.txt | while read in; do ln -s ../*_viralrecon_mapping/variants/varscan2/${in}.AF0.80.vcf.gz* .; done
-#remove samples that didn't finish`
-
-`VCF_FILES=$(ls *.gz | tr '\n' ' ')`
-
-`echo "qsub -V -b y -j y -cwd -N BCFTOOLS_MERGE -q all.q bcftools merge -m none $VCF_FILES-Ov -o all_samples_merged.vcf" > _01_bcftools_merge.sh`
-
-`echo "bcftools query -H -f '%POS\t%REF\t%ALT\t[%DP\t]\n' all_samples_merged.vcf > all_variants.table" > _02_bcftools_query.sh`
-
-`echo "sed -i 's/\# //g' all_variants.table" > _03_parse_table.sh`
-
-`echo "sed -i 's/\[[0-9]*\]//g' all_variants.table" >> _03_parse_table.sh`
-
-`#Create template for SnpSift annotation`
-
-`cat ../*_viralrecon_mapping/variants/varscan2/snpeff/*.AF0.80.snpSift.table.txt | sort -u > snpSift_template.txt`
-
-`cat snpSift_template.txt | cut -f2,3,4,5,8,13,14 > snpSift_template_filtered.txt`
-
-`cat ../*_pangolin/lineage_report.csv | tr ',' '\t' | cut -f 1,2 | sort -u | head -n -1 > samples_lineage.txt
-
-`echo "Rscript parser.R" > _04_create_tables.sh`
-
-`cp /data/bi/services_and_colaborations/CNM/virologia/SRVCNM349_20210308_SARSCOV236_icasas_S/ANALYSIS/20210308_ANALYSIS01_AMPLICONS_HUMAN/20210324_variants_table/parser.R .`
-
+#Create template for SnpSift annotation
+cat ../*_viralrecon_mapping/variants/varscan2/snpeff/*.AF0.80.snpSift.table.txt | sort -u > snpSift_template.txt
+cat snpSift_template.txt | cut -f2,3,4,5,8,13,14 > snpSift_template_filtered.txt
+cat ../*_pangolin/lineage_report.csv | tr ',' '\t' | cut -f 1,2 | sort -u | head -n -1 > samples_lineage.txt
+echo "Rscript parser.R" > _04_create_tables.sh
+cp /data/bi/services_and_colaborations/CNM/virologia/SRVCNM349_20210308_SARSCOV236_icasas_S/ANALYSIS/20210308_ANALYSIS01_AMPLICONS_HUMAN/20210324_variants_table/parser.R .
+```
 
 This lablog does the following: 
 
@@ -420,8 +410,6 @@ This lablog does the following:
 
 
  
-
-
 
 
 
