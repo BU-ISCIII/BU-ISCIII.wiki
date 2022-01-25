@@ -346,7 +346,7 @@ In case of different **percentages of N**  use:
 
 `pangolin --help` 
 
-The option to change it is `--max_ambig` (By default 0.3 /1) 
+The option to change it is `--max-ambig` (By default 0.3 /1) 
 
 After checking the lablog is correct, run the lablog: 
 
