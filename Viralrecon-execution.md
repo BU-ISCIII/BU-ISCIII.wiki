@@ -8,13 +8,21 @@
 4. [Select "Manage services" and then  "Pending Services"](#pending)
 5. [In terminal](#terminal) 
 5.1 [Folder Name](#foldername)
+
 5.2 [Inside folder](#insidefolder)
+
 5.3 [Create folders](#createfolder)
+
 5.4 [Inside RAW ](#raw)
+
 5.5 [Inside ANALYSIS](#analysis)
+
 5.6 [Inside ANALYSIS01](#analysis01)
+
 5.7 [Inside ANALYSIS02_MET ](#analysis01met)
+
 5.8 [Inside ANALYSIS01,  into `_pangolin` folder ](#pangolin)
+
 5.9 [ANALYSIS01,  into `_variants_table` folder ](#variants)
 
 ### 1. A user at iSkyLIMS is required<a name="user"></a>
