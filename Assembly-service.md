@@ -268,3 +268,12 @@ Description: kmerfinder process stopped early, and logs showed the following mes
 `ERROR : Failed to create user namespace: user namespace not supported by your system`
 
 Solution: Restarting the ssh connection worked
+
+**NEWUSER namespace runtime**
+Found in: kmerfinder process
+
+Description: kmerfinder process stopped early, logs showed the following message:
+
+`Failed invoking the NEWUSER namespace runtime: Invalid argument`
+`ABORT  : Retval = 255`
+
