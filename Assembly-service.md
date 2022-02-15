@@ -269,7 +269,7 @@ Description: kmerfinder process stopped early, and logs showed the following mes
 
 Solution: Restarting the ssh connection worked
 
-**NEWUSER namespace runtime**
+**NEWUSER namespace runtime** (15-2-2022)
 Found in: kmerfinder process
 
 Description: kmerfinder process stopped early, logs showed the following message:
