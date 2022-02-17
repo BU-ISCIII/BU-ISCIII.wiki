@@ -90,7 +90,7 @@ In order to get access to this pipelines users have three possibilities:
 
 - **SARS-CoV-2 Serivce** 
     -  Description
-    -  Pipeline repo
-    -  Results report
+    -  [Pipeline repo](https://github.com/BU-ISCIII/BU-ISCIII/wiki/Viralrecon-execution)
+    -  [Results report](https://github.com/BU-ISCIII/BU-ISCIII/wiki/SARS-CoV-2-service)
 
 
