@@ -22,7 +22,8 @@
    6. [[Update policy (DB and software)]]
    8. [[How to: guides for BU-ISCIII members]]
       - [[Service choosing]]
-      - [[Assembly service]]
+      - [[Assembly service]] 
+      - [[SARS-CoV-2 service]]
     
 - [[Github and development]]
     - [[Github- gitflow]]
