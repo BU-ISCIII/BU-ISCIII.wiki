@@ -88,7 +88,7 @@ In order to get access to this pipelines users have three possibilities:
     - Pipeline repo
     - Results report
 
---**SARS-CoV-2 Serivce 
+- **SARS-CoV-2 Serivce** 
     -  Description
     -  Pipeline repo
     -  Results report
