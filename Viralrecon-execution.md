@@ -333,6 +333,8 @@ To check if nextflow is running corretly you can perform the following:
 
 `squeue`
 
+CAMBIOS INCLUIDOS HASTA AQUI
+
 #### 7. Go inside the folder  ANALYSIS02_MET <a name="analysis01met"></a> 
 
 
