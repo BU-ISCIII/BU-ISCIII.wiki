@@ -94,6 +94,8 @@ It must be created in the path `/data/bi/services_and_colaborations/CNM/virologi
 
 `mkdir ANALYSIS RAW REFERENCES TMP DOC RESULTS `
 
+IMPORTANT  BEFORE RUNNING THE SERVICE update references
+copy lablog in references folder /data/bi/scratch_tmp/bi/references/pangolin/
 
 #### 4. Go inside the RAW_NC folder  <a name="raw"></a>  
 
