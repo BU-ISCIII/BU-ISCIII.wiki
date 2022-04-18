@@ -97,6 +97,7 @@ It must be created in the path `/data/bi/services_and_colaborations/CNM/virologi
 IMPORTANT  BEFORE RUNNING THE SERVICE update references
 
 Copy lablog in references folder /data/bi/scratch_tmp/bi/references/pangolin/
+After that, go to DOC folder and change the path to point to the folder with the updated date when the DDBB was last updated , which you just did. 
 
 #### 4. Go inside the RAW_NC folder  <a name="raw"></a>  
 
