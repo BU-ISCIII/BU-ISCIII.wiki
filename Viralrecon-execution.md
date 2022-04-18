@@ -73,6 +73,11 @@ Now go backwards twice at the webpage level and refresh. At this point the **Fol
 
 ### 5. In terminal <a name="terminal"></a>
 
+#### 0. Using mount_processing_data.sh to mount the repository bi_xtutatis and connect to ssh using: 
+- sudo sshfs -o allow_other,default_permissions -p XXXXX tu.email@direccion_portutatis.es:/data/bi /data/bi
+
+- ssh -p 32122 tu.email@direccion_portutatis.es
+
 #### 1. Create the folder with the **Folder Name** that appears in iSkyLIMS  <a name="foldername"></a>  
 
 It must be created in the path `/data/bi/services_and_colaborations/CNM/virologia/`. 
@@ -106,7 +111,9 @@ If the sample identifier starts by number this will correspond to **Human host**
 
 If the host is known, perform the symbolic link.
 
-**e.g**:  `ln -s /srv/fastq_repo/NextSeq_GEN_344_20211223_ICasas `
+**e.g**:  `ln -s /srv/fastq_repo/NextSeq_GEN_344_20211223_ICasas/* . `
+
+WARNING double check because there might be links performed to several locations and then several symbolic links must be performed.
 
 #### 5. Go inside the ANALYSIS folder  <a name="analysis"></a>  
 
@@ -118,34 +125,92 @@ List all the previous services and select one that is of the **same host**
 
 `ls /data/bi/services_and_colaborations/CNM/virologia/*SARSCOV2*/ANALYSIS/`
 
-Copy here the lablog of the selected previous analysis: 
+Copy here the lablog of the selected previous analysis and the samples_ref.txt: 
 
 **e.g**: `cp /data/bi/services_and_colaborations/CNM/virologia/SRVCNM530_20211207_SARSCOV271_icasas_S/ANALYSIS/lablog .`
+**e.g**: `cp /data/bi/services_and_colaborations/CNM/virologia/SRVCNM530_20211207_SARSCOV271_icasas_S/ANALYSIS/samples_ref.txt .`
 
-Review the lablog just copied: 
+Review the lablog and the files just copied: 
 
 `cat lablog`
 
 In this case the lablog should look something like this: 
 
 ```
-ls ../RAW/*/* | tr '\/' '\t' | cut -f4 | cut -d "_" -f 1 | sort -u | grep -v "md5" > samples_id.txt
+cat samples_ref.txt | cut -f1 > samples_id.txt
 mkdir -p 00-reads
-mkdir -p $(date '+%Y%m%d')_ANALYSIS01_AMPLICONS_HUMAN
-mkdir -p $(date '+%Y%m%d')_ANALYSIS02_MET
-cd 00-reads; cat ../samples_id.txt | xargs -I % echo "ln -s ../../RAW/*/%_*R1*.fastq.gz %_R1.fastq.gz" | bash; cat ../samples_id.txt | xargs -I % echo "ln -s ../../RAW/*/%_*R2*.fastq.gz %_R2.fastq.gz" | bash; cd -
+cp /data/bi/pipelines/config_files/hpc_slurm.config ../DOC/
+cat samples_ref.txt | cut -f3 | sort -u | while read in; do echo ${in^^}; done > host_list.tmp
+i=1; cat host_list.tmp | while read in
+do
+    FOLDER_NAME=$(echo $(date '+%Y%m%d')_ANALYSIS0${i}_AMPLICONS_${in})
+    mkdir ${FOLDER_NAME}
+    cp create_summary_report.sh ${FOLDER_NAME}/
+    cp percentajeNs.py ${FOLDER_NAME}/
+    grep -i ${in} samples_ref.txt | cut -f1,2 > ${FOLDER_NAME}/samples_ref.txt
+    echo "ln -s ../00-reads ." > ${FOLDER_NAME}/lablog
+    printf "ln -s ../samples_id.txt .\n\n" >> ${FOLDER_NAME}/lablog
+    echo "#module load Nextflow singularity" >> ${FOLDER_NAME}/lablog
+    printf 'scratch_dir=$(echo $PWD | sed "s/\/data\/bi\/scratch_tmp/\/scratch/g")\n\n' >> ${FOLDER_NAME}/lablog
+    cut -f2 ${FOLDER_NAME}/samples_ref.txt | sort -u | while read ref
+    do
+        echo "sample,fastq_1,fastq_2" > ${FOLDER_NAME}/samplesheet_${ref}.csv
+        grep -i ${ref} ${FOLDER_NAME}/samples_ref.txt | while read samples
+        do
+            arr=($samples); echo "${arr[0]},00-reads/${arr[0]}_R1.fastq.gz,00-reads/${arr[0]}_R2.fastq.gz" >> ${FOLDER_NAME}/samplesheet_${ref}.csv
+        done
+        REF_FASTA=$(find /data/bi/references/virus/ -name ${ref}.fasta)
+        REF_GFF=$(find /data/bi/references/virus/ -name ${ref}.gff)
+        echo "cat <<EOF > ${ref}_viralrecon.sbatch" >> ${FOLDER_NAME}/lablog
+        echo "#!/bin/sh" >> ${FOLDER_NAME}/lablog
+        echo "#SBATCH --ntasks 1" >> ${FOLDER_NAME}/lablog
+        echo "#SBATCH --cpus-per-task 2" >> ${FOLDER_NAME}/lablog
+        echo "#SBATCH --mem 4G" >> ${FOLDER_NAME}/lablog
+        echo "#SBATCH --time 2:00:00" >> ${FOLDER_NAME}/lablog
+        echo "#SBATCH --partition middle_idx" >> ${FOLDER_NAME}/lablog
+        echo "#SBATCH --output ${ref}_$(date '+%Y%m%d')_viralrecon.log" >> ${FOLDER_NAME}/lablog
+        printf "#SBATCH --chdir \$scratch_dir\n\n" >> ${FOLDER_NAME}/lablog
+        printf 'export NXF_OPTS="-Xms500M -Xmx4G"\n\n' >> ${FOLDER_NAME}/lablog
+        echo "nextflow run /scratch/bi/pipelines/nf-core-viralrecon-2.4.1/workflow/main.nf \\\\" >> ${FOLDER_NAME}/lablog
+        echo "          -c ../../DOC/hpc_slurm.config \\\\" >> ${FOLDER_NAME}/lablog
+        echo "          --input samplesheet_${ref}.csv \\\\" >> ${FOLDER_NAME}/lablog
+        echo "          --outdir ${ref}_$(date '+%Y%m%d')_viralrecon_mapping \\\\" >> ${FOLDER_NAME}/lablog
+        echo "          --platform illumina \\\\" >> ${FOLDER_NAME}/lablog
+        echo "          --protocol amplicon \\\\" >> ${FOLDER_NAME}/lablog
+        echo "          --variant_caller ivar \\\\" >> ${FOLDER_NAME}/lablog
+        echo "          --consensus_caller bcftools \\\\" >> ${FOLDER_NAME}/lablog
+        echo "          --fasta ${REF_FASTA} \\\\" >> ${FOLDER_NAME}/lablog
+        echo "          --gff ${REF_GFF} \\\\" >> ${FOLDER_NAME}/lablog
+        echo '          --primer_bed "/data/bi/references/virus/2019-nCoV/amplicons/NC_045512.2/V4/nCoV-2019.artic.V4.scheme.bed" \\' >> ${FOLDER_NAME}/lablog
+        echo '          --kraken2_db "/data/bi/references/eukaria/homo_sapiens/hg38/UCSC/kraken2/kraken2_human.tar.gz" \\' >> ${FOLDER_NAME}/lablog
+        echo "          --skip_assembly \\\\" >> ${FOLDER_NAME}/lablog
+        echo "          --skip_nextclade" >> ${FOLDER_NAME}/lablog
+        printf "EOF\n\n" >> ${FOLDER_NAME}/lablog
+        printf "echo 'sbatch ${ref}_viralrecon.sbatch' > _01_run_${ref}_viralrecon.sh\n\n" >> ${FOLDER_NAME}/lablog
+    done
+  echo "#conda activate nf-core-viralrecon-1.2.0dev" >> ${FOLDER_NAME}/lablog
+  echo 'echo "python ./percentajeNs.py */variants/ivar/consensus/bcftools %Ns.tab"  > _02_run_percentage_Ns.sh' >> ${FOLDER_NAME}/lablog
+  printf 'echo "bash create_summary_report.sh" > _03_create_stats_table.sh\n\n' >> ${FOLDER_NAME}/lablog
+    i=$((i+1))
+done
+rm host_list.tmp
+mkdir $(date '+%Y%m%d')_ANALYSIS0${i}_MAG
+rm create_summary_report.sh
+rm percentajeNs.py
+cd 00-reads; cat ../samples_id.txt | xargs -I % echo "ln -s ../../RAW_NC/%_*R1*.fastq.gz %_R1.fastq.gz" | bash; cat ../samples_id.txt | xargs -I % echo "ln -s ../../RAW_NC/%_*R2*.fastq.gz %_R2.fastq.gz" | bash; cd -
+CURRENT_DIR=$(pwd | cut -d '/' -f1,2,3,4,5,6,7)
+echo "srun --partition short_idx rsync -rlv ${CURRENT_DIR} /scratch/bi" > _01_copy_folder.sh
 ```
-This lablog does:
- 
+This lablog does (among other things): (TO CHANGE)
 1. Create the samples_id.txt file
 
 2. Creates the 00-reads folder
 
-3. Creates the folder for the analysis `(date '+%Y%m%d')_ANALYSIS01_AMPLICONS_HUMAN` with current date
+3. Creates the folder for the analysis (date '+%Y%m%d')_ANALYSIS01_AMPLICONS_HUMAN with current date
 
-4. Created the folder for the meta-genomics analysis `(date '+%Y%m%d')_ANALYSIS02_MET` with current date 
+4. Created the folder for the meta-genomics analysis (date '+%Y%m%d')_ANALYSIS02_MET with current date
 
-5. Performs a symbolic link and renames the with a shorter name the samples 
+5. Performs a symbolic link and renames the with a shorter name the samples
 
 After checking the lablog is correct, run the lablog: 
 
@@ -163,48 +228,57 @@ Check everything is correct by doing:
 
 **e.g**: `cd 20211227_ANALYSIS01_AMPLICONS_HUMAN/` 
 
-In here copy the lablog from the ANALYSIS01 folder of the path from which we copied the previous lablog: 
-
-**e.g** `cp /data/bi/services_and_colaborations/CNM/virologia/SRVCNM530_20211207_SARSCOV271_icasas_S/ANALYSIS/20211209_ANALYSIS01_AMPLICONS_HUMAN/lablog .`
-
-Check the lablog as before: 
+Check the automatically created lablog as before: 
 
 `cat lablog`
 
 In this case the lablog should look something like this:
 
 ```
-#conda activate nextflow
-
 ln -s ../00-reads .
-
 ln -s ../samples_id.txt .
 
-echo "sample,fastq_1,fastq_2" > samplesheet.csv
+#module load Nextflow singularity
+scratch_dir=$(echo $PWD | sed "s/\/data\/bi\/scratch_tmp/\/scratch/g")
 
-cat samples_id.txt | while read in; do echo "${in},00-reads/${in}_R1.fastq.gz,00-reads/${in}_R2.fastq.gz"; done >> samplesheet.csv
+cat <<EOF > NC_045512.2_viralrecon.sbatch
+#!/bin/sh
+#SBATCH --ntasks 1
+#SBATCH --cpus-per-task 2
+#SBATCH --mem 4G
+#SBATCH --time 2:00:00
+#SBATCH --partition middle_idx
+#SBATCH --output NC_045512.2_20220418_viralrecon.log
+#SBATCH --chdir $scratch_dir
 
-echo "nextflow run /data/bi/pipelines/viralrecon_prod/main.nf -bg --input samplesheet.csv -profile hpc_isciii --outdir $(date '+%Y%m%d')_viralrecon_mapping --assemblers none --amplicon_fasta '/data/bi/references/virus/2019-nCoV/amplicons/NC_045512.2/V4/nCoV-2019.artic.V4.fasta' --amplicon_bed '/data/bi/references/virus/2019-nCoV/amplicons/NC_045512.2/V4/nCoV-2019.artic.V4.scheme.bed' --kraken2_db /data/bi/references/eukaria/homo_sapiens/hg38/UCSC/kraken2/kraken2_human.tar.gz --protocol amplicon --fasta '/data/bi/references/virus/2019-nCoV/genome/NC_045512.2.fasta' --gff /data/bi/references/virus/2019-nCoV/genes/NC_045512.2.gff --save_align_intermeds --skip_vg --skip_markduplicates --save_mpileup --min_allele_freq 0 -resume" > _01_viralrecon_mapping.sh
+export NXF_OPTS="-Xms500M -Xmx4G"
 
-#echo "nextflow run /data/bi/pipelines/viralrecon/main.nf -bg --input samplesheet.csv -profile hpc_isciii --outdir $(date '+%Y%m%d')_viralrecon_assembly --skip_variants --amplicon_fasta 'https://raw.githubusercontent.com/nf-core/test-datasets/viralrecon/genome/NC_045512.2/amplicon/nCoV-2019.artic.V3.primer.fasta' --amplicon_bed 'https://raw.githubusercontent.com/nf-core/test-datasets/viralrecon/genome/NC_045512.2/amplicon/nCoV-2019.artic.V3.bed' --protocol amplicon --genome NC_045512.2 --save_align_intermeds --skip_vg --skip_markduplicates -resume" > _02_viralrecon_assembly.sh
+nextflow run /scratch/bi/pipelines/nf-core-viralrecon-2.4.1/workflow/main.nf \\
+          -c ../../DOC/hpc_slurm.config \\
+          --input samplesheet_NC_045512.2.csv \\
+          --outdir NC_045512.2_20220418_viralrecon_mapping \\
+          --platform illumina \\
+          --protocol amplicon \\
+          --variant_caller ivar \\
+          --consensus_caller bcftools \\
+          --fasta /data/bi/references/virus/2019-nCoV/genome/NC_045512.2.fasta \\
+          --gff /data/bi/references/virus/2019-nCoV/genes/NC_045512.2.gff \\
+          --primer_bed "/data/bi/references/virus/2019-nCoV/amplicons/NC_045512.2/V4/nCoV-2019.artic.V4.scheme.bed" \\
+          --kraken2_db "/data/bi/references/eukaria/homo_sapiens/hg38/UCSC/kraken2/kraken2_human.tar.gz" \\
+          --skip_assembly \\
+          --skip_nextclade
+EOF
 
-#nohup bash _01_viralrecon_mapping.sh &> $(date '+%Y%m%d')_mapping01.log &
+echo 'sbatch NC_045512.2_viralrecon.sbatch' > _01_run_NC_045512.2_viralrecon.sh
 
-cp /data/bi/services_and_colaborations/CNM/virologia/SRVCNM501_20211011_SARSCOV269_icasas_S/ANALYSIS/20211011_ANALYSIS01_AMPLICONS_HUMAN/create_summary_report.sh .
-cp /data/bi/services_and_colaborations/CNM/virologia/SRVCNM327_20210201_SARSCOV228_icasas_S/ANALYSIS/20210201_ANALYSIS01_AMPLICONS_HUMAN/percentajeNs.py .
-
-## Create summary report
-RUN=$(ls ../../RAW/)
-DATE=$(date '+%Y%m%d')
-echo "bash create_summary_report.sh ./$(date '+%Y%m%d')_viralrecon_mapping/variants/summary_variants_metrics_mqc.tsv ./$(date '+%Y%m%d')_viralrecon_mapping/variants/varscan2/consensus/ ./$(date '+%Y%m%d')_viralrecon_mapping/assembly/kraken2/ ./samples_id.txt summary_report.tab '${RUN}\ticasas\thuman\tNC_045512.2'" > _03_create_summary.sh
-
-mkdir -p $(date '+%Y%m%d')_pangolin
-mkdir -p $(date '+%Y%m%d')_variants_table
+#conda activate nf-core-viralrecon-1.2.0dev
+echo "python ./percentajeNs.py */variants/ivar/consensus/bcftools %Ns.tab"  > _02_run_percentage_Ns.sh
+echo "bash create_summary_report.sh" > _03_create_stats_table.sh
 ```
 
-This lablog does the following: 
+This lablog does the following (among other things): (TO CHANGE)
 
-1. Remove the # and activate the environment conda nextflow 
+1. Remove the # and activate module load Nextflow and  singularity
 
 2. Symbolic link to the folder 00-reads 
 
@@ -234,18 +308,18 @@ After checking the lablog is correct, run the lablog:
 
 `bash lablog`
 
-**WARNING** Before running the _01_viralrecon_mapping.sh executable, look at the HPC free nodes to optimize the computing time.
+**WARNING** Double check that the automatically created NC_045512.2_viralrecon.sbatch points to /scratch/bi as follows: 
 
-Take a look of the HPC status with the next command:
+e.g #SBATCH --chdir /scratch/bi/SRVCNM614_20220401_SARSCOV282_pacopozo_S_test/ANALYSIS/20220418_ANALYSIS01_AMPLICONS_HUMAN
 
-`qhost -j`
+At this point the service folder created at /data/bi/services_and_colaborations/CNM/virology/EXAMPLE_FOLDER must be copied (USING rsync -rlv) to /data/bi/scratch_tmp/bi. 
+e.g rsync -rlvc /data/bi/services_and_colaborations/CNM/virology/SRVCNM614_20220401_SARSCOV282_pacopozo_S_test/ANALYSIS/20220418_ANALYSIS01_AMPLICONS_HUMAN /data/bi/scratch_tmp/bi" 
 
-Go into `/data/bi/pipelines/config_files/viralrecon.config` edit the variable "queue" to the nodes that are free and can be used. 
-
+Check at the destination that all the symbolic links are still valid at the folder  00-reads. 
 
 Now you can run the command:
 
-`nohup bash _01_viralrecon_mapping.sh &> $(date '+%Y%m%d')_mapping01.log &`
+`bash _01_run_NC_045512.2_viralrecon.sh`
 
 
 If everything is OK nextflow will start. Wait a moment to see if does not give any error. 
@@ -255,7 +329,9 @@ Once nextflow is running go again into iSkyLIMS and mark the service as **"In pr
 
 To check if nextflow is running corretly you can perform the following: 
 
-`tail -f 20211227_mapping01.log `
+`tail -f *_viralrecon.log`
+
+`squeue`
 
 #### 7. Go inside the folder  ANALYSIS02_MET <a name="analysis01met"></a> 
 
@@ -278,11 +354,40 @@ In this case the lablog should look something like this:
 
 ```
 ln -s ../00-reads .
-echo "nextflow run /data/bi/pipelines/mag/main.nf -bg --reads '00-reads/*_R{1,2}.fastq.gz' -profile hpc_isciii --outdir $(date '+%Y%m%d')_mag --kraken2_db /data/bi/references/kraken/minikraken_8GB_20200312.tgz --skip_busco --skip_spades --skip_spadeshybrid --skip_megahit -resume" > _01_mag.sh
-#nohup bash _01_mag.sh &> $(date '+%Y%m%d')_mag01.log &
+ln -s ../samples_id.txt .
+
+#module load Nextflow
+#module load singularity
+
+scratch_dir=$(echo $PWD | sed "s/\/data\/bi\/scratch_tmp/\/scratch/g")
+
+cat <<EOF > mag.sbatch
+#!/bin/sh
+#SBATCH --ntasks 1
+#SBATCH --cpus-per-task 2
+#SBATCH --mem 4G
+#SBATCH --time 2:00:00
+#SBATCH --partition middle_idx
+#SBATCH --output $(date '+%Y%m%d')_mag.log
+#SBATCH --chdir $scratch_dir
+
+export NXF_OPTS="-Xms500M -Xmx4G"
+
+nextflow run /data/bi/pipelines/mag/main.nf \\
+          -c /data/bi/pipelines/config_files/hpc_slurm_mag.config \\
+          --reads '00-reads/*_R{1,2}.fastq.gz' \\
+          --outdir $(date '+%Y%m%d')_mag \\
+          --kraken2_db /data/bi/references/kraken/minikraken_8GB_20200312.tgz \\
+          --skip_busco --skip_spades --skip_spadeshybrid --skip_megahit \\
+          -resume
+EOF
+
+echo "sbatch mag.sbatch" > _01_run_mag.sh
+
+mkdir -p 99-stats
 ```
 
-This lablog does the following: 
+This lablog does the following (among other things): (TO CHANGE)
 
 1. Symbolic link to 00-reads
 
@@ -293,16 +398,6 @@ This lablog does the following:
 After checking the lablog is correct, run the lablog: 
 
 `bash lablog`
-
-
-**WARNING** Before running the _01_mag.sh executable, look at the HPC free nodes to optimize the computing time.
-
-Go into `/data/bi/pipelines/config_files/hpc_isciii.config_mag` edit the variable "queue" to the nodes that are free and can be used. 
-
-
-Now you can run the command:
-
-`nohup bash _01_mag.sh &> $(date '+%Y%m%d')_mag01.log &`
 
 
 **WARNING** If when running an error is shown concerning reading/writing, run it again. It is already configured to **resume** 
