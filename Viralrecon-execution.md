@@ -90,10 +90,10 @@ It must be created in the path `/data/bi/services_and_colaborations/CNM/virologi
 `mkdir ANALYSIS RAW REFERENCES TMP DOC RESULTS `
 
 
-#### 4. Go inside the RAW folder  <a name="raw"></a>  
+#### 4. Go inside the RAW_NC folder  <a name="raw"></a>  
 
 
-`cd RAW/`
+`cd RAW_NC/`
 
 
 Here, create a symbolic link to the reads. To know the folder to which the link must be made look in iSkyLIMS  **"Projects requested in the service"**.
