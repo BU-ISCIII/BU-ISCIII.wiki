@@ -339,7 +339,14 @@ To check if nextflow is running corretly you can perform the following:
 
 `squeue`
 
-CAMBIOS INCLUIDOS HASTA AQUI
+Before computing the stats in scratch_tmp do the following to avoid duplicates in the long table and avoid affecting the stats. 
+
+mv ./variants_long_table.csv ./variants_long_table_dups.csv
+
+head -n1 ./variants_long_table_dups.csv > ./variants_long_table.csv
+
+grep -v 'SAMPLE' ./variants_long_table_dups.csv | sort -u >> ./variants_long_table.csv
+
 
 #### 7. Go inside the folder  20220418_ANALYSIS01_MAG <a name="analysis01met"></a> 
 
