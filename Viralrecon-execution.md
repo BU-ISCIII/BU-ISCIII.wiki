@@ -423,6 +423,8 @@ The progress can be check doing:
 
 #### 8. Go inside the folder  ANALYSIS01,  into `_pangolin` folder <a name="pangolin"></a>
 
+THIS STEP IS NO LONGER NEEDED
+
 **DO NOT PERFORM THIS STEP UNTIL THE MAIN NEXTFLOW HAS FINISHED**
 
 **e.g**: `cd 20211227_pangolin/`
