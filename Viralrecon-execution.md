@@ -137,6 +137,11 @@ Review the lablog and the files just copied:
 
 `cat lablog`
 
+BEFORE THIS LABLOG DO:
+
+conda activate nf-core-viralrecon-1.2.0dev
+
+
 In this case the lablog should look something like this: 
 
 ```
