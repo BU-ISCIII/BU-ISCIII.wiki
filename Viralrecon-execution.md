@@ -275,7 +275,9 @@ EOF
 echo 'sbatch NC_045512.2_viralrecon.sbatch' > _01_run_NC_045512.2_viralrecon.sh
 
 #conda activate nf-core-viralrecon-1.2.0dev
+
 echo "python ./percentajeNs.py */variants/ivar/consensus/bcftools %Ns.tab"  > _02_run_percentage_Ns.sh
+
 echo "bash create_summary_report.sh" > _03_create_stats_table.sh
 ```
 
@@ -316,6 +318,7 @@ After checking the lablog is correct, run the lablog:
 e.g #SBATCH --chdir /scratch/bi/SRVCNM614_20220401_SARSCOV282_pacopozo_S_test/ANALYSIS/20220418_ANALYSIS01_AMPLICONS_HUMAN
 
 At this point the service folder created at /data/bi/services_and_colaborations/CNM/virology/EXAMPLE_FOLDER must be copied (USING rsync -rlv) to /data/bi/scratch_tmp/bi. 
+
 e.g rsync -rlvc /data/bi/services_and_colaborations/CNM/virology/SRVCNM614_20220401_SARSCOV282_pacopozo_S_test/ANALYSIS/20220418_ANALYSIS01_AMPLICONS_HUMAN /data/bi/scratch_tmp/bi" 
 
 Check at the destination that all the symbolic links are still valid at the folder  00-reads. 
