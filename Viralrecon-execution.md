@@ -338,17 +338,17 @@ To check if nextflow is running corretly you can perform the following:
 
 CAMBIOS INCLUIDOS HASTA AQUI
 
-#### 7. Go inside the folder  ANALYSIS02_MET <a name="analysis01met"></a> 
+#### 7. Go inside the folder  20220418_ANALYSIS01_MAG <a name="analysis01met"></a> 
 
 
 `cd ..`
 
-**e.g**: `cd 20211227_ANALYSIS02_MET/`
+**e.g**: `cd 20220418_ANALYSIS01_MAG/`
 
-This folder serves to save the metagenomic information. In here copy the lablog from the ANALYSIS02_MET  folder of the path from which we copied the previous lablog: 
+This folder serves to save the metagenomic information. In here copy the lablog from the 20220418_ANALYSIS01_MAG folder of the path from which we copied the previous lablog: 
 
 
-**e.g**:  `cp /data/bi/services_and_colaborations/CNM/virologia/SRVCNM530_20211207_SARSCOV271_icasas_S/ANALYSIS/20211209_ANALYSIS02_MET/lablog .`
+**e.g**:  `cp /data/bi/services_and_colaborations/CNM/virologia/SRVCNM530_20211207_SARSCOV271_icasas_S/ANALYSIS/20220418_ANALYSIS01_MAG/lablog .`
 
 
 Check the lablog as before: 
