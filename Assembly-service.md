@@ -1,4 +1,4 @@
-## How to perform the Assembly Service
+# How to perform the Assembly Service
 Welcome to this (as) brief (as possible) tutorial on how to perform a Assembly Service as a member of the ISCIII's Bioinformatics Unit!
 
 First of all, take the service and place it `in progress` so the solicitant is notified that the service has started. This is a common step for all services provided by BU-ISCIII.
@@ -54,6 +54,14 @@ cp $ASSEMBLY_TEMPLATE/ANALYSIS/lablog .
 ```
 bash lablog
 ```
+
+
+
+
+
+
+
+
 This first lablog will create the following elements:
 * <span style="color:#191970 ;">00-reads</span>: directory where the trimmed reads will be stored. 
 * <span style="color: #191970;">$(date '+%Y%m%d’)_ANALYSIS01_ASSEMBLY</span>: directory where the analysis will be performed.
@@ -194,7 +202,7 @@ bash lablog
 
 Once all of these steps have ended, the service will be finished. However, there are some extra steps to take into account before delivery.
 
-### Preparing the delivery
+## Preparing the delivery
 
 Before delivering the service, it is necessary to **remove not-so-useful and redundant data** (such as the trimmed reads). Go to the main directory of the service.
 ```
@@ -236,9 +244,36 @@ Changing that `trimmed` directory to `trimmed_DEL` will end this part of the gui
 mv trimming/trimmed trimming/trimmed_DEL
 ``` 
 
-With all of this, the service is ready to be delivered. However, the most important part is still pending.
+With all of this, the service is ready to be delivered. However, the result revision is still pending.
 
-### Revising the results
+## In short
+Here, we gather all the above steps without an explanation, so the service can be launched in a blast. However, take into account that you should always check the lablogs.
+
+ASSEMBLY_TEMPLATE="/data/bi/pipelines/TEMPLATES/NEW_ASSEMBLY_TEMPLATE"
+mkdir $SERVICE_FOLDER_NAME && cd $_
+
+mkdir ANALYSIS DOC RAW REFERENCES RESULTS TMP
+cd RAW
+*fill raw directory*
+
+cp $ASSEMBLY_TEMPLATE/DOC/hpc_slurm_assembly.config DOC
+cd ANALYSIS
+cp $TEMPLATE/ANALYSIS/lablog .
+bash lablog
+ls
+ls *ANALYSIS01_ASSEMBLY
+bash _01_copy_folder.sh
+
+cd /data/bi/scratch_tmp/bi/$SERVICE_FOLDER_NAME
+cd ANALYSIS/*ANALYSIS01*
+cp $ASSEMBLY_TEMPLATE/ANALYSIS/ANALYSIS01_ASSEMBLY/lablog .
+bash lablog [ + / - ]
+module load Nextflow singularity
+bash _01_nf_assembly.sh
+
+
+
+## Revising the results
 
 Once all processes have ended (remember to always check this with `qstat`), its time to go over the results.
 
@@ -251,7 +286,6 @@ Last, but not least, check the kmerfinder csv generated in `99-stats` to see if 
 Make sure to take note of any anomalies. Sometimes something might be off, or might not make sense. Try to find a reason for this (wrong parameters in a process, not-so-good quality of the reads). Maybe, repeating the process with some changes is necessary, take note of that as well.
 
 
-PROKKA: l308 en bacterial assembly, cambiar + por - o parametrizar
 
 ## Troubleshooting
 
