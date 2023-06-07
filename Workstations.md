@@ -25,6 +25,49 @@ In your Linux server open the "startup disk Creation" tool to create a bootable 
 
 There are 2 different settings when installed the OS. It will depend if the server is used for a [single user](#Installation-for-single-user) or for [many people](#Workstation-installation-for-several-users-configuration) in the unit.
 
+### Workstation installation for several users configuration
+When server is planned for computation propose, the installation settings are different to prevent for one side that critical partitions could full by user data and for other hand to install software packets for this propose.
+ 
+During software installation, before running the installation GUI:
+* Open gparted in your WS
+    1. Create swap primary partition at the end of the disk (8000 MB). Select filesystem as ext4 and partition name and label as swap.
+    2. Create pvolume with the rest of disk space. Select as filesystem lvm2 pv, and as partition name and label pvolume.(Remaining space)
+    3. Create vgroup and lvolumes with the command line as follows, where <vgroup> is "vg_<your_pc_name>", and <your_pc_name> is "pc" followed by the numeric code on the isciii's label of the physical machine: 
+```
+pvdisplay
+vgcreate <vgroup> /dev/sda3
+lvcreate -L 20G -n lv_root <vgroup>
+lvcreate -L [whatever space you want to assign to your home]T -n lv_home <vgroup> # Left some space free so you can reassign this space in whatever partition you need in the future.
+lvcreate -L 30G -n lv_opt <vgroup>
+lvcreate -L 20G -n lv_tmp <vgroup>
+lvcreate -L 20G -n lv_var <vgroup>
+lvcreate -L 2G -n lv_var_log <vgroup>
+lvcreate -L 20G -n lv_root_all <vgroup>
+```
+Then, in the installation GUI select the following options:
+   *  Which applications would you like to start with?
+      *  **Minimal installation**
+   *  Other options
+      *  Click on the Download updates while installing 
+   *  Click Install third-party software for graphics and Wi-Fi hardware
+   *  Installation type menu.
+       *  Where would you like to install ?
+          * Click on **Manual**
+    * Install your favourite Linux distribution on top of those partitions (SSD if exist), assigning the following mounting points:
+```
+boot        -> boot     (ext4)
+efi         -> efi      (unformated)
+lv_root_all -> /        (ext4)
+lv_root     -> /root    (ext4)
+lv_home     -> /home    (ext4)
+lv_opt      -> /opt     (ext4)
+lv_tmp      -> /tmp     (ext4)
+lv_var      -> /var     (ext4)
+lv_var_log  -> /var/log (ext4)
+swap        -> swap     (linux_swap)
+```
+Continue with the [next chapter](#Steps-after-OS-installation)   
+
 ### Installation for single user
 #### Kubuntu
   
@@ -58,56 +101,10 @@ After finish this step continue on [Steps after installation](#Steps-after-OS-in
     - Your name: `bioinfoadm`
     - Your computer's name: "PC`<inventoryNumber>`"
     - Username same as your name
-    - Password: `YKWIM`
+    - Password: **Ask to us**
     - Require my password to log in
     - Continue
 After finish this step continue on [Steps after installation](#Steps-after-OS-installation)
-
-### Workstation installation for several users configuration
-When server is planned for computation propose, the installation settings are different to prevent for one side that critical partitions could full by user data and for other hand to install software packets for this propose.
-
- 
-During software installation, select the following options:
-   *  Which applications would you like to start with?
-      *  **Minimal installation**
-   *  Other options
-      *  Click on the Download updates while installing 
-   *  Click Install third-party software for graphics and Wi-Fi hardware
-
-   *  Installation type menu.
-       *  Where would you like to install ?
-          * Click on **Manual**
-
-1. Create swap primary partition at the end of the disk (8000 MB). Select filesystem as ext4 and partition name and label as swap.
-2. Create pvolume in gparted with the rest of disk space. Select as filesystem lvm2 pv, and as partition name and label pvolume.(Remaining space)
-3. Create vgroup and lvolumes with the command line as follows, where <vgroup> is "vg_<your_pc_name>", and <your_pc_name> is "pc" followed by the numeric code on the isciii's label of the physical machine: 
-```
-pvdisplay
-vgcreate <vgroup> /dev/sda3
-lvcreate -L 20G -n lv_root <vgroup>
-lvcreate -L [whatever space you want to assign to your home]T -n lv_home <vgroup> # Left some space free so you can reassign this space in whatever partition you need in the future.
-lvcreate -L 30G -n lv_opt <vgroup>
-lvcreate -L 20G -n lv_tmp <vgroup>
-lvcreate -L 20G -n lv_var <vgroup>
-lvcreate -L 2G -n lv_var_log <vgroup>
-lvcreate -L 20G -n lv_root_all <vgroup>
-```
-4. Install your favourite Linux distribution on top of those partitions, assigning the following mounting points:
-```
-boot        -> boot     (ext4)
-efi         -> efi      (unformated)
-lv_root_all -> /        (ext4)
-lv_root     -> /root    (ext4)
-lv_home     -> /home    (ext4)
-lv_opt      -> /opt     (ext4)
-lv_tmp      -> /tmp     (ext4)
-lv_var      -> /var     (ext4)
-lv_var_log  -> /var/log (ext4)
-swap        -> swap     (linux_swap)
-```
-
-Continue with the [next chapter](#Steps-after-OS-installation)   
-
 
 ## Steps after OS installation 
 
