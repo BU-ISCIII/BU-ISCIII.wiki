@@ -51,7 +51,12 @@ When exporting only visible cells to another format (i.e. tab or csv), first cop
 Docker uses a bridge network configuration by default in order to isolate containers from the host network. Unfortunately by default uses a 172.17.0.1/16 ip range that conflicts with IPs already in use in the ISCIII network.
 You need to change this default range creating a file in `/etc/docker/daemon.json` with this info (the IP range doesn't matter as long as don't conflict with any IP in the network):
 ```
-{                                                                                                                                                
-"bip": "192.168.1.5/24"                                                                                                                           
-}           
+{
+ "bip": "192.168.1.5/24", 
+ "fixed-cidr": "192.168.1.5/25", 
+ "default-address-pools":
+ 	[ 
+	 { "base":"192.168.2.5/24","size":28 } 
+        ] 
+}
 ```
