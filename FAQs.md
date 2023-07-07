@@ -60,3 +60,64 @@ You need to change this default range creating a file in `/etc/docker/daemon.jso
         ] 
 }
 ```
+
+## Boot partition is full?
+Sometimes boot partition gets full because old/new kernel images are being installed on it. This artifact may happen after kernel updates or pre-installed distributions on your machine. Here you will see a workaround that will freed up your `/boot` partition.  
+
+In order to safely clean `/boot` you should find the number of kernel-packages you have installed and delete all but the kernel that is currently running on your machine.   
+
+### List installed packages that match a linux-image pattern:
+
+```shell
+# List packages installed
+dpkg -l linux-image*
+
+
+Desired=Unknown/Install/Remove/Purge/Hold
+| Status=Not/Inst/Conf-files/Unpacked/halF-conf/Half-inst/trig-aWait/Trig-pend
+|/ Err?=(none)/Reinst-required (Status,Err: uppercase=bad)
+||/ Name                                   Version               Architecture Description
++++-======================================-=====================-============-=================================
+un  linux-image                            <none>                <none>       (no description available)
+rc  linux-image-5.19.0-32-generic          5.19.0-32.33~22.04.1  amd64        Signed kernel image generic
+rc  linux-image-5.19.0-43-generic          5.19.0-43.44~22.04.1  amd64        Signed kernel image generic
+ii  linux-image-5.19.0-45-generic          5.19.0-45.46~22.04.1  amd64        Signed kernel image generic
+ii  linux-image-5.19.0-46-generic          5.19.0-46.47~22.04.1  amd64        Signed kernel image generic
+```
+
+This [web-site](https://linuxprograms.wordpress.com/2010/05/11/status-dpkg-list/) explains how to interpret the two-code letters in the first column. 
+
+### Identify the kernel that your machine is running
+Most of the time the active kernel you are using is the package with the latest versions. **DON'T REMOVE THIS PACKAGE**. You will need de active-kernel version to reboot your machine. To make sure which kernel-version your machine is running: 
+
+```shell
+uname -r
+
+Ubuntu 5.19.0-46.47~22.04.1-generic 5.19.17
+```
+
+### Delete old kernels
+
+```shell
+# Remove old kernel packages
+sudo apt-get remove linux-image-2.6.32-{32,43,45}-server
+
+# Remove old-dependencies
+sudo apt-get autoremove
+```
+
+Check the logs, and verify that the removal was completed successfully. `dpkg -l linux-image*`
+
+
+If the older kernel versions continue to appear, this means that files related to the old-kernel remains in your system. 
+Then purge them:
+
+```shell
+sudo apt-get purge linux-image-5.19.0-{32,43,45}-generic
+```
+
+And list the kernel's versions again:  `dpkg -l linux-image*`
+
+Hopefully, you will only see listed the kernel version your machine is currently running and your `/boot` partition should have freed up some disk space: `df -h`
+
+Source: [jbgo](https://gist.github.com/jbgo)/[free-space-on-boot-disk.md](https://gist.github.com/jbgo/5016064)
