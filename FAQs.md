@@ -62,7 +62,7 @@ You need to change this default range creating a file in `/etc/docker/daemon.jso
 ```
 
 ## Boot partition is full?
-Sometimes boot partition gets full because old/new kernel images are being installed on it. This artifact may happen after kernel updates or pre-installed distributions on your machine. Here you will see a workaround that will freed up your `/boot` partition.  
+Sometimes boot partition gets full because old/new kernel images are being installed on it. This artifact may happen after kernel updates or pre-installed distributions on your machine. Ideally you can add more memory to your /boot partition. Here you will see a workaround that will freed up your `/boot` partition in case you cannot resize.  
 
 In order to safely clean `/boot` you should find the number of kernel-packages you have installed and delete all but the kernel that is currently running on your machine.   
 
@@ -100,7 +100,7 @@ Ubuntu 5.19.0-46.47~22.04.1-generic 5.19.17
 
 ```shell
 # Remove old kernel packages
-sudo apt-get remove linux-image-2.6.32-{32,43,45}-server
+sudo apt-get remove linux-image-2.6.32-{32,43,45}-generic
 
 # Remove old-dependencies
 sudo apt-get autoremove
