@@ -30,9 +30,10 @@ When server is planned for computation propose, the installation settings are di
  
 During software installation, before running the installation GUI:
 * Open gparted in your WS
-    1. Create swap primary partition at the end of the disk (8000 MB). Select filesystem as ext4 and partition name and label as swap.
-    2. Create pvolume with the rest of disk space. Select as filesystem lvm2 pv, and as partition name and label pvolume.(Remaining space)
-    3. Create vgroup and lvolumes with the command line as follows, where <vgroup> is "vg_<your_pc_name>", and <your_pc_name> is "pc" followed by the numeric code on the isciii's label of the physical machine: 
+    1. Create swap primary partition at the end of the disk (8000 MB). Select filesystem as ext4 and partition name and label as _swap_.
+    2. Create primary partition destined to the EFI (2000 MB). Select FAT32 as filesystem, and label it _efi_.
+    3. Create pvolume with the rest of disk space. Select as filesystem lvm2 pv, and as partition name and label pvolume.(Remaining space)
+    4. Create vgroup and lvolumes with the command line as follows, where <vgroup> is "vg_<your_pc_name>", and <your_pc_name> is "pc" followed by the numeric code on the isciii's label of the physical machine: 
 ```
 pvdisplay
 vgcreate <vgroup> /dev/sda3
@@ -55,8 +56,7 @@ Then, in the installation GUI select the following options:
           * Click on **Manual**
     * Install your favourite Linux distribution on top of those partitions (SSD if exist), assigning the following mounting points:
 ```
-boot        -> boot     (ext4)
-efi         -> efi      (unformated)
+efi         -> efi      (FAT32)
 lv_root_all -> /        (ext4)
 lv_root     -> /root    (ext4)
 lv_home     -> /home    (ext4)
