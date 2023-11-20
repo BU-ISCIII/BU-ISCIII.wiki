@@ -85,8 +85,18 @@ def make_dir(path):
 [Read PEP-257 Docstring conventions for more details](https://peps.python.org/pep-0257/)
 
 #### Dictionary and list comprehension
-
-[See more of list comprehensions](https://docs.python.org/3/tutorial/datastructures.html#list-comprehensions)
+List comprehensions provide a more concise way to create lists in situations where map() and filter() and/or nested loops would currently be used.
+Example:
+```
+# Nested loop used to create list of lists from 0 to 5 (e.g. a matrix)
+for i in range(5): 
+    matrix.append([])
+    for j in range(5): 
+        matrix[i].append(j)
+# Same result using a list comprehension:
+[[j for j in range(5)] for i in range(5)] 
+```
+[See more of list comprehensions and how they work here](https://docs.python.org/3/tutorial/datastructures.html#list-comprehensions)
 
 Dict comprehensions are just like list comprehensions, except that you group the expression using curly braces instead of square braces:
 ```
