@@ -35,12 +35,6 @@ my_list = [
     * Immediately before the open parenthesis that starts an indexing or slicing.
 * Always surround these binary operators with a single space on either side: assignment `(=)`, augmented assignment `(+=, -= etc.)`, comparisons `(==, <, >, !=, <>, <=, >=, in, not in, is, is not)`, Booleans `(and, or, not)`.
 
-#### Comments:
-* Comments should be complete sentences and should be used sparingly.
-* Inline comments can be distracting if they state the obvious.
-* Write docstrings for all public modules, functions, classes, and methods.
-[Read PEP-257 Docstring conventions](https://peps.python.org/pep-0257/#multi-line-docstrings)
-
 #### Function and Variable Names:
 * Class names should normally use the CapWords convention.
 * Function names should be lowercase, with words separated by underscores as necessary to improve readability.
@@ -65,6 +59,40 @@ class SchoolStudent:
 * Method definitions inside a class are surrounded by a single blank line.
 * Extra blank lines may be used (sparingly) to separate groups of related functions.
 * Use blank lines in functions, sparingly, to indicate logical sections.
+
+#### Comments and docstring:
+* Comments should be complete sentences and should be used sparingly.
+* Inline comments can be distracting if they state the obvious.
+* Write docstrings for all public modules, functions, classes, and methods.
+
+A docstring is a string literal that occurs as the first statement in a module, function, class, or method definition. Such a docstring becomes the __doc__ special attribute of that object. We recommend using vs-code docstring extension for annotating your classes and methods.
+Example:
+```
+def make_dir(path):
+    """Create directory if it doesn't exist.
+    Args:
+        path (str): path where the directory will be created.
+    Returns:
+        None
+    """
+    try:
+        os.makedirs(path)
+    except OSError as exception:
+        if exception.errno != errno.EEXIST:
+            raise
+```
+
+[Read PEP-257 Docstring conventions for more details](https://peps.python.org/pep-0257/)
+
+#### Dictionary and list comprehension
+
+[See more of list comprehensions](https://docs.python.org/3/tutorial/datastructures.html#list-comprehensions)
+
+Dict comprehensions are just like list comprehensions, except that you group the expression using curly braces instead of square braces:
+```
+{k : v for k, v in some_dict.items()}
+{"key1": value1, "key": value2, "key3": value3}
+```
 
 ## Logging
 
