@@ -1,3 +1,71 @@
+## PEP-8 Guidelines ([Read the full PEP-8 documentation](https://peps.python.org/pep-0008/#introduction))
+PEP 8 is the official style guide for Python code, and it covers various aspects of coding conventions. Here are some key points related to PEP 8 and variable naming best practices:
+
+#### Indentation: 
+* Use 4 spaces per indentation level.
+* Limit all lines to a maximum of 79 characters for code (72 for docstrings). In our case it is okay to increase the line length limit up to 89 characters
+* For long lines, you can break lines using parentheses `()` or backslashes `\`.
+* Continuation lines should align wrapped elements either vertically using Python’s implicit line joining inside parentheses, brackets and braces, or using a hanging indent
+Example:
+```
+result = some_function_that_takes_arguments(
+    'a', 'b', 'c',
+    'd', 'e', 'f',
+     )
+# or it may be lined up under the first character of the line that starts the multiline construct:
+my_list = [
+    1, 2, 3,
+    4, 5, 6,
+]
+```
+#### Imports: 
+* Imports are always put **at the top of the file**, just after any module comments and docstrings, and before module globals and constants.
+* Imports should usually be on separate lines and should be grouped in the following order:
+    * Standard library imports.
+    * Related third-party imports.
+    * Local application/library specific imports.
+* You should put a blank line between each group of imports.
+* Wildcard imports `from <module> import *` should be avoided.
+
+#### Whitespace in Expressions and Statements:
+* Avoid extraneous whitespace in the following situations:
+    * Immediately inside parentheses, brackets, or braces.
+    * Immediately before a comma, semicolon, or colon.
+    * Immediately before the open parenthesis that starts the argument list of a function call.
+    * Immediately before the open parenthesis that starts an indexing or slicing.
+* Always surround these binary operators with a single space on either side: assignment `(=)`, augmented assignment `(+=, -= etc.)`, comparisons `(==, <, >, !=, <>, <=, >=, in, not in, is, is not)`, Booleans `(and, or, not)`.
+
+#### Comments:
+* Comments should be complete sentences and should be used sparingly.
+* Inline comments can be distracting if they state the obvious.
+* Write docstrings for all public modules, functions, classes, and methods.
+[Read PEP-257 Docstring conventions](https://peps.python.org/pep-0257/#multi-line-docstrings)
+
+#### Function and Variable Names:
+* Class names should normally use the CapWords convention.
+* Function names should be lowercase, with words separated by underscores as necessary to improve readability.
+* Variable names follow the same convention as function names.
+* Avoid using single-character variable names except for counters or iterators.
+Example:
+```
+class SchoolStudent:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+    def naming(self):
+        print("Hello my name is " + self.name)
+
+    def my_age(self, year):
+        print("My age in ", year, "will be", self.age+year)  
+```
+
+#### Blank lines
+* Surround top-level function and class definitions with two blank lines.
+* Method definitions inside a class are surrounded by a single blank line.
+* Extra blank lines may be used (sparingly) to separate groups of related functions.
+* Use blank lines in functions, sparingly, to indicate logical sections.
+
 ## Logging
 
 Logging is an incredibly important feature of any application as it gives both programmers and people supporting the application key insight into what their systems are doing. Without proper logging we have no real idea as to why our applications fail and no real recourse for fixing these applications.
