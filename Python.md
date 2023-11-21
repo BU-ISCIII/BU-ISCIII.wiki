@@ -7,7 +7,7 @@ PEP 8 is the official style guide for Python code, and it covers various aspects
 * For long lines, you can break lines using parentheses `()` or backslashes `\`.
 * Continuation lines should align wrapped elements either vertically using Python’s implicit line joining inside parentheses, brackets and braces, or using a hanging indent
 Example:
-```
+```python
 result = some_function_that_takes_arguments(
     'a', 'b', 'c',
     'd', 'e', 'f',
@@ -41,7 +41,7 @@ my_list = [
 * Variable names follow the same convention as function names.
 * Avoid using single-character variable names except for counters or iterators.
 Example:
-```
+```python
 class SchoolStudent:
     def __init__(self, name, age):
         self.name = name
@@ -67,7 +67,7 @@ class SchoolStudent:
 
 A docstring is a string literal that occurs as the first statement in a module, function, class, or method definition. Such a docstring becomes the __doc__ special attribute of that object. We recommend using vs-code docstring extension for annotating your classes and methods.
 Example:
-```
+```Python
 def make_dir(path):
     """Create directory if it doesn't exist.
     Args:
@@ -87,7 +87,7 @@ def make_dir(path):
 #### Dictionary and list comprehension
 List comprehensions provide a more concise way to create lists in situations where map() and filter() and/or nested loops would currently be used.
 Example:
-```
+```python
 # Nested loop used to create list of lists from 0 to 5 (e.g. a matrix)
 for i in range(5): 
     matrix.append([])
@@ -99,7 +99,7 @@ for i in range(5):
 [See more of list comprehensions and how they work here](https://docs.python.org/3/tutorial/datastructures.html#list-comprehensions)
 
 Dict comprehensions are just like list comprehensions, except that you group the expression using curly braces instead of square braces:
-```
+```python
 {k : v for k, v in some_dict.items()}
 {"key1": value1, "key": value2, "key3": value3}
 ```
@@ -205,7 +205,7 @@ You should use the logging library. You can use the exc_info parameter to log a 
 
 ##### _Good:_
 
-```
+```python
 try:
     do_something()
 except Exception:
@@ -216,7 +216,7 @@ except Exception:
 
 * When an exception statement is written in the code this should be documented inside the function description help. Example:
       
-```
+```python
 def connect_to_next_port(self, minimum):
     """Connects to the next available port.
 
@@ -236,7 +236,7 @@ def connect_to_next_port(self, minimum):
 * Never use catch-all `except`: statements, or `catch Exception` or `StandardError`, unless you are re-raising the exception or in the outermost block in your thread (and printing an error message). Python is very tolerant in this regard and except: will really catch everything including misspelled names, sys.exit() calls, Ctrl+C interrupts, unittest failures and all kinds of other exceptions that you simply don’t want to catch.
 * Minimize the amount of code in a `try/except` block. The larger the body of the `try`, the more likely that an exception will be raised by a line of code that you didn’t expect to raise an exception. In those cases, the `try/except` block hides a real error.
 * When capturing an exception, use `as` rather than a comma. For example:
-```
+```python
 try:
     file = open(filename)
 except Exception as e:
