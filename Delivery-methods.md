@@ -96,7 +96,7 @@ Go to virtual sftp site, an use our credentials to access it, as said below you 
 Once logged in go to Virtual File Systems tab on the left menu:
 <img src="https://github.com/BU-ISCIII/BU-ISCIII/blob/master/images/syncfyme_tut2.PNG" width="100%"/>
 
-Here you can see all virtual folders created (they match the folders you see in /processing_Data/bioinformatics/sftp). Click **Add** for creating a new one:
+Here you can see all virtual folders created (they match the folders you see in /processing_Data/bioinformatics/sftp). Click **Add** for creating a new one, it will be automatically created in the selected path (/processing_Dat/bioinformatics/sftp by default):
 <img src="https://github.com/BU-ISCIII/BU-ISCIII/blob/master/images/syncfyme_tut3.PNG" width="100%"/>
 
 Name the folder, you should use the same name as the folder in /processing_Data/bioinformatics/sftp. Then select the folder in the dropdown list menu. Finally save the changes:
