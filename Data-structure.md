@@ -28,15 +28,15 @@ grep "bioinfo" /etc/group # for group info
 ```
 How to mount bioinfo_doc:
 ```Bash
-mount -t cifs -o username=<your_domain_username>,domain=ISCIII,uid=<uid>,gid=<bioinfo_gid> //neptuno/bioinfo_doc /processing_Data/bioinfo_doc
+mount -t cifs -o username=<your_domain_username>,domain=ISCIII,uid=<uid>,gid=<bioinfo_gid> //neptuno/bioinfo_doc /data/bioinfo_doc
 ```
 How to mount bioinformatics:
 ```Bash
-sudo sshfs -o allow_other,default_permissions <your_username>@asterix.isciii.es:/processing_Data/bioinformatics /processing_Data/bioinformatics
+sudo sshfs -o allow_other,default_permissions <your_username>@asterix.isciii.es:/data/bi /data/bi
 ```
 If stuck, `kill -9` and:
 
-```sudo fusermount -uz /processing_Data/bioinformatics```
+```sudo fusermount -uz /data/bi```
 
 Remember to unmount them when you finish working on them. Remote connections over the intranet timeout quickly, and leaving them mounted could cause you problems (usually fixed by hard unmounting the folders or rebooting your machine) next time you try to mount them. Sometimes this can be tedious and there is a way the connection won't die so ofter, see [[FAQs]] for how to fix this.
 
