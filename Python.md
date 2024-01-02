@@ -134,6 +134,10 @@ Total Errors: 3
 Total Warnings: 1
 Total Flake Warnings: 1
 ```
+For each file, Flake8 reports the line numbers where issues or violations were found. Flake8 uses error codes to identify the specific type of issue detected, where each type of error has a different level of severity over the code.
+* E (Error): Indicates a more severe issue that may lead to runtime errors or unexpected behavior.
+* W (Warning): Suggests potential problems or deviations from best practices but doesn't necessarily lead to errors.
+* F (Flake): Identifies stylistic issues or deviations from coding conventions.
 
 Black automatically reformats the targeted file. We recommend to always check the changes in the file before commiting to github.
 ```
