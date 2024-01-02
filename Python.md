@@ -104,6 +104,60 @@ Dict comprehensions are just like list comprehensions, except that you group the
 {"key1": value1, "key": value2, "key3": value3}
 ```
 
+## Linting
+
+Linting is the process of analyzing source code to identify potential errors, style violations, and other issues early in the development process.
+When trying to commit changes to any BU-ISCIII repository you will encounter with a linting process that is automatically executed via Github actions. If this linting process fails, you won't be able to merge any changes. In BU-ISCIII we use two tools for linting: **Flake8** and **Black**
+
+**Flake8** is a highly configurable tool that combines multiple linters to provide a comprehensive code analysis:
+* PyFlakes: examines the code for static errors and undefined names.
+* Pycodestyle: checks for adherence to PEP 8 style conventions.
+* McCabe Complexity Checker: Complexity Checker identifies functions with high complexity.
+
+**Black** is a code formatting tool for Python that follows an "opinionated" approach, meaning it imposes a specific style without much room for configuration. While Flake8 focuses on identifying issues and enforcing coding standards, Black focuses solely on automatically formatting code to adhere to a specific style, producing code that is visually appealing and adheres to a strict set of formatting rules.
+
+Before commiting changes to one of our repositories, we recommend executing the linting process locally. You will need to install both Flake8 and black on your system, and then execute the linters with the following commands: 
+
+```Flake8
+pip install flake8
+# Move to folder containing files to be analyzed
+flake8 
+```
+
+This code will analyze all the scripts in your folder and show an error report:
+```
+filename.py:3:1: E101 indentation contains mixed spaces and tabs
+filename.py:5:10: W292 no newline at end of file
+filename2.py:8:15: F821 undefined name 'example_variable'
+...
+Total Errors: 3
+Total Warnings: 1
+Total Flake Warnings: 1
+```
+
+Black automatically reformats the targeted file. We recommend to always check the changes in the file before commiting to github.
+```
+pip install black
+black script.py
+```
+
+You will encounter a report like this:
+```
+# If any of the files have been reformated
+reformatted script.py
+All done! ✨ 🍰 ✨
+1 file reformatted.
+
+# If no changes were done:
+All done! ✨ 🍰 ✨
+1 file left unchanged.
+```
+
+Some of the most common sources of linting errors are:
+* Unfinished functions or blocks of code that are never executed.
+* Variables called before being asigned
+* Code not following PEP-8 style conventions
+
 ## Logging
 
 Logging is an incredibly important feature of any application as it gives both programmers and people supporting the application key insight into what their systems are doing. Without proper logging we have no real idea as to why our applications fail and no real recourse for fixing these applications.
