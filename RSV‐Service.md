@@ -17,8 +17,7 @@ RSV service is quite similar to SARS-COV-2 as both use `viralrecon` but in diffe
       ```
 3. Execute the `lablog bash lablog`. This will create folders `YYYYMMDD_ANALYSIS_0X`, one for each host.
 4. Go to `ANALYSIS_0X` and modify the `lablog` to suit the new reference (check if the correct `DOC/*.config` and `DOC/*_params.yml` are being used for RSV).
-5. Run `bash lablog`. This should create a `_01_` for each reference.
-   * You most likely will have references for RSV-A and RSV-B, you will need to include the following lines in `REFERENCE_viralrecon.sbatch` under the line containing `nextflow run` refering to the files that correspond in each case:
+   * You most likely will have references for RSV-A and RSV-B, you will need to include the following lines in `lablog_viralrecon` under the line containing `nextflow run` refering to the files that correspond in each case:
      ```bash
           --primer_bed ../../REFERENCES/Primers_scheme_rsv.bed \
           --primer_fasta ../../REFERENCES/RSV_primers.fasta \
@@ -27,6 +26,7 @@ RSV service is quite similar to SARS-COV-2 as both use `viralrecon` but in diffe
           --nextclade_dataset_tag 'YYYY-MM-DDTXX:00:00Z' \
      ``` 
    * **Note:** As with any viralrecon analysis, make sure to use the latest [pangolin](https://github.com/cov-lineages/pangolin/releases) and [Nextclade](https://github.com/nextstrain/nextclade_data/blob/release/CHANGELOG.md) database and software versions. You may find the latter in the [Galaxy's singularity depot](https://depot.galaxyproject.org/singularity/)
+5. Run `bash lablog_viralrecon`. This should create a `_01_` for each reference.
 6. Execute `Module load Nextflow singularity` and then run `bash _01_run_NC_XXXXXX_viralrecon.sh`. To execute the second, wait for the first to finish.
 7. While the first process is running, go to `_0X_MAG` and run `bash lablog` to generate the kraken tables.
    1. Once this process is complete, enter `99-stats/` and load the MultiQC module `Module load MultiQC` and run `lablog bash lablog`.
