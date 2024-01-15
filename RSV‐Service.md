@@ -3,7 +3,8 @@
 RSV service is quite similar to SARS-COV-2 as both use `viralrecon` but in different ways. If you find difficulties during the analysis, you may find answers in [SARS CoV 2 service description.](https://github.com/BU-ISCIII/BU-ISCIII/wiki/SARS-CoV-2-service)
 
 1. Create the service using `buiscii-tools` and move it to `scratch_tmp`.
-    * **Important:** Make sure that the `primers_scheme.bed` and `primers.fasta` files for each reference are correctly assigned and located in `REFERENCES`, you will need them later on.
+    * **Important:** Make sure that the `primers_scheme.bed` and `primers.fasta` files for each reference are correctly assigned and located in `REFERENCES`, you will need them later on. If you only have the sequence of the primers, you can create your own `scheme.bed` file using blast. Check [How to create scheme.bed](https://github.com/BU-ISCIII/BU-ISCIII/wiki/RSV%E2%80%90Service#how-to-create-scheme.bed) for more information.
+
 2. Go to `ANALYSIS`:
    1. Create `samples_ref.txt`:
       Create samples ref (replace `NC_XXXXXX` and `Human` with the references and host requested):
@@ -41,6 +42,33 @@ After this, results can be grouped in the `RESULTS` folder automatically followi
 1. Run lablog `bash viralrecon_results`.
 2. Activate the appropriate conda environment with `conda activate viralrecon_report`.
 3. Go to `DATE-entrega0X` and run the commands `bash _01_generate_excel_files.sh` and `bash _02_clean_folders.sh`.
+
+### How to create scheme.bed
+
+`scheme.bed` is a file that contains coordinates of where your primers are located inside a reference in a table format. The columns are:
+
+| Column Index  | Name | Description  
+| ------------- | ------------- | ------------- | 
+| 1  | chrom  | The reference genome.  | 
+| 2  | chromStart  | Start position of the sequence  |
+| 3  | chromEnd  | Ending position of the sequence  |
+| 4  | name  | Primer name (make sure its the same as `primers.fasta`)  |
+| 5  | primerPool  | Primer pool (irrelevant most of the times)  |
+| 6  | strand  | Orientation of the strand |
+
+If the reference selected for the service has changed, it is quite likely that your primers now land on different positions of the genome. Therefore, you will need to create a new bed file with the new coordinates.
+
+To do so, you can use blast in order to align your sequences to your reference:
+`blastn -num_threads 10 -evalue 1 -task 'blastn-short' -subject /data/bi/references/virus/RSV/your_reference.fasta -query primers.fasta -out blast.txt -outfmt '6 stitle std slen qlen qcovs' -num_alignments 1 `
+
+This will generate a series of alignments with your primers sequences in `blast.txt`. Lets add a header so it's easier to understand: 
+
+`echo 'stitle    qaccver saccver pident  length  mismatch        gapopen qstart  qend    sstart  send    evalue  bitscoreslen    qlen    qcovs' | cat - blast.txt > blast_mod.txt`
+
+**Note:** You need only one row per primer in your scheme.bed but you will most likely find some queries that don't match exactly with the reference. In these cases you should try to select the ones with the `length` as close to the `qlen` as possible but keeping the `pident` as high as possible too (try to find a balance between the two metrics)
+
+Once you have selected the corresponding lines, you can execute an auxiliar script called `blast_parser.py` (you may find it in `/data/bi/references/auxiliar_scripts/`) to do the rest of the work:
+```python3 blast_parser.py blast_mod.txt scheme.bed```
 
 ### Common errors.
 
