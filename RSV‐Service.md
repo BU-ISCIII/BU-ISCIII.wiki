@@ -72,6 +72,8 @@ Once you have selected the corresponding lines, you can execute an auxiliar scri
 
 ### Common errors.
 
+If the set of adapters is changed, you must provide a new primers_scheme.bed and primers.fasta for the service. Keep in mind that if the orientation of the adapters is 5'-3', then you will need to change the sequence of those primers in Reverse (-) to its reverse complementary in order to make sure that they are correctly trimmed by cutadapt. The reason can be found in [Cutadapt documentation](https://cutadapt.readthedocs.io/en/stable/guide.html#paired-end) as each primer has to be associated with each sequencing orientation (R1 or R2) and intrinsecly to its own orientation (the primers sequence can be expressed either 3'-5' or 5'-3') if you pass all the primers in a single multifasta regardless of their orientation inside the genome, you will need to change all the sequences of the primers in one of the orientations (in our case, the Reverse ones) to their reverse complementary sequence.
+
 Viralrecon cannot handle any designations for primer names rather than `_RIGHT` (for + or Forward) and `_LEFT` (for - or Reverse) so make sure that your primers are named accordingly. Example:
 ```
 Primer_scheme.bed
