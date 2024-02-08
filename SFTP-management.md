@@ -85,3 +85,5 @@ Sign in credentials:
 ![image](https://github.com/BU-ISCIII/BU-ISCIII/assets/25959991/2cb2d872-c26e-4c17-8f59-c41586d3111c)
 
 6. Select `➕ Add`
+
+And that's all, you can add the virtual folder to your own user the same way you just did for the researcher in order to test with Filezilla if everything looks fine. You can add as many virtualfolders as you want to any users, you'll just see more folders once connected to the sftpbioinfo through Filezilla.
