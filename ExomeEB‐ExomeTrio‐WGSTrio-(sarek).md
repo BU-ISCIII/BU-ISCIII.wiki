@@ -39,4 +39,10 @@ ls -l *.fastq.gz | wc -l
 
 ### 3. Post-processing of results from sarek.
 
-- 
+- Enter the post-processing folder and execute the lablog: `cd 02-postprocessing; bash lablog`
+- Load the corresponding modules that can be found in the lablog: `module load GATK/X.X.X...`
+- Sequentially execute each of the scripts previously generated to filter the results from Sarek's variant calling (vcf):
+  - `_01_separate_snps_indels.sh` separates SNPs and indels into two different vcf files: `snps.vcf.gz` & `indels.vcf.gz`
+  - `_02_filter.sh` apply several filters to process the vcf files.
+  - `_03_merge_vcfs.sh` merges the two previous vcf files and `_04_gzip.sh` compresses the merged vcf.
+  - If everything went well, you should find a file named `variants_fil.vcf.gz`, which contains the merged filtered variants.
