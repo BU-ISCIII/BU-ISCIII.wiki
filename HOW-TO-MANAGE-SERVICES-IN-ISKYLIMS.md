@@ -1,5 +1,3 @@
-## HOW TO MANAGE SERVICES IN ISKYLIMS
-
 ### **NEW SERVICE**
 
 In order to take a service and start processing the data the BU-ISCII receives, you should firstly have credential to enter [iSkyLims](https://iskylims.isciii.es/) and to enter the HPC (portutatis.isciii.es). Once you have got the credential, you can now login iSkyLims (version 3.0.0).
