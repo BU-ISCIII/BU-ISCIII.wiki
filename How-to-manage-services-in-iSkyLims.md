@@ -62,7 +62,7 @@ By default a new service does not have a resolution until this one is created an
 ![10 Default_resolution_new_service_iSkyLims](https://github.com/BU-ISCIII/BU-ISCIII/assets/63557623/1838717c-25d4-49b3-8cb9-7e1491535cfc)
 
 In order to create a new resolution for a service we need to click **Add Resolution** and a new window will be displayed containing the following fields:
-- *Estimated resolution date*, you need to give estimated time (TAT) the results would be available for the user.
+- *Estimated resolution date*, enter the turnaround time (TAT) expected for the results to be available for the user.
 - *Service acronym*, depending of the service that we are working with the acronym GENOME, VIRAL-DISCOVERY, ASSEMBLY.... (TODO) 
 
 - *Assigned user*, the bioinformatician responsible for the analysis of this service (aka yourself).
