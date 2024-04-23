@@ -28,6 +28,7 @@
       - [[RSV‐Service]]
       - [[ExomeEB‐ExomeTrio‐WGSTrio]]
       - [[Lineage specific variants]]
+      - [[MAG service]]
     
 - [[Github and development]]
     - [[Github- gitflow]]
