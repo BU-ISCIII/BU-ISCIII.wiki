@@ -26,6 +26,7 @@
       - [[Assembly service]] 
       - [[SARS-CoV-2 service]]
       - [[RSV‐Service]]
+      - [[ExomeEB‐ExomeTrio‐WGSTrio (sarek)]]
       - [[Lineage specific variants]]
     
 - [[Github and development]]
