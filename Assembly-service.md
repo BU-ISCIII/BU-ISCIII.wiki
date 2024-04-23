@@ -108,7 +108,6 @@ Once we've executed this, we'll have a new folder within the `RESULTS` folder na
 assemblies              quast_GCF_000020105.1_ASM2010v1_report.html   summary_assembly_metrics_mqc.csv
 kmerfinder_summary.csv  quast_GCF_000306985.1_ASM30698v1_report.html
 multiqc_report.html     quast_global_report.html
-
 ```
 
 If everything is correct and all the files have the expected content, we can proceed to copy the content of the `RESULTS` folder to the researcher's SFTP. To do this, we should now execute the next BU-ISCIII tool: `finish`, which will delete temporary files, copy the results from scratch back to the `services_and_colaborations` folder, rename those folders that should not be copied into the researcher's SFTP and copy those that are of interest to this SFTP:
