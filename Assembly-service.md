@@ -1,7 +1,7 @@
 # How to perform the Assembly Service
 Welcome to this (as) brief (as possible) tutorial on how to perform an Assembly Service as a member of the ISCIII's Bioinformatics Unit!
 
-First of all, take the service and click on _**Add resolution**_ in [iskyLIMS](iskylims.isciii.es) after loggin in with your user and password. For this to happen, you need to specify the estimated delivery date, your user and a service acronym. In order to know which acronym to use for this new resolution, log into your WS user and execute the following commands:
+First of all, take the service and click on _**Add resolution**_ in [iskyLIMS](https://iskylims.isciii.es/) after loggin in with your user and password. For this to happen, you need to specify the estimated delivery date, your user and a service acronym. In order to know which acronym to use for this new resolution, log into your WS user and execute the following commands:
 
 ```
 cd /data/bi/services_and_colaborations/CNM/bacteriology
@@ -32,9 +32,9 @@ Once `new-service` is executed, you'll be asked:
 * `Do you want to skip folder creation?`: Unless it is not the first resolution associated with the service, answer **NO**, because the folder corresponding to the service has not yet been created in the `services_and_collaborations` folder.
 * Next, specify `assembly_annot`, since this is the service we're running.
 
-Once the `new-service` tool is finished, you'll have a new folder in `services_and_colaborations` with the following structure: `SRVCNMXXX_YYYYMMDD_ASSEMBLYXXX_researcher_S`. Your service will now appear within the _**In progress**_ tab in [iskyLIMS](iskylims.isciii.es)
+Once the `new-service` tool is finished, you'll have a new folder in `services_and_colaborations` with the following structure: `SRVCNMXXX_YYYYMMDD_ASSEMBLYXXX_researcher_S`. Your service will now appear within the _**In progress**_ tab in [iskyLIMS](https://iskylims.isciii.es/)
 
-If we get into this folder, we'll find 6 folders: `ANALYSIS`, `DOC`, `RAW`, `REFERENCES`, `RESULTS` and `TMP`. We should check, before going any further, that the number of files contained within the `RAW` folder is equal to the number of samples specified in [iskyLIMS](iskylims.isciii.es) x 2, since these are paired-end reads.
+If we get into this folder, we'll find 6 folders: `ANALYSIS`, `DOC`, `RAW`, `REFERENCES`, `RESULTS` and `TMP`. We should check, before going any further, that the number of files contained within the `RAW` folder is equal to the number of samples specified in [iskyLIMS](https://iskylims.isciii.es/) x 2, since these are paired-end reads.
 
 If everything is OK, we can get into the `ANALYSIS` folder and we'll find the following items inside:
 * `lablog_assembly`: an executable file that checks whether our reads are paired-end or single-end and creates the 00-reads folder which will contain all the reads.
