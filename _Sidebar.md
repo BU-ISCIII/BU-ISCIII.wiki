@@ -21,7 +21,7 @@
    5. [[Delivery methods]] 
    7. [[Service reports]]
    6. [[Update policy (DB and software)]]
-   8. [[How to: guides for BU-ISCIII members]]
+   8. [How to: guides for BU-ISCIII members](Howto_guides_for_BUISCIII_members)
       - [[Service choosing]]
       - [[Assembly service]] 
       - [[SARS-CoV-2 service]]
