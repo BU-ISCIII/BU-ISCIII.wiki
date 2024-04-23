@@ -73,4 +73,4 @@ In order to create a new resolution for a service we need to click **Add Resolut
 ![image](https://github.com/BU-ISCIII/BU-ISCIII/assets/63557623/1febe714-0f79-44a7-b4c3-5af5c4645af5)
 
 
-Once we are sure the service request matches what the reseracher is expecting, we can create a new resolution by clicking **Add Resolution ** 
+Once we are sure the service request matches what the reseracher is expecting, we can create a new resolution by clicking **Add Resolution** 
