@@ -1,4 +1,4 @@
-# ExomeEB-ExomeTrio-WGSTrio
+# ExomeEB-ExomeTrio-WGSTrio (sarek)
 
 These services are grouped together because they share most of the steps needed for the analysis. Nonetheless, they are aimed to different goals:
 - ExomeEB stands for Exome in a single patient of [Epidermolysis bullosa](https://www.mayoclinic.org/diseases-conditions/epidermolysis-bullosa/symptoms-causes/syc-20361062).
