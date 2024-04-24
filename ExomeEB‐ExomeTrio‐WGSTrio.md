@@ -70,7 +70,7 @@ This step is performed apart from sarek because we aim to provide a more thoroug
 We are ready to initialize the annotation process:
 - `bash 01_run_bcftools_query` will execute `_01_bcftools_query`, using awk and BCFtools [query](https://samtools.github.io/bcftools/howtos/query.html) to modify the VCF of variants created in 02-postprocessing (`variants.fil_mod.vcf`) and will create a table of variants inside vep folder: `vep/variants.table`.
 - `_02_vep_annotation.sh` will annotate all variants from the exome/WGS analysis (takes `variants.fil_mod.vcf` and creates `vep_annot.vcf`)
-- `_03_vep_plugin_NSFP_parse.sh` calls the auxiliar script `Merge_All.R` which edits `vep_annot.vcf` and paste the columns from VEP-plugin (located in /vep/variants.table) and the genic data from the dbNSFP database, generating a bigger table (`variants_annot_all.tab`)
+- `_03_vep_plugin_NSFP_parse.sh` calls the auxiliar script `Merge_All.R` which edits `vep_annot.vcf` and paste the columns from VEP-plugin (located in /vep/variants.table) and the genic data from the [dbNSFP database](http://database.liulab.science/dbNSFP), generating a bigger table (`variants_annot_all.tab`)
   - For ExomeEB, this script is separated into 3 scripts: 
     - `_03_merge_data1.sh` creates a table `/vep/vep_dbNSFP.txt` with the genic data from dbNSFP database.
     - `_04_merge_data2.sh` merges the data from the previous table with the `variants.table` from sarek vcf, creating `variants_annot_all.tab`.
