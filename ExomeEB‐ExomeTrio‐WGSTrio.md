@@ -19,7 +19,7 @@ All these services use [Sarek](https://nf-co.re/sarek/3.4.0), a pipeline for Map
 cd SRVIIERXXX_YYYYMMDD_WGSTRIOXXX_researcheruser_S/RAW
 ls -l *.fastq.gz | wc -l
 ```
-- For exome services, `REFERENCES` folder should include BED files with coordinates for the targeted regions, exons and/or genes.
+- For exome services, `REFERENCES` folder should include BED files with coordinates for the targeted regions, exons and/or genes during sequencing.
 - If everything is alright, move to `ANALYSIS` folder and execute `lablog` (This lablog might be named after the name of the template e.g. `lablog_exometrio`).
 - This first lablog will rename the main ANALYSIS folder (`DATE_ANALYSIS01`) to the current date and create folder `00-reads` with symlinks to the fastq files in `RAW`.
 - Finally, move the folder to the computing resource using `bu-isciii scratch --direction service_to_scratch SRVIIERXXX.X`.
@@ -70,4 +70,9 @@ This step is performed apart from sarek because we aim to provide a more thoroug
 We are ready to initialize the annotation process:
 - `bash 01_run_bcftools_query` will execute `_01_bcftools_query`, using awk and BCFtools [query](https://samtools.github.io/bcftools/howtos/query.html) to modify the VCF of variants created in 02-postprocessing (`variants.fil_mod.vcf`) and will create a table of variants inside vep folder: `vep/variants.table`.
 - `_02_vep_annotation.sh` will annotate all variants from the exome/WGS analysis (takes `variants.fil_mod.vcf` and creates `vep_annot.vcf`)
-- `_03_vep_plugin_NSFP_parse.sh` edits `vep_annot.vcf` and paste the columns from VEP-plugin and the gene data from the dbNSFP database, generating a bigger table (`variants_annot_all.tab`)
+- `_03_vep_plugin_NSFP_parse.sh` calls the auxiliar script `Merge_All.R` which edits `vep_annot.vcf` and paste the columns from VEP-plugin (located in /vep/variants.table) and the genic data from the dbNSFP database, generating a bigger table (`variants_annot_all.tab`)
+  - For ExomeEB, this script is separated into 3 scripts: 
+    - `_03_merge_data1.sh` creates a table `/vep/vep_dbNSFP.txt` with the genic data from dbNSFP database.
+    - `_04_merge_data2.sh` merges the data from the previous table with the `variants.table` from sarek vcf, creating `variants_annot_all.tab`.
+    - `_05_conseq_filtering.sh` filters variants that are moderately and highly present, creating `variants_annot_highmoderate.tab`.
+- The next step is running exomiser, which differs between the pipelines:
