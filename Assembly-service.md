@@ -120,17 +120,26 @@ After executing `finish`, you'll have to specify again that we are performing an
 
 Once `finish` is done, the results will be now at the researcher's SFTP and we can go back to `/data/bi/services_and_colaborations/CNM/bacteriology/SRVCNMXXX_YYYYMMDD_ASSEMBLYXXX_researcher_S/RESULTS`. If all the reports have been copied correctly into the corresponding `services_and_colaborations` folder, we can now execute the next BU-ISCIII tool: `bioinfo-doc`, which will create a `.pdf` report with the information that will be delivered to the researcher.
 
-To execute `bioinfo_doc`, we have to go back to our WS user, in which we should already have mounted the `bioinfo_doc` folder. If this is the case, we can do the following, **always after having checked the kmerfinder, quast and multiqc reports and looking for any remarkable aspects that the researcher should be informed about**:
+To execute `bioinfo_doc`, we have to **go back to our WS user**, in which we should already have mounted the `bioinfo_doc` folder. If this is the case, we can do the following, **always after having checked the kmerfinder, quast and multiqc reports and looking for any remarkable aspects that the researcher should be informed about**:
 
 ```
 bu-isciii bioinfo-doc SRVCNMXXX.X > service_info
-bu-isciii bioinfo-doc SRVCNMXXX.X > delivery
 ```
 
-After specifying the `delivery` option, the program will ask us to create the markdown files associated to this specific delivery, and will ask us if we want to add some notes. If there is something we want to inform the researcher about, 
+Once you've specified the `service_info` option, you should execute the `bioinfo-doc` BU-ISCIII tool again indicating the `delivery` option this time. Please note that the program will ask you to create the markdown files associated to this specific delivery, apart from whether we want to add some notes. If there is something we want to inform the researcher about, we can create a `delivery_notes.txt` with this information, by executing the following commands, **before executing `bu-isciii bioinfo-doc SRVCNMXXX.X > delivery`**:
 
+```
+cd /data/bioinfo_doc/services/2024/SRVCNMXXX_YYYYMMDD_ASSEMBLYXXX_researcher_S #Go to the specific folder of the service.
+nano delivery_notes.txt #Create and edit the .txt file with notes. Press Crtl + X to save your data and press Enter to exit.
+```
 
+Once this has been done, execute `bu-isciii bioinfo-doc SRVCNMXXX.X > delivery`, agree in the fact that you want to create markdown files, indicate the absolute path to the `delivery_notes.txt` file and agree to send an email with the results automatically to the researcher. `Bioinfo-doc` will have finished and a report with the results and your notes will have been sent to the researcher directly. The service is now delivered and finished.
 
+Lastly, remember to remove all the files related to this service from `scratch_tmp`:
+
+```
+bu-isciii scratch SRVCNMXXX.X > remove_scratch
+```
 
 
 
