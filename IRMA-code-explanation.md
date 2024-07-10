@@ -882,3 +882,280 @@ Steps 17 to 23 are repeated up to `MAX_ITER_ASSEM`.
         A_HA_H1	1409	AA	cagttAAaaaaa	FALSE	2	2201	0.000908677873693776	38.5	0.844550243214266	0.132989542561996	0.00308635119233745
         A_HA_H1	1543	A	cagagAaaaaa	FALSE	11	2898	0.00379572118702553	38.4545454545455	0.962394518779417	0.13004684980104	0.00243292133964378
         ```
+
+##### 2.2.3. doPHASING:
+
+29.  _phase_: This script is designed to perform a parallel phasing algorithm. Phasing is the process of determining which alleles are on the same copy of a chromosome. The script takes three mandatory and two optional arguments to split the phasing work into smaller, manageable tasks, allowing for parallel processing. It uses input files of variants and patterns generated in (28), and generates distance matrices describing the relationship between variants. The script loads variants from `vars.sto` and read patterns from `pats.sto`, organizes variants into a list of "alleles" and "names" ordered by position on the genome, calculates the total number of necessary operations and adjusts array size if greater than O, divides the work into segments based on index and array size, calculates distances between alleles using metrics defined in the script, computes several distance metrics between alleles including MUTUALD (mutual distance), JACCARD (Jaccard coefficient), EXPENRD (expected distance), NJOINTP (normalized joint probability), writes the calculated distance results to corresponding output files.
+
+     - **Possible Parameters**:
+       - `-S|--array-size`: Size of the array for parallel jobs (default is 10).
+       - `-I|--index`: Specific task index in the array (must be between 1 and array size).
+
+     - **Command Line**:
+
+      ```bash
+      flu-amd/IRMA_RES/scripts/phase.pl flu-amd/IRMA_RES/ppath/A-Murcia-240802-2023-#hash/A_PB2 flu-amd/IRMA_RES/ppath/A-Murcia-240802-2023-#hash/A_PB2-vars.sto flu-amd/IRMA_RES/ppath/A-Murcia-240802-2023-#hash/A_PB2-pats.sto -S 1 -I 001
+      ```
+
+     - **Output**: These files contain distance matrices between alleles, computed with the mentioned metrics.
+       - `A_HA_H1-0001-EXPENRD.sqm`
+       - `A_HA_H1-0001-JACCARD.sqm`
+       - `A_HA_H1-0001-MUTUALD.sqm`
+       - `A_HA_H1-0001-NJOINTP.sqm`
+
+        ```bash
+        43A	0
+        583A	1	0
+        ```
+
+       - `A_HA_H1-0002-EXPENRD.sqm`
+       - `A_HA_H1-0002-JACCARD.sqm`
+       - `A_HA_H1-0002-MUTUALD.sqm`
+       - `A_HA_H1-0002-NJOINTP.sqm`
+
+        ```bash
+        1383A	1	1	0
+        ```
+
+Then concatenates all .sqm from the same gene and distance algorithm into a single file:
+
+  - `A_HA_H1-EXPENRD.sqm`
+  - `A_HA_H1-JACCARD.sqm`
+  - `A_HA_H1-MUTUALD.sqm`
+  - `A_HA_H1-NJOINTP.sqm`
+
+        43A	0
+        583A	1	0
+        1383A	1	1	0
+
+30. _completeMatrix_: The script takes a lower triangular matrix and completes it to become a full (symmetric) matrix. This script ensures that values in the upper right of the matrix are equal to the corresponding values in the lower left.
+
+    - **Possible Parameters**:
+      - `-A, --annot-col`: Indicates that the input matrix has an additional annotation column before the matrix data.
+
+    - **Command Line**:
+
+      ```bash
+      flu-amd/IRMA_RES/scripts/completeMatrix.pl flu-amd/IRMA_RES/ppath/A-Murcia-240802-2023-#hash/A_PB2-EXPENRD.sqm
+      ```
+
+    - **Output**:
+      - `A_PB2-EXPENRD.sqm`
+
+        ```bash
+        43A	0	1	1
+        583A	1	0	1
+        1383A	1	1	0
+        ```
+
+31. _phases_: The R script performs clustering using the single linkage algorithm based on a distance matrix. It reads the .sqm file and converts the data into a distance matrix, performs single linkage clustering using the specified cutoff value, assigns data to clusters based on the clustering tree structure, prints the cluster assignments to standard output.
+
+    - **Command Line**:
+
+      ```bash
+      flu-amd/IRMA_RES/scripts/phases.R flu-amd/IRMA_RES/ppath/A-Murcia-240802-2023-#hash/A_PB1-EXPENRD.sqm
+      ```
+
+    - **Output**: It does not generate a result file; output is redirected to step (32).
+
+32. _addPhaseField_: The script adds a phase field to a variants table based on calculated phase data. It takes two input files: a variants table (28) and a phase file (31), and produces an updated variants table with the added phase field. The script reads -variants.txt to get the list of variants and opens and reads the phase file, assigns a phase to each allele and counts occurrences of each phase, sorts phases by frequency and assigns a rank to each phase, finds indices of position and minor allele columns in variants table, for each line in -variants.txt, concatenates position and minor allele to form allele key ($posAllele), looks up corresponding phase in %phaseByAllele and adds this phase (or NULL if not found) to variants line, writes updated variants table with added phase field to A_PB1-variants.txt.
+
+    - **Command Line**:
+
+      ```bash
+      flu-amd/IRMA_RES/scripts/addPhaseField.pl flu-amd/IRMA_RES/ppath/A-Murcia-240802-2023-#hash/A_PB1-variants.txt <(flu-amd/IRMA_RES/scripts/phases.R flu-amd/IRMA_RES/ppath/A-Murcia-240802-2023-#hash/A_PB1-EXPENRD.sqm )
+      ```
+
+    - **Output**:
+      - `A_MP-variants.txt`: Same file as in (28) but with Phase column added.
+
+        ```bash
+        Reference_Name	Position	Total	Consensus_Allele	Minority_Allele	Consensus_Count	Minority_Count	Consensus_Frequency	Minority_Frequency	Consensus_Average_Quality	Minority_Average_Quality	ConfidenceNotMacErr	PairedUB	QualityUB	Phase
+        A_MP	572	12067	A	G	11842	223	0.981354106240159	0.0184801524819756	38.0136801216011	34.9417040358744	0.982657007108101	0.00185059354167928	0.001146349353252	1
+        ```
+
+##### 2.2.4. Plots
+
+Depending on the number of variants in the `-variants.txt` file, it performs more or fewer steps:
+- If the number of lines including the header is greater than 2 (3 or more), it performs steps 33, 34, and 36.
+- If the number of lines including the header is greater than 1 (2), it performs steps 33 and 36.
+- If the number of lines including the header is 1 (0 variants), it performs steps 35 and 36.
+
+33. _coverageDiagram_: Generates the coverage diagram as in (35).
+
+    - **Command Line**:
+
+      ```bash
+      Rscript --vanilla flu-amd/IRMA_RES/scripts/coverageDiagram.R A-Murcia-240802-2023 A_PB2 flu-amd/IRMA_RES/ppath/A-Murcia-240802-2023-#hash/A_PB2-coverage.txt flu-amd/IRMA_RES/ppath/A-Murcia-240802-2023-#hash/A_PB2-variants.txt flu-amd/IRMA_RES/ppath/A-Murcia-240802-2023-#hash/A_PB2-pairingStats.txt flu-amd/IRMA_RES/ppath/A-Murcia-240802-2023-#hash/A_PB2-coverageDiagram.pdf
+      ```
+
+    - **Output**:
+      - `A_PB2-coverageDiagram.pdf`
+
+34. _sqmHeatmap_: Generates the EXPENRD.pdf plot.
+
+    - **Command Line**:
+
+      ```bash
+      Rscript --vanilla flu-amd/IRMA_RES/scripts/sqmHeatmap.R flu-amd/IRMA_RES/ppath/A-Murcia-240802-2023-#hash/A_PB2-EXPENRD.sqm flu-amd/IRMA_RES/ppath/A-Murcia-240802-2023-#hash/A_PB2-EXPENRD.pdf
+      ```
+
+    - **Output**:
+      - `A_PB2-EXPENRD.pdf`
+
+35.  _simpleCoverageDiagram_: Generates the coverage diagram as in (34).
+
+     - **Command Line**:
+
+      ```bash
+      Rscript --vanilla flu-amd/IRMA_RES/scripts/simpleCoverageDiagram.R A-Murcia-240802-2023 A_PB1 flu-amd/IRMA_RES/ppath/A-Murcia-240802-2023-#hash/A_PB1-coverage.txt flu-amd/IRMA_RES/ppath/A-Murcia-240802-2023-#hash/A_PB1-coverageDiagram.pdf
+      ```
+
+     - **Output**:
+       - `A_PB1-coverageDiagram.pdf`
+
+36. _heuristicDiagram_: Generates the heuristic plot.
+
+    - Uses **options** from the configuration in this step such as:
+      - `MIN_AQ`: Minimum average allele quality score heuristic for calling insertion and single nucleotide variants.
+      - `MIN_F`: Minimum frequency heuristic for calling single nucleotide variants.
+      - `MIN_TCC`: Minimum total coverage count (TCC) heuristic for calling variants.
+      - `MIN_CONF`: Minimum confidence that it is not a machine error for single nucleotide variants. See formula.
+
+    - **Command Line**:
+
+      ```bash
+      Rscript --vanilla flu-amd/IRMA_RES/scripts/heuristicDiagram.R 24 0.008 100 0.80 flu-amd/IRMA_RES/ppath/A-Murcia-240802-2023-#hash/A_PB1-allAlleles.txt flu-amd/IRMA_RES/ppath/A-Murcia-240802-2023-#hash/A_PB1-heuristics.pdf
+      ```
+
+    - **Output**:
+      - `A_PB1-heuristics.pdf`
+
+##### 2.2.5. Amended consensus
+
+37. _amendConsensus_: The script is designed to modify a reference consensus sequence based on provided variant data. It can be used to adjust the consensus with specific variants, manage frequencies of insertions and deletions, and generate an updated coverage file. The script reads the .fasta reference file generated in (28) to obtain the initial sequence, reads the -variants.txt file from (32) to obtain the list of detected variants and their frequencies, filters the variants according to the specified parameters (-C 2 and -F 0.5), adjusts the reference sequence with the valid variants, replacing the bases at the corresponding positions, applies phase-specific changes if options related to phases are used, creates a modified consensus sequence file with the specified name and prefix (sample name).
+
+    - Uses **options** from the configuration in this step such as:
+      - `MIN_C`: Minimum allele count heuristic for calling variants.
+      - `MIN_AMBIG`: Minimum SNV call frequency for mixed base calls in the modified consensus folder. Used at the end of the final assembly phase.
+      - `SEG_NUMBERS`: Used for renaming the modified consensus, typically module-specific. A comma-delimited list of "key:value" pairs.
+      - `SORT_GROUPS`: Determination of sorting groups for primary and secondary data.
+      - `NONSEGMENTED`: If SORT_GROUPS is empty and if NONSEGMENTED is enabled, adds `-H` to the options (`--fa-header-suffix`)
+      - `MIN_CONS_SUPPORT`: Minimum allele coverage depth to call the plurality consensus; otherwise, "N" is called. Setting this value too high may negatively affect the final corrected consensus. Leaving the value blank turns off the function.
+      - `MIN_CONS_QUALITY`: Minimum average allele quality to call the plurality consensus; otherwise, "N" is called. Setting this value too high may negatively affect the final corrected consensus. Leaving the value blank turns off the function.
+
+    - **Possible Parameters**:
+      - `-C, --count <INT>`: Minimum total count needed (coverage).
+      - `-F, --freq <FLT>`: Minimum needed minor variant frequency.
+      - `-d, --deletion-file <STR>`: IRMA generated deletion table.
+      - `-D, --min-del-freq <FLT>`: Minimum deletion frequency.
+      - `-i, --insertion-file <STR>`: IRMA generated insertion table.
+      - `-I, --min-ins-freq <FLT>`: Minimum insertion frequency.
+      - `-N, --name <STR>` Name of header and file.
+      - `-H, --fa-header-suffix`: Add fasta header as suffix to <name>.
+      - `-S, --seg <STR>`: Convert the seg name to number and add to ISA.
+      - `-P, --prefix <STR>`: Output prefix for file.
+      - `-T, --min-total-depth <INT>`: Minimum non-ambiguous column coverage. Default = 2.
+      - `-c, --rewrite-coverage <FILE>`: Re-write the coverage file.
+      - `-o, --output-coverage-file <FILE>`: Output coverage file, otherwise replaces file exactly.
+      - `--min-consensus-support <INT>`: Minimum plurality count to call consensus, otherwise 'N'.
+      - `--min-consensus-quality <FLT>`: Minimum plurality average quality to call consensus, otherwise 'N'.
+      - `--a2m-reference`: Interpret reference as an align to module fasta file.
+      - `-R, --replace-not-ambiguate`: Replace non-ambiguated bases.
+      - `-B, --belong-to-phase <INT>`: Replace bases belonging to specified phase.
+
+    - **Command Line**:
+
+      ```bash
+      flu-amd/IRMA_RES/scripts/amendConsensus.pl -P flu-amd/IRMA_RES/ppath/A-Murcia-240802-2023-#hash/amended_consensus flu-amd/IRMA_RES/ppath/A-Murcia-240802-2023-#hash/A_PB1.fasta flu-amd/IRMA_RES/ppath/A-Murcia-240802-2023-#hash/A_PB1-variants.txt -C 2 -N A-Murcia-240802-2023 -F 0.5 -S A_PB2:1,B_PB2:2,C_PB2:1,D_PB2:1,A_PB1:2,B_PB1:1,C_PB1:2,D_PB1:2,P3:3,PA:3,HA:4,HE:4,NP:5,NA:6,A_MP:7,B_MP:7,C_MP:6,D_MP:6,A_NS:8,B_NS:8,C_NS:7,D_NS:7
+      ```
+
+    - **Output**:
+      - `amended_consensus/A-Murcia-240802-2023_1.fa`
+
+        ```bash
+        >A-Murcia-240802-2023_1
+        ATGGAGAGAATAAAAGAGCTGAGAGATCTAATGTCGCAGTCCCGCACTCGCGAGATACTCACTAAGACCACTGTGGACCATATGGCCATCATCAAGAAGTACACATCGGGAAGGCAAGAGAAGAACCCCGCGCTCAGGATGAAGTGGATGATGGCAATGAAATACCCAATTACGGCAGACAAGAGAATAATGGACATAATCCCAGAGAGGAATGAGCAAGGACAGACCCTCTGGAGCAAAATGAACGATGCTGGATCAGACCGAGTGATGGTATCACCTCTGGCAGTAACGTGGTGGAATAGGAATGGTCCAACAACAAATACAGTTCATTACCCTAAGGTATATAAAACTTATTTCGAAAAGGTCGAAAGGTTAAAACATGGTACCTTCGGCCCTGTCCACTTCAGAAATCAAGTTAAAATAAGGAGGAGAGTTGATATGAACCCTGGCCATGCAGATCTCAGTGCCAAGGAGGCACAGGATGTAATTATGGAAGTTGTTTTCCCAAATGAAGTGGGGGCAAGAATACTGACATCAGAGTCACAGCTGGCAATAACAAAAGAGAAGAAAGAAGAGCTCCAGAATTGTAAAATTGCTCCATTGATGGTGGCGTACATGTTAGAAAGAGAATTGGTCCGAAAAACAAGGTTTCTCCCAGTAGCCGGTGGGACAAGCAGTGTTTATATTGAGGTGTTGCACTTGACCCAAGGGACGTGCTGGGAGCAGATGTACACTCCAGGAGGAGAAGTGAGAAATGATGATGTTGACCAAAGCTTGATTATCGCTGCTAGAAACATAGTAAGAAGAGCAGCAGTATCAGCAGATCCATTAGCATCTCTCTTGGAGATGTGCCACAGCACACAGATTGGAGGTGTGAAGATGGTGGACATCCTTAAGCAGAATCCAACTGAGGAGCAAGCCATAGACATATGCAAGGCAGCAATAGGGTTGAGGATTAGCTCATCTTTCAGTTTTGGTGGGTTCACTTTCAAAAGGACAAGCGGATCATCGGTCAAGAAAGAAGAGGAAATGCTAACGGGCAACCTCCAAACACTGAAATTAAGAGTACATGAAGGGTATGAAGAATTCACAATGGTTGGGAGAAGAGCAACAGCTATTCTCAGAAAGGCAACCAGGAGATTGATCCAATTAATAGTAAGCGGGAGAGACGAGCAATCAATAGCTGAAGCAATAATTGTGGCCATGGTTTTCTCACAAGAGGATTGCATGATCAAAGCAGTTAGGGGCGATCTGAACTTTGTCAATAGGGCAAATCAGAGACTGAATCCCATGCACCAACTCTTGAGGCATTTCCAAAAAGATGCAAAGGTGCTTTTCCAGAACTGGGGAATTGAAACCATCGACAATGTGATGGGAATGATAGGAATACTGCCCGACATGACCCCAAGCACGGAGATGTCAATGAGAGGAATAAGAGTCAGCAAGATGGGAGTAGATGAATACTCCAGCACGGAGAGAGTGGTAGTGAGTATTGACCGATTTTTGAGGGTTAGAGATCAAAGAGGAAACGTACTATTGTCTCCTGAAGAAGTCAGTGAAACGCAAGGAATTGAGAAGTTGACAATAACTTATTCGTCATCAATGATGTGGGAAATCAACGGCCCTGAGTCAGTGCTAGTCAACACTTATCAATGGATAATCAGAAACTGGGAAATTGTGAAAATTCAATGGTCACAAGACCCCACAATGTTATACAACAAAATGGAATTTGAACCATTTCAGTCTCTTGTTCCTAAGGCAACCAGAAGCCGGTACAGTGGATTCGTAAGGACACTGTTCCAGCAAATGAGGGATGTGCTTGGGACATTTGACACTGTCCAAATAATAAAACTTCTCCCCTTTGCCGCTGCTCCACCAGAACAGAGCAGGATGCAATTCTCTTCATTAACTGTGAATGTGAGAGGATCAGGGTTAAGAATACTGGTAAGAGGCAATTCTCCAGTATTCAATTATAACAAGGCAACCAAACGACTTACGATTCTTGGAAAGGATGCAGGTGCATTGACTGAAGATCCAGATGAAGGCACATCTGGGGTGGAGTCTGCTGTCCTGAGAGGATTCCTCATTTTAGGCAAAGAAGACAAGAGGTATGGCCCAGCATTAAGCATCAATGAACTGAGCAATCTTGCTAAAGGAGAGAAAGCTAATGTGCTAATTGGGCAGGGGGACATAGTGTTGGTAATGAAACGAAAACGGGACTCTAGCATACTTACTGACAGCCAGACAGCGACCAAAAGAATTCGAATGGCCATCAATTAG
+        ```
+##### 2.2.6. Post-processing Completion
+
+38.  _vcfGenerator_: The script is designed to generate VCF files from various input files containing genetic variant information. The script generates the VCF header, reads the reference file and the files with variant and indel information, calculates allele frequencies and variant quality, and applies filters based on the provided options to filter out variants that do not meet the specified criteria.
+
+     - Uses **options** from the configuration in this step similar to call.pl (28):
+       - `MIN_C`: Minimum allele count heuristic for calling variants.
+       - `MIN_F`: Minimum frequency heuristic for calling single nucleotide variants.
+       - `MIN_FI`: Minimum frequency heuristic for calling insertion variants.
+       - `MIN_FD`: Minimum frequency heuristic for calling deletion variants.
+       - `MIN_AQ`: Minimum average quality score heuristic for calling insertion and single nucleotide variants.
+       - `MIN_TCC`: Minimum coverage depth heuristic (total coverage count) for calling variants.
+       - `MIN_CONF`: Minimum confidence not being a machine error for single nucleotide variants. See formula.
+       - `SIG_LEVEL`: The significance level for statistical variant calling tests.
+       - `AUTO_F`: Automatically adjusts MIN_F based on the maximum zero-confidence minor allele. See formula.
+
+     - **Possible Parameters**:
+       - `-G`, `--no-gap-allele`: Do not count gap alleles as variants.
+       - `-F <FLT>`, `--min-freq <FLT>`: Minimum frequency for a variant to be processed. Default = 0.01.
+       - `-I <FLT>`, `--min-insertion-freq <FLT>`: Minimum frequency for insertions. Default = value of `--min-freq`.
+       - `-D <FLT>`, `--min-deletion-freq <FLT>`: Minimum frequency for deletions. Default = value of `--min-freq`.
+       - `-C <INT>`, `--min-count <INT>`: Minimum count of the variant. Default = 2.
+       - `-Q <INT>`, `--min-quality <INT>`: Minimum average quality of the variant. Default = 20.
+       - `-T <INT>`, `--min-total-col-coverage <INT>`: Minimum non-ambiguous column coverage. Default = 2.
+       - `-N`, `--name`: Provide a name for the variants.
+       - `-M <FLT>`, `--conf-not-mac-err <FLT>`: Minimum confidence that it is not a machine error. Default = 0.5.
+       - `-S <FLT>`, `--sig-level <FLT>`: Significance level (90, 95, 99, 99.9) that the variant is not a machine error.
+       - `-E <FILE>`, `--paired-error <FILE>`: File with paired error estimates.
+       - `-A`, `--auto-min-freq`: Automatically find the minimum heuristic frequency.
+       - `-V <FILE>`, `--rewrite-var-table <FILE>`: Rewrite the variant table in the specified file.
+
+     - **Command Line**:
+
+      ```bash
+      flu-amd/IRMA_RES/scripts/vcfGenerator.pl -C 2 -F 0.008 -I 0.005 -D 0.005 -Q 24 -T 100 -M 0.80 -S 0.999 -A flu-amd/IRMA_RES/ppath/A-Murcia-240802-2023-#hash/A_HA_H1.fasta flu-amd/IRMA_RES/ppath/A-Murcia-240802-2023-#hash/A_HA_H1-allAlleles.txt flu-amd/IRMA_RES/ppath/A-Murcia-240802-2023-#hash/A_HA_H1-insertions.txt flu-amd/IRMA_RES/ppath/A-Murcia-240802-2023-#hash/A_HA_H1-deletions.txt > flu-amd/IRMA_RES/ppath/A-Murcia-240802-2023-#hash/A_HA_H1.vcf
+      ```
+
+     - **Output**:
+       - `A_HA_H1.vcf`
+
+        ```bash
+        ##fileformat=VCFv4.2
+        ##fileDate=20240708
+        ##source=flu-amd/IRMA_RES/scripts/vcfGenerator.pl -C 2 -F 0.008 -I 0.005 -D 0.005 -Q 24 -T 100 -M 0.80 -S 0.999 -A flu-amd/IRMA_RES/ppath/A-Murcia-240802-2023-#hash/A_HA_H1.fasta flu-amd/IRMA_RES/ppath/A-Murcia-240802-2023-#hash/A_HA_H1-allAlleles.txt flu-amd/IRMA_RES/ppath/A-Murcia-240802-2023-#hash/A_HA_H1-insertions.txt flu-amd/IRMA_RES/ppath/A-Murcia-240802-2023-#hash/A_HA_H1-deletions.txt
+        ##reference=flu-amd/IRMA_RES/ppath/A-Murcia-240802-2023-#hash/A_HA_H1.fasta
+        ##INFO=<ID=DP,Number=1,Type=Integer,Description="Total Depth">
+        ##INFO=<ID=DPI,Number=.,Type=Integer,Description="Total Insertion Depth">
+        ##INFO=<ID=DPD,Number=.,Type=Integer,Description="Total Deletion Depth">
+        ##INFO=<ID=AF,Number=A,Type=Float,Description="Allele Frequency">
+        ##INFO=<ID=AQ,Number=A,Type=Float,Description="Average Allele Quality">
+        ##INFO=<ID=QUB,Number=A,Type=Float,Description="Second-order corrected 99.9% binomial confidence upper bound on quality error estimate">
+        ##INFO=<ID=PUB,Number=.,Type=Float,Description="Second-order corrected 99.9% binomial confidence upper bound on paired error estimate">
+        ##FILTER=<ID=dp100,Description="Minimum Total Coverage Depth 100">
+        ##FILTER=<ID=cnt2,Description="Minimum Minority Allele Count 2">
+        ##FILTER=<ID=q24,Description="Minimum Minority Allele Average Quality 24">
+        ##FILTER=<ID=fins0.005000,Description="Minimum Insertion Frequency 0.005000">
+        ##FILTER=<ID=fdel0.005000,Description="Minimum Deletion Frequency 0.005000">
+        ##FILTER=<ID=conf0.800000,Description="Minimum Confidence (Proportion not Machine Error) 0.800000">
+        ##FILTER=<ID=sigP99.9,Description="Second-order corrected 99.9% binomial confidence upper bound on paired error estimate">
+        ##FILTER=<ID=sigQ99.9,Description="Second-order corrected 99.9% binomial confidence upper bound on quality error estimate">
+        ##FILTER=<ID=fsnv0.008000,Description="Minimum Minority Allele Frequency 0.008000">
+        #CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO
+        A_HA_H1	43	.	G	A	.	PASS	DP=1121;AF=0.1088314005;AQ=37.55;PUB=0.0070685014;QUB=0.0057903517
+        A_HA_H1	583	.	G	A	.	PASS	DP=1955;AF=0.0092071611;AQ=30.56;PUB=0.0047088199;QUB=0.0050520322
+        A_HA_H1	1383	.	C	A	.	PASS	DP=2193;AF=0.0246238030;AQ=37.70;PUB=0.0043557485;QUB=0.0031670405
+        ```
+
+39. _samtools_: Converts the .sam to .bam, sorts it, and indexes it
+
+    - **Command Line**:
+
+      ```bash
+      flu-amd/IRMA_RES/scripts/samtools_Darwin view -bS flu-amd/IRMA_RES/ppath/A-Murcia-240802-2023-#hash/A_PB1.sam > flu-amd/IRMA_RES/ppath/A-Murcia-240802-2023-#hash/A_PB1.bam 2> flu-amd/IRMA_RES/ppath/A-Murcia-240802-2023-#hash/A_PB1.bam.log && flu-amd/IRMA_RES/scripts/samtools_Darwin sort flu-amd/IRMA_RES/ppath/A-Murcia-240802-2023-#hash/A_PB1.bam flu-amd/IRMA_RES/ppath/A-Murcia-240802-2023-#hash/A_PB1 >> flu-amd/IRMA_RES/ppath/A-Murcia-240802-2023-#hash/A_PB1.bam.log && flu-amd/IRMA_RES/scripts/samtools_Darwin index flu-amd/IRMA_RES/ppath/A-Murcia-240802-2023-#hash/A_PB1.bam
+      ```
+
+Afterwards, it moves the files to folders and reorganizes, cleans up, etc.
+
+### 3. Residual assembly
+
+If the residual assembly .fasta file exists, perform a residual assembly, overwrite some variables, and rerun doRound and Post-processing.
+
+### 4. Secondary assembly
+If the DO_ASSEMBLY variable is ON, it performs these steps, which include another doRound and another post-processing.
