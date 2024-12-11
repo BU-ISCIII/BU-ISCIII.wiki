@@ -33,6 +33,7 @@
       - [[IRMA service]]
       - [[PlasmidID service]]
       - [[Characterization service]]
+      - [[Snippy service]]
       - [[cgMLST wgMLST service]]
       - [[mRNAseq service]]
       - [[Pikavirus service]]
