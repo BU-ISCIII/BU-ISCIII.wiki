@@ -120,9 +120,9 @@ Once we're inside this folder, we'll find the following elements:
         * `_03_tb_groups.sh`: this script runs the **TBgroups** module for all samples, for inferring likely related isolates based on pairwise distance of distinct SNP positions. In an agglomerative process, samples are grouped together if they are within the threshold set by the `--distance` OPTION (default: 12). The output files consist of a text file listing the detected groups and ungrouped isolates, and the calculated pairwise distance matrix.
 
         * `_04_iqtreeall.sh`: this script runs **iqtree**, a phylogenetic tree creation programme, using the file ending in `amended_u95_phylo_w12.plainIDs.fasta` as input and employing the K3Pu+F+I DNA substitution model (check [**iqtree's documentation**](http://www.iqtree.org/doc/) for more info). A `.treefile` from this procedure will be obtained, corresponding to the created phylogenetic tree itself, which can be then loaded into a visualiser like [**iTOL**](https://itol.embl.de/).
-    
-> [!WARNING]
-> This `all_samples` folder is of interest **ONLY** when the researcher asks us to perform a **comparative genomics analysis**, to wit, to perform **SNP analysis**. If the researcher does NOT mention this in their petition, we **DO NOT** have to run the lablog file from `all_samples`; we can simply **ignore** this folder.
+
+    > [!WARNING]
+    > This `all_samples` folder is of interest **ONLY** when the researcher asks us to perform a **comparative genomics analysis**, to wit, to perform **SNP analysis**. If the researcher does NOT mention this in their petition, we **DO NOT** have to run the lablog file from `all_samples`; we can simply **ignore** this folder.
 
 Once all scripts, from the **Assembly** and the **MTBSeq** services, have been run, we can go to the `RESULTS` folder of the service, and we should have the scripts `lablog_assembly_results` and `lablog_mtbseq_results` there. The first lablog is already described in the [Assembly service](https://github.com/BU-ISCIII/BU-ISCIII/wiki/Assembly-service) wiki page, while the second one creates, within the `DATE_entrega01` folder, a subfolder called `mtbseq`, inside which we'll find symbolic links to:
 * The `resistances_all` folder.

@@ -1,15 +1,15 @@
 # 1. Connect to the SFTP manager
 
-The SFTP manager is in this URL: [**https://sftpbioinfo.isciii.es:6443/admin/sign-in](https://sftpbioinfo.isciii.es:6443/admin/sign-in**)
+The SFTP manager is in this URL: [https://sftpbioinfo.isciii.es:6443/admin/sign-in](https://sftpbioinfo.isciii.es:6443/admin/sign-in)
 
 > [!WARNING]
-> **This website will be recognized as Not secure**.
+> This website will be recognized as Not secure.
 
 Sign in credentials:
 
-- Username: **bioinfoadm**
-- Password: _YKWIM_
-- Virtual site: **bioinfo**
+- Username: bioinfoadm
+- Password: YKWIM
+- Virtual site: bioinfo
 
 ![image](https://github.com/BU-ISCIII/BU-ISCIII/assets/25959991/e1511203-3315-4434-8c9e-3a97a3f28aa8)
 
@@ -19,9 +19,6 @@ Sign in credentials:
 
 > [!NOTE]
 > The criteria to name the folder is the laboratory of the scientist.
-
-> [!NOTE]
-> If you intend to share data with an external user, it is recommendable that you create a folder within `/data/bi/sftp` that ends in `_ext`. For example, if a researcher wants to share data from a service to an external user (let's say that researcher's folder is `Labtaxonomia`), you'll have to create a new folder following that structure (you'll create a folder named `Labtaxonomia_ext`) and store the data inside it.
 
 2. Once in the SFTP manager, select `VFS` in the left panel
 3. Select `Add VFS` button

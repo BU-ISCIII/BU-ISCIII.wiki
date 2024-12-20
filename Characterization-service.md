@@ -130,13 +130,13 @@ If everything is OK, we can then get into the `ANALYSIS` folder and we'll find t
   
     * `run`: a folder which contains:
   
-      * `lablog`: before running this `lablog` file, we should:
-          1. Check whether the species being analysed for this service have an MLST schema in the PubMLST database.
-          2. If so, we should download this schema and store it in `REFERENCES`. How? In `REFERENCES`, you should find a script called `lablog`. If you launch this script, you will be asked to select a genome from PubMLST, given a list of available genomes. Write the number associated to your genome of interest, and press Enter.
-          3. After that, you'll find a script called `_01_download_pubmlst.sh`. Run this script, and you'll then find a folder, named after today's date, in which there'll be a subfolder called `ref_db`. This is the folder that will be used by ARIBA when running `run/lablog`.
-
-        That being said, this `lablog` file does the following:
+      * `lablog`: this file does several things:
         * First, it checks whether the reference folder that will be used by ARIBA in relation to the PubMLST database is stored within REFERENCES.
+          > [!WARNING]
+          > Before running this lablog file, we should:
+          > 1. Check whether the species being analysed for this service have an MLST schema in the PubMLST database.
+          > 2. If so, we should download this schema and store it in `REFERENCES`. How? In `REFERENCES`, you should find a script called `lablog`. If you launch this script, you will be asked to select a genome from PubMLST, given a list of available genomes. Write the number associated to your genome of interest, and press Enter.
+          > 3. After that, you'll find a script called `_01_download_pubmlst.sh`. Run this script, and you'll then find a folder, named after today's date, in which there'll be a subfolder called `ref_db`. This is the folder that will be used by ARIBA when running `run/lablog`.
         * Then, it creates a file called `sample_database.txt`, which will have two columns: one for the sample name and the other one for the corresponding database being used by ARIBA. Each sample name will therefore appear as many times as databases are written in `databases.txt`.
         * Then, it creates the following scripts, that should be run sequentially:
           * `_01_ariba.sh`: this script will run ARIBA for all the databases indicated previously in `databases.txt`, using the trimmed reads stored in `01-preprocessing` as input.
@@ -154,12 +154,18 @@ If everything is OK, we can then get into the `ANALYSIS` folder and we'll find t
 
       * `out_summary_XXXX.phandango.csv` and `out_summary_XXXX.phandango.tre`: these two files can be loaded into [Phandango](https://jameshadfield.github.io/phandango/#/) in order to visualise the results, even though the visualisation is very general: the graph is simply saying whether or not each sample has a 'match', for example for a resistance gene from CARD or a housekeeping gene from the MLST schema. Green means a match, and pink means not a match.
   
-   * `03-amrfinderplus`: this folder contains a `lablog` file that:
-      * Creates a `logs` folder.
+  * `03-amrfinderplus`: this folder contains a `lablog` file that:
+    * Creates a `logs` folder.
   
-      * Given a list of organisms for which resistances can be specifically determined, this list is shown to the user, so that they can write the number corresponding to the organims of interest. If such organism does not appear on the list, the user can simply write **26**, which corresponds to another organism; AMRFinder will still work.
+    * Given a list of organisms for which resistances can be specifically determined, this list is shown to the user, so that they can write the number corresponding to the organims of interest. If such organism does not appear on the list, the user can simply write **26**, which corresponds to another organism; AMRFinder will still work.
   
-      * Creates a `_01_run_amrfinder.sh` script, which should be run next. Please remember to **activate** the appropriate **micromamba** **environment** before running `_01_run_amrfinder.sh`: `micromamba activate amrfinder_3.12.8`
+    * Creates a `_01_run_amrfinder.sh` script, which should be run next.
+
+    >[!WARNING]
+    > Please remember to **activate** the appropriate **micromamba** **environment** before running `_01_run_amrfinder.sh`:
+    >```
+    >micromamba activate amrfinder_3.12.8
+    >```
 
     After running this script, a .tsv report from AMRFinder will be obtained within this folder for each sample. To briefly summarize, the "Method" column combined with the % identity indicates how a hit was identified, and whether the protein is a partial, an exact match to a known sequence, etc. This should give an indication of how confident you should be that this is a full-length functional gene. The "core" vs. "plus" column should help you to determine the level of curation that went into the inclusion of that gene in the database. The Sequence name, Type, Subtype, Class, and Subclass provides an estimation of the category and function for the gene. You can find more information on the interpretation of results [**here**](https://github.com/ncbi/amr/wiki/Interpreting-results).
 
