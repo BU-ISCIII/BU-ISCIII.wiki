@@ -6,7 +6,7 @@ BU-ISCIII is focused on the analysis of high-throughput sequencing (NGS) data wi
 - **Bioinformatics counseling:** bioinformatics consulting for experiment and analysis design. Furthermore, if your research interest does not fit any of our fixed service offers, please kindly ask for this service and we will evaluate a possible collaboration. Moreover, we offer support for training: courses organization, internship, MSc/PhD Thesis,...
 - **User support:** we support the installation of software in Linux machines, and we offer the deployment of custom virtual machines in our server Bioinfo01 for researchers interested in performing their own analysis. Moreover, we offer the possibility of developing small-code snippets for specific functionalities the researchers may require.
 
-## Service portfolio
+# Service portfolio
 
 * Genomic Data Analysis:
   * Pre-processing and quality analysis
