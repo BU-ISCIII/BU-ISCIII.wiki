@@ -31,7 +31,7 @@
       - [[MAG service]]
       - [[IRMA service]]
       - [[PlasmidID service]]
-      - [[cgMLST wgMLST service]]
+      - [[cgMLST/wgMLST service]]
       - [[mRNAseq service]]
       - [[Pikavirus service]]
       - [[Lineage specific variants from outbreakinfo]]
