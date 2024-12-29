@@ -205,9 +205,9 @@ Once checked everything has finished OK in the `logs` folder, you'll see this fi
       - PAMA - PAralogous MAtch. Attributed to CDSs that are highly similar to more than one locus. This type of classification allows the identification of groups of similar loci in the schema that are classified as paralogous loci and listed in the paralogous_counts.tsv and paralogous_loci.tsv files.
       - ALM - Alleles 20% Larger than the length Mode of the distribution of the matched loci (CDS length > (locus length mode + locus length mode * 0.2)) (see image below). This determination is based on the currently identified set of alleles for a given locus. It is important to remember that, although infrequently, the mode may change as more alleles for a given locus are called and added to a schema.
       - ASM - similar to ALM but for Alleles 20% Smaller than the length Mode distribution of the matched loci (CDS length < (locus length mode - locus length mode * 0.2)). As with ALMs it is important to remember that, although infrequently, the mode may change as more alleles for a given locus are called and added to a schema.
-![PLOT](../images/PLOT.png)
-![NIPH-NIPHEM](../images/NIPH-NIPHEM.png)
-![ALM-ASM](../images/ALM-ASM.png)
+![PLOT](https://github.com/BU-ISCIII/BU-ISCIII/blob/main/images/PLOT.png)
+![NIPH-NIPHEM](https://github.com/BU-ISCIII/BU-ISCIII/blob/main/images/NIPH-NIPHEM.png)
+![ALM-ASM](https://github.com/BU-ISCIII/BU-ISCIII/blob/main/images/ALM-ASM.png)
     - `invalid_cds.txt`: Contains the list of alleles predicted by Prodigal that were excluded based on the minimum sequence size value and presence of ambiguous bases.
     - `logging_info.txt`: Contains summary information about the allele calling process.
     - `paralogous_loci.tsv`: Contains the sets of paralogous loci identified per genome (genome identifier, identifiers of the paralogous loci and the coordinates of the CDS that is similar to the group of paralogous loci).
