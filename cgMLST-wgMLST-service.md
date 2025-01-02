@@ -241,7 +241,7 @@ Once you have run all the scripts from `02-chewbbaca`, it is time to extract the
 
 This script will use the `results_alleles.tsv` file obtained after performing allele calling to determine the cgMLST, rendering several .tsv and .txt files, apart from an HTML report that should have the following aspect:
 
-![cgMLST_report](../images/cgMLST_report.png)
+![cgMLST_report](https://github.com/BU-ISCIII/BU-ISCIII/blob/main/images/cgMLST_report.png)
 
 If you place your mouse on the end of the lines, you'll see the number of genes that compose your cgMLST95, cgMLST99 and cgMLST100 considering all the genomes that were used for the schema creation. You can also check the number of loci that compose the cgMLST100 in the corresponding .log file.
 
@@ -335,9 +335,9 @@ Once you have checked that everything has finished correctly by checking the `lo
       - **ALM** - **Alleles 20% Larger than the length Mode of the distribution of the matched loci** (CDS length > (locus length mode + locus length mode * 0.2)) (see image below). This determination is based on the currently identified set of alleles for a given locus. It is important to remember that, although infrequently, the mode may change as more alleles for a given locus are called and added to a schema.
       - **ASM** - similar to ALM but for Alleles 20% Smaller than the length Mode distribution of the matched loci (CDS length < (locus length mode - locus length mode * 0.2)). As with ALMs it is important to remember that, although infrequently, the mode may change as more alleles for a given locus are called and added to a schema.
   
-        ![PLOT](../images/PLOT.png)
-        ![NIPH-NIPHEM](../images/NIPH-NIPHEM.png)
-        ![ALM-ASM](../images/ALM-ASM.png)
+        ![PLOT](https://github.com/BU-ISCIII/BU-ISCIII/blob/main/images/PLOT.png)
+        ![NIPH-NIPHEM](https://github.com/BU-ISCIII/BU-ISCIII/blob/main/images/NIPH-NIPHEM.png)
+        ![ALM-ASM](https://github.com/BU-ISCIII/BU-ISCIII/blob/main/images/ALM-ASM.png)
 
     - `invalid_cds.txt`: Contains the list of alleles predicted by Prodigal that were excluded based on the minimum sequence size value and presence of ambiguous bases.
   
