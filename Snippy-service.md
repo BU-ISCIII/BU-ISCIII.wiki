@@ -495,7 +495,7 @@ If you come across a situation like this, write FALSE on your Excel sheet and in
 
 #### CASE 4: RECOMBINANT SITES
 
-Sometimes, a certain position reported by `core.tab` will have different bases for each sample, but these samples will have reads will a specific base and other reads with another sample at the same time. Let's see an example given our two samples from before:
+Sometimes, a certain position reported by `core.tab` will have different bases for each sample, but these samples will have reads will a specific base and other reads with another base at the same time. Let's see an example given our two samples from before:
 
 ![recombinant-site](https://github.com/BU-ISCIII/BU-ISCIII/blob/main/images/recombinant-site.png)
 
