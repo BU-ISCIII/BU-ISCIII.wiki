@@ -4,20 +4,40 @@ Once the service has been [accepted in iSkyLIMS](https://github.com/BU-ISCIII/BU
 
 Log in with your HPC user.
 
-Load the buisciii-tools environment.
+Load the buisciii-tools environment (select the environment with the most recent version of buisciii-tools).
 
-    $ conda activate buisciii-tools
+    $ micromamba env list | grep buisciii
+    $ micromamba activate buisciii-tools_X.X.X
 
-Create the service and the needed folder structure. Select the **Viralrecon** template.
+Create the service and the needed folder structure. Run the "new-service" module, selecting **ALL** option in order to add **Viralrecon** and **Taxprofiler** templates to the folder structure.
 
     $ bu-isciii --log-file SRVCNMXXX.X.tool.log new-service SRVCNMXXX.X
-    > Viralrecon
+    > All
 
 > Note: If the resolution ID is not specified, it will be requested via the prompt. The option `--log-file` will save a log for tracking purposes in a specific location. This option should be used every time the BU-ISCIII tool is used for the service. For instance, you may want to name the log as `SRVCNMXXX.X.new-service.log` if the function you are using is `new-service`. In other cases in which the tool has different options (i.e `scratch`, `bioinfo-doc`), you may want to use the name of the specific function you are about to use to save the log (i.e. `SRVCNMXXX.X.service_to_scratch.log` for tool `scratch` if you transfer data from service to scratch or `SRVCNMXXX.X.delivery.log` for `bioinfo-doc` if you are about to deliver the results).
 
-If the service configuration is correct and the sequences are located in `/srv/fastq_repo`, move inside the newly created folder at `/data/ucct/bi/services_and_colaborations/CNM/virology/`. Check the `/RAW` folder to verify that symbolic links have been correctly created for all service samples.
+If the service configuration is correct and the sequences are located in `/srv/fastq_repo`, copy de log inside the newly created folder at `/data/ucct/bi/services_and_colaborations/CNM/virology/` and move in. Check the `/RAW` folder to verify that symbolic links have been correctly created for all service samples.
 
-Move to `/ANALYSIS`. Configure the `samples_ref.txt` file according to the service requirements (samples, reference genomes, hosts, etc.). Check the lablog and execute it.
+Move to `/ANALYSIS`. In case the pipeline is going to use several references, configure the `samples_ref.txt` file according to the service requirements (samples, reference genomes, hosts, etc.).
+
+> **Note:** In the case of a single reference, the `samples_ref.txt` file configuration can be made during lablog_viralrecon execution, where the required data for its setup will be prompted interactively from the user through the terminal.
+
+The file shall be structured as follows:
+
+        SampleID	Reference	Host
+        SampleID	Reference	Host
+        SampleID	Reference	Host
+        ...
+
+The columns are spaced with a tabulation (this is critical for the proper functioning of the pipeline). This file must include all samples to be tested, as well as the references to be used, and the host organism from which the samples have been collected. It is possible that the same sample will appear several times, in cases where this sample needs to be analysed with several references. This would be an example of a configured `samples_ref.txt` file:
+
+        SAR00001    MH173047.1  human
+        SAR00001    KX838946.2  human
+        SAR00077    MH173047.1  human
+        SAR00088    MH173047.1  human
+        SAR00099    MH173047.1  human
+ 
+Once the `samples_ref.txt` file is set up , check the `lablog_viralrecon` and execute it.
 
     $ bash lablog_viralrecon
 
@@ -25,7 +45,7 @@ This script prompts the user for the type of analysis to be performed (AMPLICONS
 
 > Note: In case the service has special requirements, additional configurations may be necessary.
 
-Edit the folder name `YYMMDD_ANALYSIS_01_TAXPROFILER` based on the number of analyses to be performed. If only one host exists, it shall be set as `YYMMDD_ANALYSIS_02_TAXPROFILER`.
+Check the `lablog_taxprofiler` and execute it. Edit the folder name `YYMMDD_ANALYSIS_01_TAXPROFILER` based on the number of analyses to be performed. If only one host exists, it shall be set as `YYMMDD_ANALYSIS_02_TAXPROFILER`.
 
 Copy the contents of the service folders to scratch. To do this, run the **scratch** tool from buisciii-tools.
 
@@ -99,7 +119,8 @@ Check the lablog and execute it.
 
     $ bash lablog_viralrecon_results
 
-Access the newly created folder and execute the scripts in order.
+Then access the newly created folder and execute the scripts in order.
+This lablog (and the scripts inside the new folder) gathers all the files containing the results and statistics of the analyses carried out during the viralrecon pipeline. It creates folders corresponding to different processes (mapping, assembly, annotation) and symbolic links to the main files (mapping_illumina.xlsx, variants_long_table.xlsx, multiqc_report.html and pangolin and nextclade reports). Finally, the `excel_generator.py` script will convert the csv files to xlsx format.
 
 > [!WARNING]
 > If the researcher asked you to provide them with the **reads without host**, create a folder within `/RESULTS/*_entrega01/`, and copy these reads inside this folder, so that the researcher can find them easily.
@@ -156,8 +177,6 @@ Once you have selected the corresponding lines, you can execute an auxiliar scri
 
 ### Common errors while running the service
 * Make sure that `samples_ref` file does not contain any spaces as it's read as a tab-separated file. You can use `cat -A samples_ref.txt` to ensure this (`\t` is shown as `^I` in this case).
-  
-* When there's a mix of full-numerical and strings in sample IDs (e.g. `87439.fastq.gz` and `SARS_01.fastq.gz`) the pipeline may crush in `MULTIQC` step. This is caused because there's a bug with MultiQC ([MultiQC issue](https://github.com/nf-core/viralrecon/issues/345)) that can be temporarily fixed by adding any non-numerical character to the sample IDs. Nevertheless, you can follow the instructions in [this tutorial](https://drive.google.com/drive/u/0/folders/1-GafpZR2HVlecNaAsXIslK3aecHplD4z) to properly correct this error.
 
 * When running `bash _01_run_<reference1>.sh` and checking the `.log` file, you might see the following message related with Bowtie2, where `XXX` is the number of mapped reads against the reference for each sample:
     > -[nf-core/viralrecon] X samples skipped since they failed Bowtie2 1000 mapped read threshold: <br> XXX: SAMPLE1 <br> XXX: SAMPLE2 <br> ... </br>
