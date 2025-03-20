@@ -51,8 +51,8 @@
     - [[Bash]]
 - Hackathon events
    - [[nf-core hackathon]]
-    - [[Linux Setup Guide]]
-    - [[Windows Setup Guide]]
+     - [[Linux Setup Guide]]
+     - [[Windows Setup Guide]]
 - Useful resources
   - [[ROG and PR Curves]]
 - [[FAQs]]
