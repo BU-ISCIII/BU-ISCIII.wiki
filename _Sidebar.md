@@ -49,6 +49,8 @@
     - [[Python]]
     - [[R]]
     - [[Bash]]
+- Hackathon events
+   - [[nf-core hackathon setup guide]]
 - Useful resources
   - [[ROG and PR Curves]]
 - [[FAQs]]
