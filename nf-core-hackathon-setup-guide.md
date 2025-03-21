@@ -194,8 +194,6 @@ To run nf-core pipelines on Windows, it is **highly recommended** to use **Windo
    wsl --set-default-version 2
    ```
 
-5. **Install Ubuntu from the Microsoft Store.**
-
 ### 2. Install Miniconda, Nextflow, and nf-core inside WSL
 
 Follow the [Linux Setup Guide](#linux-setup-guide) above within your WSL environment. DO NOT INSTALL singularity nor docker.
