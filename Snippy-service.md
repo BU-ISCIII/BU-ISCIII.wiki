@@ -368,7 +368,7 @@ The `_04_run_snp_distance_matrices.sh` script will run `_04_snp_distance_matrice
 - `clean_core_snp_distances.tsv`: this is the distance matrix obtained from `clean.core.aln`, which is the SNP alignment of the core genome with both variant and invariant sites, but this time with no recombinant sites.
 - `snp_distance_matrices_metadata.json`: a JSON file indicating for each generated matrix the source file path, number of samples, and number of sites (alignment length) used.
 
-Examine these matrices and check whether there are pairs of samples for which the number of SNPs is below a certain threshold (generally, 20 SNPs). If this is the case, you can run the `evaluate_close_pairs.py` script to evaluate these sites, as will be explained in [What if I want to evaluate the variants of a certain pair of samples?](#what-if-i-want-to-evaluate-the-variants-of-a-certain-pair-of-samples).
+Examine these matrices and check whether there are pairs of samples for which the number of SNPs is below a certain threshold (generally, 20 SNPs). If this is the case, you can run the `evaluate_close_pairs.py` script to evaluate these sites, as will be explained in [XXX]().
 
 ---
 
